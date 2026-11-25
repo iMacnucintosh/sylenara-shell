@@ -65,7 +65,7 @@ ConnectedRect {
             // Ignore the click that started recording
             if (event.button === Qt.LeftButton && !root.activeFocus)
                 return;
-            const bind = Keybinds.mouseEventToBind(event.button);
+            const bind = Keybinds.mouseEventToBind(event.button, event.modifiers);
             if (!bind)
                 return;
             root.captured(bind);
