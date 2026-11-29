@@ -2,6 +2,10 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
+## Sin publicar
+
+- **Lluvia en el escritorio:** en Ajustes → Actividades, cada actividad (o todas, desde Principal) puede tener lluvia cayendo sobre su fondo, con su intensidad de 1 % a 100 %. Cae en vertical en varias capas de profundidad, unas pocas gotas resbalan por el cristal y el fondo no pierde nitidez; solo se mueve mientras se ve el escritorio.
+
 ## 0.9.0 (2026-11-25)
 
 - **La barra de Chrome, Chromium y Brave sigue tus colores** y cambia con la actividad y el escritorio. Antes el color se quedaba fijo (una política antigua) y cada cambio de tema intentaba usar sudo sin contraseña y abría Chrome en segundo plano (cientos de veces al día, unos 4 MB de métricas cada vez). Ahora el instalador da al usuario el fichero de política por debajo, dentro del sudo que ya pide (también al actualizar), el tema lo reescribe sin sudo y solo avisa al navegador si está abierto. Si el navegador tiene un tema propio, Sylenara no le impone el color.

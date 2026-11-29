@@ -48,6 +48,10 @@ Las actividades que no son la principal pueden **heredar** el look de Home o def
 
 El apply es **un solo proceso** (`scripts/apply-activity-style.py`): evita carreras light/dark y respeta el modo de la activity aunque `smartScheme` esté activo. GTK/Thunar se actualizan con la paleta Material (recarga en vivo vía `colors.css` + `colorreload-gtk-module`).
 
+### Efecto de escritorio (lluvia)
+
+En **Ajustes → Actividades**, cada actividad tiene **Efecto de escritorio** (Ninguno, Lluvia o «Igual que Principal») y su **Intensidad**, de 1 % (alguna gota de vez en cuando) a 100 % (lluvia constante, nunca un chaparrón); por defecto, 20 %. Lo que se pone en Principal vale para las actividades que no tengan uno propio. La lluvia cae en vertical sobre el fondo, en tres capas de profundidad (lejos, finas y tenues; cerca, más largas), y brilla más sobre las partes oscuras del fondo; unas pocas gotas se quedan en el cristal y bajan despacio, refractando lo que hay detrás. El fondo no pierde nitidez. Solo se mueve, a 30 fps, mientras se ve el escritorio (ninguna ventana en mosaico en esa pantalla); con ventanas encima se queda quieta en su último fotograma. Config: `desktopEffect` (`""` heredar, `"none"`, `"rain"`) y `desktopEffectIntensity` (`-1` heredar, `1`–`100`) de cada actividad; el shader es `plugin/src/Sylenara/Shaders/weather-rain.frag` y la capa, `modules/background/DesktopEffect.qml`.
+
 ### Apps ancladas a un desktop
 
 Desde **Ajustes → Actividades** puedes asociar aplicaciones a un desktop concreto de una activity.  

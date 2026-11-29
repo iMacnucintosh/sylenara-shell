@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 08:49+0100\n"
+"POT-Creation-Date: 2026-11-29 11:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3970,6 +3970,21 @@ msgstr ""
 msgid "Indicators, trail and occupied background live in Panels → Taskbar → Workspaces"
 msgstr ""
 
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "Same as Home"
+msgstr ""
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "None"
+msgstr ""
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "Rain"
+msgstr ""
+
 #. TRANSLATORS: %1 = workspace id range, e.g. "1–2"
 #: modules/nexus/pages/ShellPage.qml
 #, qt-format
@@ -4049,6 +4064,18 @@ msgstr ""
 #: modules/nexus/pages/ShellPage.qml
 #: modules/nexus/pages/wallandstyle/ColourSelect.qml
 msgid "Keep GTK/Qt apps light even if the shell is dark"
+msgstr ""
+
+#: modules/nexus/pages/ShellPage.qml
+msgid "Desktop effect"
+msgstr ""
+
+#: modules/nexus/pages/ShellPage.qml
+msgid "Drawn over the wallpaper; it only moves while the desktop shows"
+msgstr ""
+
+#: modules/nexus/pages/ShellPage.qml
+msgid "Intensity"
 msgstr ""
 
 #: modules/nexus/pages/ShellPage.qml

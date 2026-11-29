@@ -29,6 +29,9 @@ class ActivityEntry : public settings::ObjectNode {
     CONFIG_PROPERTY(QString, mode, {}) // "" | "dark" | "light"
     CONFIG_PROPERTY(int, transparency, -1) // -1 inherit, 0 off, 1 on
     CONFIG_PROPERTY(int, lightApps, -1) // -1 inherit, 0 off, 1 on
+    // Effect drawn over the wallpaper: "" inherit, "none", "rain" (Activities.desktopEffects lists them)
+    CONFIG_PROPERTY(QString, desktopEffect, {})
+    CONFIG_PROPERTY(int, desktopEffectIntensity, -1) // -1 inherit, 0..100
 };
 CONFIG_LIST_TYPE(ActivityEntry, ActivityEntryList)
 

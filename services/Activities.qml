@@ -305,6 +305,44 @@ Singleton {
         return style;
     }
 
+    // Effects drawn over the wallpaper (modules/background/DesktopEffect.qml), each with its shader
+    readonly property var desktopEffects: ({
+            "rain": "qrc:/shaders/weather-rain.frag.qsb"
+        })
+
+    // The desktop effect of an activity, inherited from Principal: { effect, intensity (0..1) }
+    function desktopEffectFor(activityId: string): var {
+        const p = root.principalEntry() || {};
+        const a = root.activityEntry(activityId || root.principalId) || {};
+        const effect = root.pickStr(a.desktopEffect || "", p.desktopEffect || "", "none");
+        const intensity = root.pickTri(a.desktopEffectIntensity ?? -1, p.desktopEffectIntensity ?? -1, 20);
+        return {
+            effect: root.desktopEffects[effect] ? effect : "none",
+            intensity: Math.max(1, Math.min(100, intensity)) / 100
+        };
+    }
+
+    readonly property var currentDesktopEffect: {
+        void root.styleRevision;
+        return root.desktopEffectFor(root.currentActivity?.id ?? root.principalId);
+    }
+
+    function setDesktopEffect(activityId: string, effect: string): void {
+        const entry = root.activityEntry(activityId);
+        if (!entry)
+            return;
+        entry.desktopEffect = effect;
+        root.styleRevision++;
+    }
+
+    function setDesktopEffectIntensity(activityId: string, intensity: int): void {
+        const entry = root.activityEntry(activityId);
+        if (!entry)
+            return;
+        entry.desktopEffectIntensity = Math.max(1, Math.min(100, intensity));
+        root.styleRevision++;
+    }
+
     function ensurePrincipalStyle(): void {
         const p = root.principalEntry();
         if (!p)
@@ -517,6 +555,8 @@ Singleton {
         entry.mode = "";
         entry.transparency = -1;
         entry.lightApps = -1;
+        entry.desktopEffect = "";
+        entry.desktopEffectIntensity = -1;
         root.refreshLiveStyle();
     }
 
@@ -526,7 +566,8 @@ Singleton {
         const a = root.activityEntry(activityId);
         if (!a)
             return false;
-        return !!(a.wallpaper || a.scheme || a.flavour || a.variant || a.mode || (a.transparency ?? -1) >= 0 || (a.lightApps ?? -1) >= 0);
+        return !!(a.wallpaper || a.scheme || a.flavour || a.variant || a.mode || (a.transparency ?? -1) >= 0 || (a.lightApps ?? -1) >= 0
+                  || a.desktopEffect || (a.desktopEffectIntensity ?? -1) >= 0);
     }
 
     // A rule pins an app to one desktop (workspaceIndex 0…) or to its activity (-1: any of its desktops)
