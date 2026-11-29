@@ -33,6 +33,25 @@ MouseArea {
     property bool expanded
 
     // Window-local popup geometry for the drawers input mask (Regions.qml).
+    // Opens the other way when it would not fit: below the button near the bottom of the window, a long
+    // menu ran off its edge and its last items could not be clicked
+    readonly property bool flipped: {
+        CUtils.dependency(watcher.transform);
+        const item = root.attachTo;
+        if (!item || !root.parent)
+            return false;
+        const top = item.mapToItem(root.parent, 0, 0).y;
+        const h = menu.implicitHeight + Math.abs(root.marginY);
+        if (root.attachSideY === Menu.Bottom && root.thisSideY === Menu.Top)
+            return top + item.height + h > root.parent.height && top - h >= 0;
+        if (root.attachSideY === Menu.Top && root.thisSideY === Menu.Bottom)
+            return top - h < 0 && top + item.height + h <= root.parent.height;
+        return false;
+    }
+    readonly property int sideY: flipped ? (attachSideY === Menu.Bottom ? Menu.Top : Menu.Bottom) : attachSideY
+    readonly property int thisY: flipped ? (thisSideY === Menu.Top ? Menu.Bottom : Menu.Top) : thisSideY
+    readonly property real gapY: flipped ? -marginY : marginY
+
     readonly property real regionX: menu.x
     readonly property real regionY: menu.y
     readonly property real regionWidth: menu.implicitWidth
@@ -40,8 +59,15 @@ MouseArea {
 
     signal itemSelected(item: MenuItem)
 
+    // Over the whole window, so nothing covers it. Built before its window is known (a page still being
+    // made), it stays by its button only until then: opening it looks again, so it never opens there, where
+    // the items below took its hover and clicks.
     parent: {
-        const win = QsWindow.window;
+        void root.expanded;
+        // The window of the button it opens from (its own is not known before it is placed)
+        const win = root.attachTo?.QsWindow.window ?? QsWindow.window;
+        if (!win)
+            return root.attachTo;
         const contentWin = win as ContentWindow; // If inside the drawer content window, put it inside the interaction wrapper so hover works
         return contentWin ? contentWin.interactionWrapper : (win as QsWindow).contentItem;
     }
@@ -92,10 +118,10 @@ MouseArea {
         y: {
             CUtils.dependency(watcher.transform); // mapToItem is not reactive so this forces updates
             const item = root.attachTo;
-            let off = root.attachSideY === Menu.Top ? 0 : item.height;
-            if (root.thisSideY === Menu.Bottom)
+            let off = root.sideY === Menu.Top ? 0 : item.height;
+            if (root.thisY === Menu.Bottom)
                 off -= height;
-            return item.mapToItem(root.parent, 0, off).y + root.marginY;
+            return item.mapToItem(root.parent, 0, off).y + root.gapY;
         }
 
         radius: Tokens.rounding.large
@@ -106,7 +132,7 @@ MouseArea {
 
         transform: Scale {
             yScale: root.expanded ? 1 : 0.1
-            origin.y: root.thisSideY === Menu.Bottom ? menu.height : 0
+            origin.y: root.thisY === Menu.Bottom ? menu.height : 0
 
             Behavior on yScale {
                 Anim {}
