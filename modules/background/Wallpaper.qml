@@ -13,6 +13,9 @@ Item {
     id: root
 
     property bool completed
+    readonly property string shown: impl.shown
+    readonly property bool settled: impl.settled
+    readonly property real progress: impl.progress
 
     Component.onCompleted: completed = true
 

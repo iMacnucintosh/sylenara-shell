@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 11:45+0100\n"
+"POT-Creation-Date: 2026-11-29 13:34+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -4081,6 +4081,26 @@ msgctxt "desktop effect"
 msgid "Rain"
 msgstr "Lluvia"
 
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "Storm"
+msgstr "Tormenta"
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "Snow"
+msgstr "Nieve"
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "Fog"
+msgstr "Niebla"
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "Sunny"
+msgstr "Soleado"
+
 #. TRANSLATORS: %1 = workspace id range, e.g. "1–2"
 #: modules/nexus/pages/ShellPage.qml
 #, qt-format
@@ -4171,8 +4191,16 @@ msgid "Drawn over the wallpaper; it only moves while the desktop shows"
 msgstr "Se dibuja sobre el fondo; solo se mueve mientras se ve el escritorio"
 
 #: modules/nexus/pages/ShellPage.qml
+msgid "Rain intensity"
+msgstr "Intensidad de la lluvia"
+
+#: modules/nexus/pages/ShellPage.qml
 msgid "Intensity"
 msgstr "Intensidad"
+
+#: modules/nexus/pages/ShellPage.qml
+msgid "Lightning frequency"
+msgstr "Frecuencia de los rayos"
 
 #: modules/nexus/pages/ShellPage.qml
 msgid "Use Home look"

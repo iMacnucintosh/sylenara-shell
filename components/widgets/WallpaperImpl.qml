@@ -22,6 +22,11 @@ Item {
     property string source: Wallpapers.current
     property ShaderEffectSource currentCapture: capture1
     property real transitionProgress: 1
+    // The picture on screen and whether its transition has finished (DesktopEffect waits for it)
+    readonly property string shown: live.source
+    readonly property bool settled: progress >= 1
+    // How far the current picture's transition has gone (0 while the new one is not loaded yet)
+    readonly property real progress: live.ready && live.source === source ? transitionProgress : 0
 
     onSourceChanged: {
         transitionAnim.stop();

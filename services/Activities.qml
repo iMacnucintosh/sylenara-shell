@@ -305,9 +305,13 @@ Singleton {
         return style;
     }
 
-    // Effects drawn over the wallpaper (modules/background/DesktopEffect.qml), each with its shader
+    // Effects drawn over the wallpaper (modules/background/DesktopEffect.qml): the mode of weather.frag
     readonly property var desktopEffects: ({
-            "rain": "qrc:/shaders/weather-rain.frag.qsb"
+            "rain": 1,
+            "storm": 2,
+            "snow": 3,
+            "fog": 4,
+            "sun": 5
         })
 
     // The desktop effect of an activity, inherited from Principal: { effect, intensity (0..1) }
@@ -316,9 +320,11 @@ Singleton {
         const a = root.activityEntry(activityId || root.principalId) || {};
         const effect = root.pickStr(a.desktopEffect || "", p.desktopEffect || "", "none");
         const intensity = root.pickTri(a.desktopEffectIntensity ?? -1, p.desktopEffectIntensity ?? -1, 20);
+        const lightning = root.pickTri(a.desktopEffectLightning ?? -1, p.desktopEffectLightning ?? -1, 30);
         return {
             effect: root.desktopEffects[effect] ? effect : "none",
-            intensity: Math.max(1, Math.min(100, intensity)) / 100
+            intensity: Math.max(1, Math.min(100, intensity)) / 100,
+            lightning: Math.max(1, Math.min(100, lightning)) / 100
         };
     }
 
@@ -332,6 +338,14 @@ Singleton {
         if (!entry)
             return;
         entry.desktopEffect = effect;
+        root.styleRevision++;
+    }
+
+    function setDesktopEffectLightning(activityId: string, often: int): void {
+        const entry = root.activityEntry(activityId);
+        if (!entry)
+            return;
+        entry.desktopEffectLightning = Math.max(1, Math.min(100, often));
         root.styleRevision++;
     }
 
@@ -557,6 +571,7 @@ Singleton {
         entry.lightApps = -1;
         entry.desktopEffect = "";
         entry.desktopEffectIntensity = -1;
+        entry.desktopEffectLightning = -1;
         root.refreshLiveStyle();
     }
 
@@ -567,7 +582,7 @@ Singleton {
         if (!a)
             return false;
         return !!(a.wallpaper || a.scheme || a.flavour || a.variant || a.mode || (a.transparency ?? -1) >= 0 || (a.lightApps ?? -1) >= 0
-                  || a.desktopEffect || (a.desktopEffectIntensity ?? -1) >= 0);
+                  || a.desktopEffect || (a.desktopEffectIntensity ?? -1) >= 0 || (a.desktopEffectLightning ?? -1) >= 0);
     }
 
     // A rule pins an app to one desktop (workspaceIndex 0…) or to its activity (-1: any of its desktops)

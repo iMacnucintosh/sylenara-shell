@@ -832,7 +832,8 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
                 "transparency": -1,
                 "lightApps": -1,
                 "desktopEffect": "",
-                "desktopEffectIntensity": -1
+                "desktopEffectIntensity": -1,
+                "desktopEffectLightning": -1
             },
             {
                 "id": "games",
@@ -847,7 +848,8 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
                 "transparency": -1,
                 "lightApps": -1,
                 "desktopEffect": "",
-                "desktopEffectIntensity": -1
+                "desktopEffectIntensity": -1,
+                "desktopEffectLightning": -1
             },
             {
                 "id": "work",
@@ -862,7 +864,8 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
                 "transparency": -1,
                 "lightApps": -1,
                 "desktopEffect": "",
-                "desktopEffectIntensity": -1
+                "desktopEffectIntensity": -1,
+                "desktopEffectLightning": -1
             }
         ],
         "appRules": []

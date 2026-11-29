@@ -38,6 +38,6 @@ qt_add_shaders(sylenara-shaders "shaders"
         smoke.frag
         soft-warp-fade.frag
         voronoi-shatter.frag
-        weather-rain.frag
+        weather.frag
         zoom-blur-pull.frag
 )

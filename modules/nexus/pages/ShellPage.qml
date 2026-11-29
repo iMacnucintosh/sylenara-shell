@@ -370,6 +370,22 @@ PageBase {
                     MenuItem {
                         value: "rain"
                         text: Tr.trCtx("Rain", "desktop effect")
+                    },
+                    MenuItem {
+                        value: "storm"
+                        text: Tr.trCtx("Storm", "desktop effect")
+                    },
+                    MenuItem {
+                        value: "snow"
+                        text: Tr.trCtx("Snow", "desktop effect")
+                    },
+                    MenuItem {
+                        value: "fog"
+                        text: Tr.trCtx("Fog", "desktop effect")
+                    },
+                    MenuItem {
+                        value: "sun"
+                        text: Tr.trCtx("Sunny", "desktop effect")
                     }
                 ]
 
@@ -611,13 +627,24 @@ PageBase {
 
                     SliderRow {
                         visible: actRow.effect.effect !== "none"
-                        last: true
-                        icon: "tune"
-                        label: Tr.tr("Intensity")
+                        last: actRow.effect.effect !== "storm"
+                        icon: actRow.effect.effect === "storm" ? "rainy" : "tune"
+                        label: actRow.effect.effect === "storm" ? Tr.tr("Rain intensity") : Tr.tr("Intensity")
                         // From 1 % (barely there) to 100 %: 0 would be no effect, which is "None"
                         valueLabel: `${Math.max(1, Math.round(value * 100))} %`
                         value: actRow.effect.intensity
                         onMoved: v => Activities.setDesktopEffectIntensity(actRow.activityId, Math.max(1, Math.round(v * 100)))
+                    }
+
+                    // The storm: how often lightning strikes
+                    SliderRow {
+                        visible: actRow.effect.effect === "storm"
+                        last: true
+                        icon: "bolt"
+                        label: Tr.tr("Lightning frequency")
+                        valueLabel: `${Math.max(1, Math.round(value * 100))} %`
+                        value: actRow.effect.lightning
+                        onMoved: v => Activities.setDesktopEffectLightning(actRow.activityId, Math.max(1, Math.round(v * 100)))
                     }
 
                     IconTextButton {

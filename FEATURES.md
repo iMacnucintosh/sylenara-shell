@@ -48,9 +48,19 @@ Las actividades que no son la principal pueden **heredar** el look de Home o def
 
 El apply es **un solo proceso** (`scripts/apply-activity-style.py`): evita carreras light/dark y respeta el modo de la activity aunque `smartScheme` esté activo. GTK/Thunar se actualizan con la paleta Material (recarga en vivo vía `colors.css` + `colorreload-gtk-module`).
 
-### Efecto de escritorio (lluvia)
+### Efecto de escritorio (tiempo)
 
-En **Ajustes → Actividades**, cada actividad tiene **Efecto de escritorio** (Ninguno, Lluvia o «Igual que Principal») y su **Intensidad**, de 1 % (alguna gota de vez en cuando) a 100 % (lluvia constante, nunca un chaparrón); por defecto, 20 %. Lo que se pone en Principal vale para las actividades que no tengan uno propio. La lluvia cae en vertical sobre el fondo, en tres capas de profundidad (lejos, finas y tenues; cerca, más largas), y brilla más sobre las partes oscuras del fondo; unas pocas gotas se quedan en el cristal y bajan despacio, refractando lo que hay detrás. El fondo no pierde nitidez. Solo se mueve, a 30 fps, mientras se ve el escritorio (ninguna ventana en mosaico en esa pantalla); con ventanas encima se queda quieta en su último fotograma. Config: `desktopEffect` (`""` heredar, `"none"`, `"rain"`) y `desktopEffectIntensity` (`-1` heredar, `1`–`100`) de cada actividad; el shader es `plugin/src/Sylenara/Shaders/weather-rain.frag` y la capa, `modules/background/DesktopEffect.qml`.
+En **Ajustes → Actividades**, cada actividad tiene **Efecto de escritorio**: Ninguno, Lluvia, Tormenta, Nieve, Niebla, Soleado o «Igual que Principal». Lo que se pone en Principal vale para las actividades que no tengan uno propio. Cada efecto tiene su **Intensidad**, de 1 % (apenas se nota) a 100 %; por defecto, 20 %.
+
+- **Lluvia:** cae en vertical en tres capas de profundidad y brilla más sobre las partes oscuras del fondo; unas pocas gotas se quedan en el cristal y bajan despacio, refractando lo que hay detrás. Su 100 % es lluvia constante, nunca un chaparrón.
+- **Tormenta:** oscurece el fondo y lleva lluvia (**Intensidad de la lluvia**) y rayos (**Frecuencia de los rayos**). Cada rayo es distinto: cerca o lejos, desde otro punto del cielo, con uno a cuatro destellos y un tono blanco, azulado o violeta.
+- **Nieve:** copos en cinco capas que derivan con ráfagas de viento, los cercanos grandes y desenfocados; un velo frío y los copos toman la luz del fondo.
+- **Niebla:** una franja en el horizonte con jirones que se mueven y claros; suaviza lo que cubre y toma el color y la luz del fondo.
+- **Soleado:** luz cálida, rayos y un destello de lente con reflejos de colores en línea entre el sol y el centro de la pantalla.
+
+El fondo no pierde nitidez. El efecto solo se mueve, a 30 fps, mientras se ve el escritorio (ninguna ventana en mosaico en esa pantalla); con ventanas encima se queda quieto en su último fotograma. Al cambiar de actividad, el efecto anterior se desvanece enseguida y el nuevo entra a la vez que la transición del fondo nuevo; cambiar los ajustes en la misma actividad se ve al momento.
+
+Config: `desktopEffect` (`""` heredar, `"none"`, `"rain"`, `"storm"`, `"snow"`, `"fog"`, `"sun"`), `desktopEffectIntensity` y `desktopEffectLightning` (`-1` heredar, `1`–`100`; los rayos, por defecto 30) de cada actividad. El shader es `plugin/src/Sylenara/Shaders/weather.frag` y la capa, `modules/background/DesktopEffect.qml`.
 
 ### Apps ancladas a un desktop
 
