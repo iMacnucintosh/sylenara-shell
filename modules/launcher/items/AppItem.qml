@@ -16,6 +16,7 @@ Item {
     id: root
 
     required property DesktopEntry modelData
+    required property int index
     required property ScreenState screenState
 
     implicitHeight: Tokens.sizes.launcher.itemHeight
@@ -27,6 +28,14 @@ Item {
         id: layer
 
         radius: Tokens.rounding.large
+
+        // One selection: the pointer moves the list's highlight (the one the keyboard moves and Enter opens)
+        // instead of drawing a second one of its own
+        stateOpacity: 0
+        onContainsMouseChanged: {
+            if (containsMouse)
+                root.ListView.view?.selectFromPointer(root.index);
+        }
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: event => {
             if (event.button === Qt.RightButton) {

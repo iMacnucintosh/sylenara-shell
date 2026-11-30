@@ -59,13 +59,43 @@ StyledListView {
         onValuesChanged: root.currentIndex = 0
     }
 
-    spacing: Tokens.spacing.small
+    // No gap between rows: the pointer always sits on one (in a gap the wheel reached nothing and did not scroll)
+    spacing: 0
     orientation: Qt.Vertical
     implicitHeight: (Tokens.sizes.launcher.itemHeight + spacing) * Math.min(Config.launcher.maxShown, count) - spacing
 
-    preferredHighlightBegin: 0
-    preferredHighlightEnd: height
-    highlightRangeMode: ListView.ApplyRange
+    // The keyboard brings its choice into view; the pointer does not (it is already over it, and pulling the view
+    // towards a row half out of sight fought the wheel and stuck the scrolling)
+    property bool pointerSelect
+    // The row under a pointer that stayed still while the list scrolled: it is chosen once the list stops, so the
+    // highlight does not chase every row that goes by
+    property int pointerPending: -1
+
+    function selectFromPointer(index: int): void {
+        if (moving) {
+            pointerPending = index;
+            return;
+        }
+        pointerPending = -1;
+        if (currentIndex === index)
+            return;
+        pointerSelect = true;
+        currentIndex = index;
+        pointerSelect = false;
+    }
+
+    // Stops at the ends instead of overshooting and bouncing back (the bounce, mid-scroll, made the wheel jerky)
+    boundsBehavior: Flickable.StopAtBounds
+
+    onMovingChanged: {
+        if (!moving && pointerPending >= 0)
+            selectFromPointer(pointerPending);
+    }
+
+    onCurrentIndexChanged: {
+        if (!pointerSelect && currentIndex >= 0)
+            positionViewAtIndex(currentIndex, ListView.Contain);
+    }
 
     highlightFollowsCurrentItem: false
     highlight: StyledRect {
