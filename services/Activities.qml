@@ -314,17 +314,63 @@ Singleton {
             "sun": 5
         })
 
-    // The desktop effect of an activity, inherited from Principal: { effect, intensity (0..1) }
+    // "auto": the weather where you are (services/Weather.qml, Open-Meteo's WMO code), as
+    // [effect, intensity, lightning]. A clear sky is sun only by day; cloudy skies have no effect.
+    readonly property var weatherEffects: ({
+            "0": ["sun", 0.5, 0],
+            "1": ["sun", 0.3, 0],
+            "2": ["sun", 0.12, 0],
+            "45": ["fog", 0.6, 0],
+            "48": ["fog", 0.8, 0],
+            "51": ["rain", 0.08, 0],
+            "53": ["rain", 0.15, 0],
+            "55": ["rain", 0.25, 0],
+            "56": ["rain", 0.15, 0],
+            "57": ["rain", 0.25, 0],
+            "61": ["rain", 0.3, 0],
+            "63": ["rain", 0.55, 0],
+            "65": ["rain", 0.85, 0],
+            "66": ["rain", 0.4, 0],
+            "67": ["rain", 0.7, 0],
+            "71": ["snow", 0.25, 0],
+            "73": ["snow", 0.5, 0],
+            "75": ["snow", 0.85, 0],
+            "77": ["snow", 0.2, 0],
+            "80": ["rain", 0.4, 0],
+            "81": ["rain", 0.65, 0],
+            "82": ["rain", 1, 0],
+            "85": ["snow", 0.5, 0],
+            "86": ["snow", 0.85, 0],
+            "95": ["storm", 0.55, 0.4],
+            "96": ["storm", 0.8, 0.6],
+            "99": ["storm", 0.8, 0.75]
+        })
+
+    function weatherEffect(): var {
+        const cc = Weather.cc;
+        const w = cc ? root.weatherEffects[String(cc.weatherCode)] : null;
+        if (!w || (w[0] === "sun" && !cc.isDay))
+            return { effect: "none", intensity: 0.2, lightning: 0.3 };
+        return { effect: w[0], intensity: w[1], lightning: w[2] || 0.3 };
+    }
+
+    // The desktop effect of an activity, inherited from Principal: { effect, intensity (0..1), lightning
+    // (0..1), chosen (what is picked: "auto" or the effect), auto }
     function desktopEffectFor(activityId: string): var {
         const p = root.principalEntry() || {};
         const a = root.activityEntry(activityId || root.principalId) || {};
         const effect = root.pickStr(a.desktopEffect || "", p.desktopEffect || "", "none");
+        if (effect === "auto")
+            return Object.assign(root.weatherEffect(), { chosen: "auto", auto: true });
         const intensity = root.pickTri(a.desktopEffectIntensity ?? -1, p.desktopEffectIntensity ?? -1, 20);
         const lightning = root.pickTri(a.desktopEffectLightning ?? -1, p.desktopEffectLightning ?? -1, 30);
+        const known = root.desktopEffects[effect] ? effect : "none";
         return {
-            effect: root.desktopEffects[effect] ? effect : "none",
+            effect: known,
             intensity: Math.max(1, Math.min(100, intensity)) / 100,
-            lightning: Math.max(1, Math.min(100, lightning)) / 100
+            lightning: Math.max(1, Math.min(100, lightning)) / 100,
+            chosen: known,
+            auto: false
         };
     }
 

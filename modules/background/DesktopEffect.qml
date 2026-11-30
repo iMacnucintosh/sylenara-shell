@@ -1,8 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Window
 import Quickshell
+import qs.components.widgets
 import qs.services
 
 // Weather over the wallpaper (rain, storm, snow, fog, sun), from the current activity (Settings → Activities).
@@ -36,11 +36,20 @@ Item {
         root.intensity = root.target.intensity;
         root.lightning = root.target.lightning;
         root.fade = root.mode > 0 ? 1 : 0;
+        root.askWeather();
+    }
+
+    // Automatic needs the weather, which is only fetched once something asks for it
+    readonly property bool wantsWeather: !!target.auto
+    onWantsWeatherChanged: askWeather()
+
+    function askWeather(): void {
+        if (root.wantsWeather && !Weather.cc)
+            Weather.reload();
     }
 
     readonly property bool active: (mode > 0 || fade > 0) && !!wallpaper?.item
     readonly property bool desktopShows: Hypr.monitorFor(screen)?.activeWorkspace?.toplevels?.values.every(t => t.lastIpcObject?.floating) ?? true
-    readonly property real startedAt: Date.now()
 
     property string lastActivity
     property bool switching: false
@@ -58,6 +67,15 @@ Item {
         }
         if (root.switching)
             return; // it settles to whatever is the target then
+        if (root.target.auto && root.mode > 0 && root.targetMode > 0 && root.targetMode !== root.mode && root.fade >= 1) {
+            // The weather changed (rain to snow…): the old effect fades out with its settings, the new one in
+            root.switching = true;
+            root.waitWall = "";
+            fadeOut.restart();
+            settleTimer.interval = 300;
+            settleTimer.restart();
+            return;
+        }
         // Picked in Settings, same activity: change at once, fading only from or to nothing
         root.intensity = root.target.intensity;
         root.lightning = root.target.lightning;
@@ -147,38 +165,13 @@ Item {
         }
     }
 
-    ShaderEffectSource {
-        id: picture
-
-        sourceItem: root.active ? root.wallpaper : null
-        hideSource: root.active
-        live: true
-        // At the screen's real resolution, or the wallpaper loses sharpness on a scaled display
-        textureSize: Qt.size(root.width * Screen.devicePixelRatio, root.height * Screen.devicePixelRatio)
-        // Fog reads blurred copies of the wallpaper (to soften what it covers and take the scene's light)
-        mipmap: root.mode === 4
-    }
-
-    ShaderEffect {
-        id: shader
-
-        property var source: picture
-        property real time: 0
-        property real intensity: root.intensity
-        property size size: Qt.size(width, height)
-        property real mode: root.mode
-        property real lightning: root.lightning
-        property real fade: root.fade
-
+    WeatherLayer {
         anchors.fill: parent
-        fragmentShader: "qrc:/shaders/weather.frag.qsb"
-    }
-
-    Timer {
-        interval: 33
-        repeat: true
-        running: root.active && (root.desktopShows || fadeIn.running || fadeOut.running)
-        // Real seconds (wrapping now and then keeps the float precise)
-        onTriggered: shader.time = ((Date.now() - root.startedAt) / 1000) % 1800
+        source: root.wallpaper
+        mode: root.mode
+        intensity: root.intensity
+        lightning: root.lightning
+        fade: root.fade
+        running: root.desktopShows || fadeIn.running || fadeOut.running
     }
 }

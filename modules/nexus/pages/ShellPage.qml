@@ -368,6 +368,10 @@ PageBase {
                         text: Tr.trCtx("None", "desktop effect")
                     },
                     MenuItem {
+                        value: "auto"
+                        text: Tr.trCtx("Automatic", "desktop effect")
+                    },
+                    MenuItem {
                         value: "rain"
                         text: Tr.trCtx("Rain", "desktop effect")
                     },
@@ -550,17 +554,14 @@ PageBase {
                         wrapMode: Text.WordWrap
                     }
 
-                    ClipRect {
+                    // The activity's screen in miniature: wallpaper, desktop effect and the shell in its colours
+                    ActivityPreview {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: Math.round(width * 0.28)
-                        color: Colours.tPalette.m3surfaceContainer
-                        radius: Tokens.rounding.large
-
-                        WallpaperImpl {
-                            anchors.fill: parent
-                            // Preview the activity's resolved wallpaper path
-                            source: root.resolvedWallpaper(actRow.activityId) || Wallpapers.fallback
-                        }
+                        Layout.preferredHeight: implicitHeight
+                        activityId: actRow.activityId
+                        wallpaper: root.resolvedWallpaper(actRow.activityId)
+                        effect: actRow.effect
+                        transparent: actRow.look.transparency > 0
                     }
 
                     ButtonRow {
@@ -617,16 +618,17 @@ PageBase {
                     SelectRow {
                         Layout.topMargin: Tokens.spacing.small
                         first: true
-                        last: actRow.effect.effect === "none"
+                        last: actRow.effect.auto || actRow.effect.effect === "none"
                         label: Tr.tr("Desktop effect")
-                        subtext: Tr.tr("Drawn over the wallpaper; it only moves while the desktop shows")
+                        subtext: actRow.effect.auto ? (Weather.cc ? Tr.tr("Follows the weather where you are; now: %1").arg(Weather.description) : Tr.tr("Follows the weather where you are")) : Tr.tr("Drawn over the wallpaper; it only moves while the desktop shows")
                         menuItems: root.isPrincipal(actRow.modelData) ? actRow.effectItems.slice(1) : actRow.effectItems
-                        active: actRow.effectItems.find(i => i.value === (root.isPrincipal(actRow.modelData) ? actRow.effect.effect : actRow.ownEffect)) ?? actRow.effectItems[1]
+                        active: actRow.effectItems.find(i => i.value === (root.isPrincipal(actRow.modelData) ? actRow.effect.chosen : actRow.ownEffect)) ?? actRow.effectItems[1]
                         onSelected: item => Activities.setDesktopEffect(actRow.activityId, item.value)
                     }
 
                     SliderRow {
-                        visible: actRow.effect.effect !== "none"
+                        // Automatic takes the intensity from the weather
+                        visible: !actRow.effect.auto && actRow.effect.effect !== "none"
                         last: actRow.effect.effect !== "storm"
                         icon: actRow.effect.effect === "storm" ? "rainy" : "tune"
                         label: actRow.effect.effect === "storm" ? Tr.tr("Rain intensity") : Tr.tr("Intensity")
@@ -638,7 +640,7 @@ PageBase {
 
                     // The storm: how often lightning strikes
                     SliderRow {
-                        visible: actRow.effect.effect === "storm"
+                        visible: !actRow.effect.auto && actRow.effect.effect === "storm"
                         last: true
                         icon: "bolt"
                         label: Tr.tr("Lightning frequency")

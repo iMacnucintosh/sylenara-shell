@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 13:34+0100\n"
+"POT-Creation-Date: 2026-11-29 19:24+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -4078,6 +4078,11 @@ msgstr "Ninguno"
 
 #: modules/nexus/pages/ShellPage.qml
 msgctxt "desktop effect"
+msgid "Automatic"
+msgstr "Automático"
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
 msgid "Rain"
 msgstr "Lluvia"
 
@@ -4185,6 +4190,15 @@ msgstr "Mantiene las aplicaciones GTK/Qt en claro aunque el shell sea oscuro"
 #: modules/nexus/pages/ShellPage.qml
 msgid "Desktop effect"
 msgstr "Efecto de escritorio"
+
+#: modules/nexus/pages/ShellPage.qml
+#, qt-format
+msgid "Follows the weather where you are; now: %1"
+msgstr "Sigue el tiempo de donde estás; ahora: %1"
+
+#: modules/nexus/pages/ShellPage.qml
+msgid "Follows the weather where you are"
+msgstr "Sigue el tiempo de donde estás"
 
 #: modules/nexus/pages/ShellPage.qml
 msgid "Drawn over the wallpaper; it only moves while the desktop shows"

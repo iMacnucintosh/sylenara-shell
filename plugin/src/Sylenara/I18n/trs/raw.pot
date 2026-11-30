@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 13:34+0100\n"
+"POT-Creation-Date: 2026-11-29 19:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3982,6 +3982,11 @@ msgstr ""
 
 #: modules/nexus/pages/ShellPage.qml
 msgctxt "desktop effect"
+msgid "Automatic"
+msgstr ""
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
 msgid "Rain"
 msgstr ""
 
@@ -4088,6 +4093,15 @@ msgstr ""
 
 #: modules/nexus/pages/ShellPage.qml
 msgid "Desktop effect"
+msgstr ""
+
+#: modules/nexus/pages/ShellPage.qml
+#, qt-format
+msgid "Follows the weather where you are; now: %1"
+msgstr ""
+
+#: modules/nexus/pages/ShellPage.qml
+msgid "Follows the weather where you are"
 msgstr ""
 
 #: modules/nexus/pages/ShellPage.qml
