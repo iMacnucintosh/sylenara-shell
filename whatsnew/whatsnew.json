@@ -2,6 +2,44 @@
     "_comment": "What's new after an update (services/Welcome.qml, modules/welcome/WhatsNewWindow.qml): per version, the highlights worth a card, in every language, with an optional screenshot (whatsnew/<version>/<file>.webp, about 1280x800, 100-200 KB). The full list of changes is CHANGELOG.md. A version is shown once, to whoever updates to it or past it.",
     "versions": [
         {
+            "version": "0.10.0",
+            "highlights": [
+                {
+                    "icon": "rainy",
+                    "title": {
+                        "en": "Weather on your desktop",
+                        "es": "El tiempo en tu escritorio"
+                    },
+                    "text": {
+                        "en": "In Settings → Activities, each activity can have rain, a storm, snow, fog or sun over its wallpaper, with its intensity, or follow the real weather where you are with Automatic.",
+                        "es": "En Ajustes → Actividades, cada actividad puede tener lluvia, tormenta, nieve, niebla o sol sobre su fondo, con su intensidad, o seguir el tiempo real de donde estás con Automático."
+                    }
+                },
+                {
+                    "icon": "preview",
+                    "title": {
+                        "en": "See each activity before you go",
+                        "es": "Mira cada actividad antes de ir"
+                    },
+                    "text": {
+                        "en": "Every activity in Settings shows as a small screen with its wallpaper, its effect moving and an example of the shell in its colours.",
+                        "es": "Cada actividad de Ajustes se ve como una pantalla en miniatura, con su fondo, su efecto moviéndose y un ejemplo de la shell en sus colores."
+                    }
+                },
+                {
+                    "icon": "folder_open",
+                    "title": {
+                        "en": "A new look for Files",
+                        "es": "Archivos estrena aspecto"
+                    },
+                    "text": {
+                        "en": "Files has a full-height sidebar with your devices and drives, and its files card stands out in every scheme, with or without transparency.",
+                        "es": "Archivos tiene una barra lateral de arriba abajo con tus dispositivos y unidades, y su tarjeta de archivos destaca con cualquier esquema, con o sin transparencia."
+                    }
+                }
+            ]
+        },
+        {
             "version": "0.9.0",
             "highlights": [
                 {
