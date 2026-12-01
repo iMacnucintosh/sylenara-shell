@@ -954,6 +954,11 @@ Singleton {
                 out += `-- ${action.id}: unbound\n`;
                 continue;
             }
+            // A plain left or right click would take every click of the desktop (a wrong recording did it): never
+            if (root.isBareClick(bind)) {
+                out += `-- ${action.id}: ${bind} ignored (a click without a modifier would take every click)\n`;
+                continue;
+            }
             // Replace whatever hyprland.lua bound to the same keys (Hyprland's default config has Super+Q, Super+C, Super+E…):
             // without this both actions run (two terminals for one Super+Q)
             const key = Strings.luaString(bind);
@@ -998,7 +1003,23 @@ Singleton {
         return [...mods, name].join(" + ");
     }
 
-    function mouseEventToBind(button: int): string {
+    // Left or right click with no modifier: as a shortcut it would take every click
+    function isBareClick(bind: string): bool {
+        return bind === "mouse:272" || bind === "mouse:273";
+    }
+
+    // A mouse button while recording, with the modifiers held (as for keys). "" for a plain left or right click,
+    // which cannot be a shortcut (the click that picks another row would become one)
+    function mouseEventToBind(button: int, modifiers: int): string {
+        const mods = [];
+        if (modifiers & Qt.MetaModifier)
+            mods.push("SUPER");
+        if (modifiers & Qt.ControlModifier)
+            mods.push("CTRL");
+        if (modifiers & Qt.AltModifier)
+            mods.push("ALT");
+        if (modifiers & Qt.ShiftModifier)
+            mods.push("SHIFT");
         // Hyprland BTN_* codes: left 272, right 273, middle 274, back 275, forward 276
         const map = {
             [Qt.LeftButton]: "mouse:272",
@@ -1007,7 +1028,10 @@ Singleton {
             [Qt.BackButton]: "mouse:275",
             [Qt.ForwardButton]: "mouse:276"
         };
-        return map[button] ?? "";
+        const name = map[button] ?? "";
+        if (!name || (mods.length === 0 && root.isBareClick(name)))
+            return "";
+        return [...mods, name].join(" + ");
     }
 
     function qtKeyToHypr(key: int, text: string): string {
