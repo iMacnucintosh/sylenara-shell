@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 19:24+0100\n"
+"POT-Creation-Date: 2026-12-01 09:12+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -148,6 +148,10 @@ msgstr "Flecha"
 #: modules/areapicker/ShotPreview.qml
 msgid "Rectangle"
 msgstr "Rectángulo"
+
+#: modules/areapicker/ShotPreview.qml
+msgid "Blur"
+msgstr "Difuminar"
 
 #: modules/areapicker/ShotPreview.qml
 msgid "Eraser"

@@ -14,16 +14,17 @@ import qs.components.controls
 import qs.components.containers
 import qs.services
 import qs.utils
+import "blur.js" as Blur
 
 // What a region capture shows before it goes anywhere: the image, a few marks to draw on it (free line, arrow,
-// rectangle, eraser) and copy, save or discard. Each of the three closes it.
+// rectangle, blur, eraser, each with its size) and copy, save or discard. Each of the three closes it.
 StyledWindow {
     id: win
 
     required property string path
     property bool done
 
-    // Drawing: "pen", "arrow", "rect" or "eraser"; shapes in the capture's own pixels
+    // Drawing: "pen", "arrow", "rect", "blur" or "eraser"; shapes in the capture's own pixels
     property string tool: "pen"
     property color penColour: win.colours[0]
     property var shapes: []
@@ -33,8 +34,48 @@ StyledWindow {
     readonly property list<color> colours: ["#e53935", "#fdd835", "#43a047", "#1e88e5", "#ffffff", "#212121"]
     // The capture on screen: at most 70 % of the screen, never bigger than itself
     readonly property real viewScale: Math.min(1, win.width * 0.7 / Math.max(1, shot.sourceSize.width), (win.height * 0.7 - 120) / Math.max(1, shot.sourceSize.height))
-    // Marks are as thick on screen whatever the zoom
-    readonly property real strokeWidth: 4 / Math.max(0.01, win.viewScale)
+    // Each tool's size in screen pixels (line width, or brush and eraser diameter) and its range on the slider;
+    // marks keep that size on screen whatever the zoom
+    property var sizes: ({ pen: 4, arrow: 4, rect: 4, blur: 40, eraser: 24 })
+    readonly property var sizeRanges: ({ pen: [1, 24], arrow: [1, 24], rect: [1, 24], blur: [12, 120], eraser: [8, 96] })
+    readonly property real toolSize: win.sizes[win.tool]
+    readonly property real strokeWidth: win.toolSize / Math.max(0.01, win.viewScale)
+    // Tools drawn by hand show a ring of their size instead of the pointer
+    readonly property bool brushTool: win.tool === "pen" || win.tool === "blur" || win.tool === "eraser"
+
+    // The blur brush (blur.js): the capture's own pixels, taken once before any mark
+    property var blurState: null
+
+    function setToolSize(v: real): void {
+        const next = Object.assign({}, win.sizes);
+        next[win.tool] = Math.round(v);
+        win.sizes = next;
+    }
+
+    // Round stamps of the blurred capture from the stroke's last stamp to (x, y)
+    function addBlurStamps(s: var, x: real, y: real): void {
+        const ctx = canvas.getContext("2d");
+        const rad = s.width / 2;
+        const gap = Math.max(1, rad / 3);
+        const last = s.lastStamp;
+        if (!last) {
+            const st = Blur.stamp(win.blurState, ctx, x, y, rad);
+            if (st)
+                s.stamps.push(st);
+            s.lastStamp = { x: x, y: y };
+            return;
+        }
+        const dist = Math.hypot(x - last.x, y - last.y);
+        const n = Math.floor(dist / gap);
+        for (let i = 1; i <= n; i++) {
+            const px = last.x + (x - last.x) * i * gap / dist;
+            const py = last.y + (y - last.y) * i * gap / dist;
+            const st = Blur.stamp(win.blurState, ctx, px, py, rad);
+            if (st)
+                s.stamps.push(st);
+            s.lastStamp = { x: px, y: py };
+        }
+    }
 
     signal finished
 
@@ -100,9 +141,9 @@ StyledWindow {
     }
 
     function hits(s: var, x: real, y: real): bool {
-        const reach = s.width / 2 + 8 / win.viewScale;
+        const reach = s.width / 2 + win.sizes.eraser / 2 / win.viewScale;
         const p = s.points;
-        if (s.type === "pen") {
+        if (s.type === "pen" || s.type === "blur") {
             for (let i = 0; i < p.length; i++) {
                 const q = p[Math.min(i + 1, p.length - 1)];
                 if (win.segDist(x, y, p[i].x, p[i].y, q.x, q.y) <= reach)
@@ -131,6 +172,11 @@ StyledWindow {
 
     function drawShape(ctx: var, s: var): void {
         const p = s.points;
+        if (s.type === "blur") {
+            for (const st of s.stamps)
+                ctx.drawImage(st.img, st.x, st.y);
+            return;
+        }
         ctx.strokeStyle = s.colour;
         ctx.lineWidth = s.width;
         ctx.lineCap = "round";
@@ -272,8 +318,11 @@ StyledWindow {
                         onPaint: {
                             const ctx = getContext("2d");
                             ctx.clearRect(0, 0, width, height);
-                            if (isImageLoaded(url))
+                            if (isImageLoaded(url)) {
                                 ctx.drawImage(url, 0, 0);
+                                if (!win.blurState)
+                                    win.blurState = Blur.create(ctx.getImageData(0, 0, width, height));
+                            }
                             for (const s of win.shapes)
                                 win.drawShape(ctx, s);
                             if (win.current)
@@ -282,8 +331,12 @@ StyledWindow {
                     }
 
                     MouseArea {
+                        id: drawArea
+
                         anchors.fill: parent
-                        cursorShape: win.tool === "eraser" ? Qt.PointingHandCursor : Qt.CrossCursor
+                        // The brushes show their own circle instead
+                        cursorShape: win.brushTool ? Qt.BlankCursor : Qt.CrossCursor
+                        hoverEnabled: true
                         preventStealing: true
 
                         function at(mouse: var): var {
@@ -296,12 +349,18 @@ StyledWindow {
                                 win.eraseAt(p.x, p.y);
                                 return;
                             }
+                            if (win.tool === "blur" && !win.blurState)
+                                return;
                             win.current = {
                                 type: win.tool,
                                 colour: win.penColour.toString(),
                                 width: win.strokeWidth,
-                                points: [{ x: p.x, y: p.y }]
+                                points: [{ x: p.x, y: p.y }],
+                                stamps: [],
+                                lastStamp: null
                             };
+                            if (win.tool === "blur")
+                                win.addBlurStamps(win.current, p.x, p.y);
                             canvas.requestPaint();
                         }
                         onPositionChanged: mouse => {
@@ -314,7 +373,9 @@ StyledWindow {
                             if (!win.current)
                                 return;
                             const pts = win.current.points;
-                            if (win.current.type === "pen")
+                            if (win.current.type === "blur")
+                                win.addBlurStamps(win.current, p.x, p.y);
+                            if (win.current.type === "pen" || win.current.type === "blur")
                                 pts.push({ x: p.x, y: p.y });
                             else
                                 pts[1] = { x: p.x, y: p.y };
@@ -324,11 +385,34 @@ StyledWindow {
                             const s = win.current;
                             win.current = null;
                             // A click without a drag leaves no arrow or rectangle
-                            if (s && (s.type === "pen" || s.points.length > 1)) {
+                            if (s && (s.type === "pen" || s.type === "blur" || s.points.length > 1)) {
                                 win.remember();
                                 win.shapes = [...win.shapes, s];
                             }
                             canvas.requestPaint();
+                        }
+                    }
+
+                    // Where the line, the blur or the eraser reaches: a ring of the tool's size (never too small to
+                    // see), light and dark so it shows on any picture
+                    Rectangle {
+                        visible: win.brushTool && drawArea.containsMouse
+                        x: drawArea.mouseX - width / 2
+                        y: drawArea.mouseY - height / 2
+                        width: Math.max(8, win.toolSize)
+                        height: width
+                        radius: width / 2
+                        color: "transparent"
+                        border.width: 1.5
+                        border.color: "white"
+
+                        Rectangle {
+                            anchors.fill: parent
+                            anchors.margins: 1.5
+                            radius: width / 2
+                            color: "transparent"
+                            border.width: 1
+                            border.color: Qt.rgba(0, 0, 0, 0.6)
                         }
                     }
                 }
@@ -342,6 +426,7 @@ StyledWindow {
                             { id: "pen", icon: "draw", label: Tr.tr("Free line") },
                             { id: "arrow", icon: "swap_horiz", label: Tr.tr("Arrow") },
                             { id: "rect", icon: "rectangle", label: Tr.tr("Rectangle") },
+                            { id: "blur", icon: "blur_on", label: Tr.tr("Blur") },
                             { id: "eraser", icon: "ink_eraser", label: Tr.tr("Eraser") }
                         ]
 
@@ -397,6 +482,32 @@ StyledWindow {
                                 }
                             }
                         }
+                    }
+
+                    Rectangle {
+                        Layout.leftMargin: Tokens.spacing.small
+                        Layout.rightMargin: Tokens.spacing.small
+                        implicitWidth: 1
+                        implicitHeight: 24
+                        color: Colours.palette.m3outlineVariant
+                    }
+
+                    // The current tool's size
+                    MaterialIcon {
+                        text: "line_weight"
+                        color: Colours.palette.m3onSurfaceVariant
+                    }
+
+                    StyledSlider {
+                        id: sizeSlider
+
+                        Layout.preferredWidth: 120
+                        implicitHeight: 24
+                        from: win.sizeRanges[win.tool][0]
+                        to: win.sizeRanges[win.tool][1]
+                        value: win.toolSize
+                        // v is the position along the slider (0 to 1)
+                        onInteraction: v => win.setToolSize(sizeSlider.from + v * (sizeSlider.to - sizeSlider.from))
                     }
 
                     IconButton {
