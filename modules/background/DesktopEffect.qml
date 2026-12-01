@@ -2,10 +2,12 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
+import Sylenara.State
 import qs.components.widgets
 import qs.services
 
-// Weather over the wallpaper (rain, storm, snow, fog, sun), from the current activity (Settings → Activities).
+// Weather over the wallpaper (rain, storm, snow, fog, sun), from the current activity (Settings → Activities), while
+// the live wallpaper is on (quick settings).
 // It reads the wallpaper itself, so the drops refract the real picture. It moves at 30 fps and only while the
 // desktop shows (no tiled window on this display): otherwise it stays still on its last frame, which costs
 // nothing to keep on screen.
@@ -20,7 +22,9 @@ Item {
 
     // What the current activity asks for
     readonly property var target: Activities.currentDesktopEffect
-    readonly property int targetMode: Activities.desktopEffects[target.effect] ?? 0
+    // None while the live wallpaper is off (quick settings): it fades out, and back in when turned on
+    readonly property bool live: PersistentState.wallpaperPlaying
+    readonly property int targetMode: live ? (Activities.desktopEffects[target.effect] ?? 0) : 0
     readonly property string activityId: Activities.currentActivity?.id ?? ""
 
     // What is drawn now (set by hand, never bound to the target): it follows the target at once for a
@@ -58,6 +62,8 @@ Item {
     // activity that is not the last one seen starts a switch, and nothing of the new effect is drawn yet
     onTargetChanged: sync()
     onActivityIdChanged: sync()
+    // Later: when this runs, targetMode still has the old value
+    onLiveChanged: Qt.callLater(sync)
 
     function sync(): void {
         const id = Activities.currentActivity?.id ?? "";
