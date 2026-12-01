@@ -2,10 +2,13 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
-## Sin publicar
+## 0.10.0 (2026-12-01)
 
 - **El tiempo en el escritorio:** en Ajustes → Actividades, cada actividad (o todas, desde Principal) puede tener lluvia, tormenta, nieve, niebla o sol sobre su fondo, con su intensidad de 1 % a 100 %. La tormenta tiene además la frecuencia de los rayos, y cada rayo es distinto. El fondo no pierde nitidez, el efecto solo se mueve mientras se ve el escritorio y, al cambiar de actividad, entra a la vez que el fondo nuevo. En **Automático** sigue el tiempo de donde estás.
 - **Vista previa de las actividades:** en Ajustes → Actividades, cada actividad se ve como una pantalla en miniatura, con su fondo entero, su efecto moviéndose y un ejemplo de la shell (barra lateral y una ventana) en sus colores, aunque no sea la actividad actual.
+- **Fondo animado y efecto:** al apagar «Fondo animado» en los ajustes rápidos, el efecto del escritorio también se desvanece, y vuelve al encenderlo.
+- **Lanzador:** la rueda desplaza la lista desde cualquier punto (entre dos aplicaciones no hacía nada), el ratón y el teclado mueven una misma selección y el desplazamiento ya no da tirones.
+- **Atajos:** un clic izquierdo o derecho sin teclas ya no puede guardarse como atajo (al grabar uno, el clic que elegía otra fila podía quedarse como atajo y dispararse con cada clic en el escritorio); los botones del ratón se graban con sus modificadores.
 - **Desplegables de Ajustes:** con la ventana a pantalla completa, las opciones de un desplegable no se podían pulsar; y un desplegable sin sitio debajo ahora se abre hacia arriba.
 
 ## 0.9.0 (2026-11-25)
