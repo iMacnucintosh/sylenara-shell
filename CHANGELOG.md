@@ -2,6 +2,10 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
+## Sin publicar
+
+- **Difuminar en las capturas:** la previsualización de una captura tiene un pincel que emborrona lo que hay debajo (datos que ocultar), con un desenfoque suave y el borde redondo; cada herramienta tiene su tamaño en un deslizador, y la línea libre, el difuminado y la goma enseñan un círculo de su tamaño en lugar del puntero.
+
 ## 0.10.0 (2026-12-01)
 
 - **El tiempo en el escritorio:** en Ajustes → Actividades, cada actividad (o todas, desde Principal) puede tener lluvia, tormenta, nieve, niebla o sol sobre su fondo, con su intensidad de 1 % a 100 %. La tormenta tiene además la frecuencia de los rayos, y cada rayo es distinto. El fondo no pierde nitidez, el efecto solo se mueve mientras se ve el escritorio y, al cambiar de actividad, entra a la vez que el fondo nuevo. En **Automático** sigue el tiempo de donde estás.
