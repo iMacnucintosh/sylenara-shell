@@ -23,8 +23,8 @@ Item {
     property bool separateContent
     property int horizontalContentMargin
 
-    property real openWidth: Math.min(rootParent.width * 0.8, Tokens.sizes.nexus.maxDialogWidth)
-    property real openHeight: Math.min(rootParent.height * 0.8, Tokens.sizes.nexus.maxDialogHeight)
+    property real openWidth: Math.min((rootParent?.width ?? 0) * 0.8, Tokens.sizes.nexus.maxDialogWidth)
+    property real openHeight: Math.min((rootParent?.height ?? 0) * 0.8, Tokens.sizes.nexus.maxDialogHeight)
     property bool open
     // Connected-list shape (default last=true for stacked Nexus rows). Standalone: first+last.
     property bool first: false

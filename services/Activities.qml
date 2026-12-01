@@ -1279,7 +1279,12 @@ Singleton {
         // Drain stdout; the result comes from the exit code (Process has no exitCode property —
         // reading one gave undefined, so every apply counted as failed and was never deduplicated)
         stdout: StdioCollector {}
-        onExited: code => root.onStyleApplyFinished(styleApplyProc.gen, code)
+        // A run cancelled for a newer one ends by SIGTERM: not a failure, the newer run decides
+        onExited: (code, status) => {
+            if (status === 1 && code === 15)
+                return;
+            root.onStyleApplyFinished(styleApplyProc.gen, code);
+        }
     }
 
     Connections {
