@@ -2,6 +2,12 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
+## Sin publicar
+
+- **El tiempo en el escritorio:** en Ajustes → Actividades, cada actividad (o todas, desde Principal) puede tener lluvia, tormenta, nieve, niebla o sol sobre su fondo, con su intensidad de 1 % a 100 %. La tormenta tiene además la frecuencia de los rayos, y cada rayo es distinto. El fondo no pierde nitidez, el efecto solo se mueve mientras se ve el escritorio y, al cambiar de actividad, entra a la vez que el fondo nuevo. En **Automático** sigue el tiempo de donde estás.
+- **Vista previa de las actividades:** en Ajustes → Actividades, cada actividad se ve como una pantalla en miniatura, con su fondo entero, su efecto moviéndose y un ejemplo de la shell (barra lateral y una ventana) en sus colores, aunque no sea la actividad actual.
+- **Desplegables de Ajustes:** con la ventana a pantalla completa, las opciones de un desplegable no se podían pulsar; y un desplegable sin sitio debajo ahora se abre hacia arriba.
+
 ## 0.9.0 (2026-11-25)
 
 - **La barra de Chrome, Chromium y Brave sigue tus colores** y cambia con la actividad y el escritorio. Antes el color se quedaba fijo (una política antigua) y cada cambio de tema intentaba usar sudo sin contraseña y abría Chrome en segundo plano (cientos de veces al día, unos 4 MB de métricas cada vez). Ahora el instalador da al usuario el fichero de política por debajo, dentro del sudo que ya pide (también al actualizar), el tema lo reescribe sin sudo y solo avisa al navegador si está abierto. Si el navegador tiene un tema propio, Sylenara no le impone el color.

@@ -46,10 +46,12 @@ Region {
     }
 
     // Context menus from the bar (e.g. activity pill) open into the passthrough hole;
-    // without a subtract region they paint but never receive clicks.
+    // without a subtract region they paint but never receive clicks. Only menus of this window: one open in
+    // another (a select in Settings) has its own coordinates, and this layer, on top of everything, took
+    // that spot of the screen (in a full screen Settings, right over the menu, which then got no clicks).
     Region {
         readonly property var m: Menus.current
-        readonly property bool open: !!(m && m.expanded)
+        readonly property bool open: !!(m && m.expanded && m.QsWindow.window === root.win)
         // Pad slightly for elevation shadow / rounding.
         readonly property real pad: open ? Tokens.padding.small : 0
 

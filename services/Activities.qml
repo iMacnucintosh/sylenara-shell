@@ -305,6 +305,104 @@ Singleton {
         return style;
     }
 
+    // Effects drawn over the wallpaper (modules/background/DesktopEffect.qml): the mode of weather.frag
+    readonly property var desktopEffects: ({
+            "rain": 1,
+            "storm": 2,
+            "snow": 3,
+            "fog": 4,
+            "sun": 5
+        })
+
+    // "auto": the weather where you are (services/Weather.qml, Open-Meteo's WMO code), as
+    // [effect, intensity, lightning]. A clear sky is sun only by day; cloudy skies have no effect.
+    readonly property var weatherEffects: ({
+            "0": ["sun", 0.5, 0],
+            "1": ["sun", 0.3, 0],
+            "2": ["sun", 0.12, 0],
+            "45": ["fog", 0.6, 0],
+            "48": ["fog", 0.8, 0],
+            "51": ["rain", 0.08, 0],
+            "53": ["rain", 0.15, 0],
+            "55": ["rain", 0.25, 0],
+            "56": ["rain", 0.15, 0],
+            "57": ["rain", 0.25, 0],
+            "61": ["rain", 0.3, 0],
+            "63": ["rain", 0.55, 0],
+            "65": ["rain", 0.85, 0],
+            "66": ["rain", 0.4, 0],
+            "67": ["rain", 0.7, 0],
+            "71": ["snow", 0.25, 0],
+            "73": ["snow", 0.5, 0],
+            "75": ["snow", 0.85, 0],
+            "77": ["snow", 0.2, 0],
+            "80": ["rain", 0.4, 0],
+            "81": ["rain", 0.65, 0],
+            "82": ["rain", 1, 0],
+            "85": ["snow", 0.5, 0],
+            "86": ["snow", 0.85, 0],
+            "95": ["storm", 0.55, 0.4],
+            "96": ["storm", 0.8, 0.6],
+            "99": ["storm", 0.8, 0.75]
+        })
+
+    function weatherEffect(): var {
+        const cc = Weather.cc;
+        const w = cc ? root.weatherEffects[String(cc.weatherCode)] : null;
+        if (!w || (w[0] === "sun" && !cc.isDay))
+            return { effect: "none", intensity: 0.2, lightning: 0.3 };
+        return { effect: w[0], intensity: w[1], lightning: w[2] || 0.3 };
+    }
+
+    // The desktop effect of an activity, inherited from Principal: { effect, intensity (0..1), lightning
+    // (0..1), chosen (what is picked: "auto" or the effect), auto }
+    function desktopEffectFor(activityId: string): var {
+        const p = root.principalEntry() || {};
+        const a = root.activityEntry(activityId || root.principalId) || {};
+        const effect = root.pickStr(a.desktopEffect || "", p.desktopEffect || "", "none");
+        if (effect === "auto")
+            return Object.assign(root.weatherEffect(), { chosen: "auto", auto: true });
+        const intensity = root.pickTri(a.desktopEffectIntensity ?? -1, p.desktopEffectIntensity ?? -1, 20);
+        const lightning = root.pickTri(a.desktopEffectLightning ?? -1, p.desktopEffectLightning ?? -1, 30);
+        const known = root.desktopEffects[effect] ? effect : "none";
+        return {
+            effect: known,
+            intensity: Math.max(1, Math.min(100, intensity)) / 100,
+            lightning: Math.max(1, Math.min(100, lightning)) / 100,
+            chosen: known,
+            auto: false
+        };
+    }
+
+    readonly property var currentDesktopEffect: {
+        void root.styleRevision;
+        return root.desktopEffectFor(root.currentActivity?.id ?? root.principalId);
+    }
+
+    function setDesktopEffect(activityId: string, effect: string): void {
+        const entry = root.activityEntry(activityId);
+        if (!entry)
+            return;
+        entry.desktopEffect = effect;
+        root.styleRevision++;
+    }
+
+    function setDesktopEffectLightning(activityId: string, often: int): void {
+        const entry = root.activityEntry(activityId);
+        if (!entry)
+            return;
+        entry.desktopEffectLightning = Math.max(1, Math.min(100, often));
+        root.styleRevision++;
+    }
+
+    function setDesktopEffectIntensity(activityId: string, intensity: int): void {
+        const entry = root.activityEntry(activityId);
+        if (!entry)
+            return;
+        entry.desktopEffectIntensity = Math.max(1, Math.min(100, intensity));
+        root.styleRevision++;
+    }
+
     function ensurePrincipalStyle(): void {
         const p = root.principalEntry();
         if (!p)
@@ -517,6 +615,9 @@ Singleton {
         entry.mode = "";
         entry.transparency = -1;
         entry.lightApps = -1;
+        entry.desktopEffect = "";
+        entry.desktopEffectIntensity = -1;
+        entry.desktopEffectLightning = -1;
         root.refreshLiveStyle();
     }
 
@@ -526,7 +627,8 @@ Singleton {
         const a = root.activityEntry(activityId);
         if (!a)
             return false;
-        return !!(a.wallpaper || a.scheme || a.flavour || a.variant || a.mode || (a.transparency ?? -1) >= 0 || (a.lightApps ?? -1) >= 0);
+        return !!(a.wallpaper || a.scheme || a.flavour || a.variant || a.mode || (a.transparency ?? -1) >= 0 || (a.lightApps ?? -1) >= 0
+                  || a.desktopEffect || (a.desktopEffectIntensity ?? -1) >= 0 || (a.desktopEffectLightning ?? -1) >= 0);
     }
 
     // A rule pins an app to one desktop (workspaceIndex 0…) or to its activity (-1: any of its desktops)

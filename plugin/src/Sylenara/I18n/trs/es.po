@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 08:49+0100\n"
+"POT-Creation-Date: 2026-11-29 19:24+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -4066,6 +4066,46 @@ msgid ""
 msgstr ""
 "Indicadores, rastro y fondo ocupado viven en Paneles → Taskbar → Workspaces"
 
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "Same as Home"
+msgstr "Igual que Principal"
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "None"
+msgstr "Ninguno"
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "Automatic"
+msgstr "Automático"
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "Rain"
+msgstr "Lluvia"
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "Storm"
+msgstr "Tormenta"
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "Snow"
+msgstr "Nieve"
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "Fog"
+msgstr "Niebla"
+
+#: modules/nexus/pages/ShellPage.qml
+msgctxt "desktop effect"
+msgid "Sunny"
+msgstr "Soleado"
+
 #. TRANSLATORS: %1 = workspace id range, e.g. "1–2"
 #: modules/nexus/pages/ShellPage.qml
 #, qt-format
@@ -4148,6 +4188,35 @@ msgid "Keep GTK/Qt apps light even if the shell is dark"
 msgstr "Mantiene las aplicaciones GTK/Qt en claro aunque el shell sea oscuro"
 
 #: modules/nexus/pages/ShellPage.qml
+msgid "Desktop effect"
+msgstr "Efecto de escritorio"
+
+#: modules/nexus/pages/ShellPage.qml
+#, qt-format
+msgid "Follows the weather where you are; now: %1"
+msgstr "Sigue el tiempo de donde estás; ahora: %1"
+
+#: modules/nexus/pages/ShellPage.qml
+msgid "Follows the weather where you are"
+msgstr "Sigue el tiempo de donde estás"
+
+#: modules/nexus/pages/ShellPage.qml
+msgid "Drawn over the wallpaper; it only moves while the desktop shows"
+msgstr "Se dibuja sobre el fondo; solo se mueve mientras se ve el escritorio"
+
+#: modules/nexus/pages/ShellPage.qml
+msgid "Rain intensity"
+msgstr "Intensidad de la lluvia"
+
+#: modules/nexus/pages/ShellPage.qml
+msgid "Intensity"
+msgstr "Intensidad"
+
+#: modules/nexus/pages/ShellPage.qml
+msgid "Lightning frequency"
+msgstr "Frecuencia de los rayos"
+
+#: modules/nexus/pages/ShellPage.qml
 msgid "Use Home look"
 msgstr "Usar apariencia de Principal"
 
@@ -4166,7 +4235,9 @@ msgstr "Escritorio %1"
 msgid ""
 "These apps move freely between the desktops of this activity, but never out "
 "of it"
-msgstr "Estas apps se mueven libremente entre los escritorios de esta actividad, pero nunca salen de ella"
+msgstr ""
+"Estas apps se mueven libremente entre los escritorios de esta actividad, "
+"pero nunca salen de ella"
 
 #: modules/nexus/pages/ShellPage.qml
 msgid "Add app"

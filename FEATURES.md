@@ -48,6 +48,26 @@ Las actividades que no son la principal pueden **heredar** el look de Home o def
 
 El apply es **un solo proceso** (`scripts/apply-activity-style.py`): evita carreras light/dark y respeta el modo de la activity aunque `smartScheme` esté activo. GTK/Thunar se actualizan con la paleta Material (recarga en vivo vía `colors.css` + `colorreload-gtk-module`).
 
+### Efecto de escritorio (tiempo)
+
+En **Ajustes → Actividades**, cada actividad tiene **Efecto de escritorio**: Ninguno, Lluvia, Tormenta, Nieve, Niebla, Soleado o «Igual que Principal». Lo que se pone en Principal vale para las actividades que no tengan uno propio. Cada efecto tiene su **Intensidad**, de 1 % (apenas se nota) a 100 %; por defecto, 20 %.
+
+- **Lluvia:** cae en vertical en tres capas de profundidad y brilla más sobre las partes oscuras del fondo; unas pocas gotas se quedan en el cristal y bajan despacio, refractando lo que hay detrás. Su 100 % es lluvia constante, nunca un chaparrón.
+- **Tormenta:** oscurece el fondo y lleva lluvia (**Intensidad de la lluvia**) y rayos (**Frecuencia de los rayos**). Cada rayo es distinto: cerca o lejos, desde otro punto del cielo, con uno a cuatro destellos y un tono blanco, azulado o violeta.
+- **Nieve:** copos en cinco capas que derivan con ráfagas de viento, los cercanos grandes y desenfocados; un velo frío y los copos toman la luz del fondo.
+- **Niebla:** una franja en el horizonte con jirones que se mueven y claros; suaviza lo que cubre y toma el color y la luz del fondo.
+- **Soleado:** luz cálida, rayos y un destello de lente con reflejos de colores en línea entre el sol y el centro de la pantalla.
+
+El fondo no pierde nitidez. El efecto solo se mueve, a 30 fps, mientras se ve el escritorio (ninguna ventana en mosaico en esa pantalla); con ventanas encima se queda quieto en su último fotograma. Al cambiar de actividad, el efecto anterior se desvanece enseguida y el nuevo entra a la vez que la transición del fondo nuevo; cambiar los ajustes en la misma actividad se ve al momento.
+
+**Automático** sigue el tiempo de donde estás (el mismo servicio del tiempo del panel, de Open-Meteo, que se actualiza cada hora): lluvia, llovizna y chubascos dan lluvia (más intensa cuanto más llueve), la nieve da nieve, la niebla da niebla y la tormenta da tormenta, con más rayos si hay granizo; despejado o con pocas nubes da sol solo de día. Nublado, o despejado de noche, no da ningún efecto. En automático no hay deslizadores (la intensidad sale del tiempo) y un cambio de tiempo pasa con un fundido.
+
+Config: `desktopEffect` (`""` heredar, `"none"`, `"auto"`, `"rain"`, `"storm"`, `"snow"`, `"fog"`, `"sun"`), `desktopEffectIntensity` y `desktopEffectLightning` (`-1` heredar, `1`–`100`; los rayos, por defecto 30) de cada actividad. El shader es `plugin/src/Sylenara/Shaders/weather.frag`, lo dibuja `components/widgets/WeatherLayer.qml` y la capa del escritorio es `modules/background/DesktopEffect.qml`.
+
+### Vista previa de cada actividad
+
+En **Ajustes → Actividades**, el aspecto de cada actividad se ve como una pantalla en miniatura, con la proporción de tu pantalla: su fondo entero, su efecto de escritorio moviéndose encima y, como ejemplo, la shell en los colores de esa actividad (una barra lateral más grande que la real, con sus actividades, escritorios, reloj e iconos, y una ventana de Seeker flotante), translúcida si la actividad tiene transparencia. Los colores de una actividad que no es la actual no existen hasta que cambias a ella: `scripts/preview-activity-colours.py` los calcula igual que al aplicarla pero sin aplicar nada, solo mientras la página está abierta, y otra vez al cambiar su fondo o su esquema (`services/ActivityLooks.qml`). El componente es `modules/nexus/common/ActivityPreview.qml`.
+
 ### Apps ancladas a un desktop
 
 Desde **Ajustes → Actividades** puedes asociar aplicaciones a un desktop concreto de una activity.  

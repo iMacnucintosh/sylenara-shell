@@ -50,6 +50,13 @@ Variants {
                 sourceComponent: Wallpaper {}
             }
 
+            // Rain and other effects over the wallpaper (Settings → Activities)
+            DesktopEffect {
+                anchors.fill: parent
+                screen: win.modelData
+                wallpaper: wallpaper
+            }
+
             Visualiser {
                 anchors.fill: parent
                 screen: win.modelData
