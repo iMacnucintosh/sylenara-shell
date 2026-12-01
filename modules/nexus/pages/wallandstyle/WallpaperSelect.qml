@@ -74,15 +74,6 @@ PageBase {
             }
         }
 
-        WallItem {
-            imgHeight: Math.round(width * 0.3)
-            radius: Tokens.rounding.extraLarge
-            source: Quickshell.shellPath("assets/wallpaper.webp")
-            text: Tr.tr("Featured wallpaper")
-            fillLabel: false
-            onClicked: root.pickWallpaper(Quickshell.shellPath("assets/wallpaper.webp"))
-        }
-
         StyledText {
             Layout.topMargin: Tokens.spacing.large
             text: Tr.tr("Local wallpapers")

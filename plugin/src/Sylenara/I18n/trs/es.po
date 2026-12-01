@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 09:12+0100\n"
+"POT-Creation-Date: 2026-12-01 14:19+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -4421,10 +4421,6 @@ msgid "Random"
 msgstr "Aleatorio"
 
 #: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
-msgid "Featured wallpaper"
-msgstr "Fondo de pantalla destacado"
-
-#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
 msgid "Local wallpapers"
 msgstr "Fondos de pantalla locales"
 
@@ -6676,13 +6672,3 @@ msgstr "Ajustes"
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgid "Configure the shell"
 msgstr "Configura el shell"
-
-#, qt-format
-#~ msgid "%1 only take effect after a restart."
-#~ msgstr "%1: los cambios se aplican al reiniciar."
-
-#~ msgid "App menu"
-#~ msgstr "Menú de aplicaciones"
-
-#~ msgid "Open the application launcher menu"
-#~ msgstr "Abrir el menú lanzador de aplicaciones"

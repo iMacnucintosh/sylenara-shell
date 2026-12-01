@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 09:18+0100\n"
+"POT-Creation-Date: 2026-12-01 14:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4313,10 +4313,6 @@ msgstr ""
 
 #: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
 msgid "Random"
-msgstr ""
-
-#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
-msgid "Featured wallpaper"
 msgstr ""
 
 #: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
