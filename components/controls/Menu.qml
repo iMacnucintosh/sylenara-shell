@@ -65,7 +65,7 @@ MouseArea {
     parent: {
         void root.expanded;
         // The window of the button it opens from (its own is not known before it is placed)
-        const win = root.attachTo?.QsWindow.window ?? QsWindow.window;
+        const win = root.attachTo ? root.attachTo.QsWindow.window : QsWindow.window;
         if (!win)
             return root.attachTo;
         const contentWin = win as ContentWindow; // If inside the drawer content window, put it inside the interaction wrapper so hover works

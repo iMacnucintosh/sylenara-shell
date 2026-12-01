@@ -103,13 +103,13 @@ Item {
                 color: root.c("surface", root.surfaceAlpha)
 
                 Column {
-                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.horizontalCenter: parent?.horizontalCenter
                     anchors.top: parent.top
                     anchors.topMargin: root.u * 1.4
                     spacing: root.u * 1.2
 
                     MaterialIcon {
-                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.horizontalCenter: parent?.horizontalCenter
                         text: "blur_on"
                         fill: 1
                         color: root.c("primary", -1)
@@ -118,7 +118,7 @@ Item {
 
                     // Activities, this one picked
                     Rectangle {
-                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.horizontalCenter: parent?.horizontalCenter
                         width: root.u * 5
                         height: acts.height + root.u * 1.2
                         radius: width / 2
@@ -158,7 +158,7 @@ Item {
 
                     // Its desktops, the first one active
                     Rectangle {
-                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.horizontalCenter: parent?.horizontalCenter
                         width: root.u * 5
                         height: desks.height + root.u * 1.6
                         radius: width / 2
@@ -176,7 +176,7 @@ Item {
                                 Rectangle {
                                     required property int index
 
-                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    anchors.horizontalCenter: parent?.horizontalCenter
                                     width: root.u * 1.3
                                     height: index === 0 ? root.u * 3.2 : width
                                     radius: width / 2
@@ -188,14 +188,14 @@ Item {
                 }
 
                 Column {
-                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.horizontalCenter: parent?.horizontalCenter
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: root.u * 1.4
                     spacing: root.u * 1.2
 
                     // The clock, hours over minutes
                     Column {
-                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.horizontalCenter: parent?.horizontalCenter
                         spacing: -root.u * 0.4
 
                         Repeater {
@@ -204,7 +204,7 @@ Item {
                             StyledText {
                                 required property string modelData
 
-                                anchors.horizontalCenter: parent.horizontalCenter
+                                anchors.horizontalCenter: parent?.horizontalCenter
                                 text: modelData
                                 color: root.c("secondary", -1)
                                 font.pixelSize: Math.max(1, root.u * 2.2)
@@ -215,7 +215,7 @@ Item {
 
                     // Status icons
                     Rectangle {
-                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.horizontalCenter: parent?.horizontalCenter
                         width: root.u * 5
                         height: status.height + root.u * 1.6
                         radius: width / 2
@@ -233,7 +233,7 @@ Item {
                                 MaterialIcon {
                                     required property string modelData
 
-                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    anchors.horizontalCenter: parent?.horizontalCenter
                                     text: modelData
                                     color: root.c("onSurface", -1)
                                     fontStyle: root.px(root.u * 2.2)
@@ -243,7 +243,7 @@ Item {
                     }
 
                     MaterialIcon {
-                        anchors.horizontalCenter: parent.horizontalCenter
+                        anchors.horizontalCenter: parent?.horizontalCenter
                         text: "power_settings_new"
                         color: root.c("error", -1)
                         fontStyle: root.px(root.u * 2.6)
@@ -300,7 +300,7 @@ Item {
                                     required property string modelData
                                     required property int index
 
-                                    width: parent.width
+                                    width: parent?.width ?? 0
                                     height: root.u * 3
                                     radius: height / 2
                                     color: index === 0 ? root.c("secondaryContainer", -1) : "transparent"
@@ -310,7 +310,7 @@ Item {
 
                                         anchors.left: parent.left
                                         anchors.leftMargin: root.u * 0.9
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        anchors.verticalCenter: parent?.verticalCenter
                                         text: place.modelData
                                         fill: place.index === 0 ? 1 : 0
                                         color: place.index === 0 ? root.c("onSecondaryContainer", -1) : root.c("onSurfaceVariant", -1)
@@ -321,7 +321,7 @@ Item {
                                     Rectangle {
                                         anchors.left: placeIcon.right
                                         anchors.leftMargin: root.u * 0.8
-                                        anchors.verticalCenter: parent.verticalCenter
+                                        anchors.verticalCenter: parent?.verticalCenter
                                         width: (parent.width - placeIcon.width - root.u * 3) * [0.7, 0.85, 0.6, 0.75, 0.55, 0.65][place.index]
                                         height: root.u * 0.6
                                         radius: height / 2
@@ -352,7 +352,7 @@ Item {
                                 MaterialIcon {
                                     required property string modelData
 
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    anchors.verticalCenter: parent?.verticalCenter
                                     text: modelData
                                     color: root.c("onSurfaceVariant", -1)
                                     fontStyle: root.px(root.u * 2)
@@ -360,7 +360,7 @@ Item {
                             }
 
                             Rectangle {
-                                anchors.verticalCenter: parent.verticalCenter
+                                anchors.verticalCenter: parent?.verticalCenter
                                 width: toolbar.width - root.u * 17.6
                                 height: root.u * 3.2
                                 radius: height / 2
@@ -369,7 +369,7 @@ Item {
                                 Rectangle {
                                     anchors.left: parent.left
                                     anchors.leftMargin: root.u * 1.4
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    anchors.verticalCenter: parent?.verticalCenter
                                     width: parent.width * 0.4
                                     height: root.u * 0.6
                                     radius: height / 2
@@ -383,7 +383,7 @@ Item {
                                 MaterialIcon {
                                     required property string modelData
 
-                                    anchors.verticalCenter: parent.verticalCenter
+                                    anchors.verticalCenter: parent?.verticalCenter
                                     text: modelData
                                     color: root.c("onSurfaceVariant", -1)
                                     fontStyle: root.px(root.u * 2)
@@ -395,7 +395,7 @@ Item {
                         Grid {
                             anchors.top: toolbar.bottom
                             anchors.topMargin: root.u * 2
-                            anchors.horizontalCenter: parent.horizontalCenter
+                            anchors.horizontalCenter: parent?.horizontalCenter
                             columns: 4
                             columnSpacing: root.u * 1.2
                             rowSpacing: root.u * 1
@@ -415,7 +415,7 @@ Item {
                                     color: index === 1 ? root.c("primaryContainer", 0.9) : "transparent"
 
                                     MaterialIcon {
-                                        anchors.horizontalCenter: parent.horizontalCenter
+                                        anchors.horizontalCenter: parent?.horizontalCenter
                                         anchors.top: parent.top
                                         anchors.topMargin: root.u * 0.4
                                         text: file.modelData
@@ -425,7 +425,7 @@ Item {
                                     }
 
                                     Rectangle {
-                                        anchors.horizontalCenter: parent.horizontalCenter
+                                        anchors.horizontalCenter: parent?.horizontalCenter
                                         anchors.bottom: parent.bottom
                                         anchors.bottomMargin: root.u * 0.9
                                         width: parent.width * [0.7, 0.55, 0.8, 0.6, 0.65, 0.75, 0.5, 0.6][file.index]
