@@ -2,7 +2,7 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
-## Sin publicar
+## 0.11.0 (2026-12-01)
 
 - **Difuminar en las capturas:** la previsualización de una captura tiene un pincel que emborrona lo que hay debajo (datos que ocultar), con un desenfoque suave y el borde redondo; cada herramienta tiene su tamaño en un deslizador, y la línea libre, el difuminado y la goma enseñan un círculo de su tamaño en lugar del puntero.
 
