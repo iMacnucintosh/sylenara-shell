@@ -14,7 +14,9 @@ Singleton {
     property list<real> weights: [1]
 
     readonly property var fzf: useFuzzy ? [] : new Fzf.Finder(list, Object.assign({
-        selector
+        selector,
+        // fzf's default smart case turned case-sensitive as soon as the query had a capital letter
+        casing: "case-insensitive"
     }, extraOpts))
     readonly property list<var> fuzzyPrepped: useFuzzy ? list.map(e => {
         const obj = {
