@@ -8,6 +8,7 @@ Item {
     id: root
 
     required property M3Variants.Variant modelData
+    required property int index
     required property var list
 
     implicitHeight: Tokens.sizes.launcher.itemHeight
@@ -17,6 +18,14 @@ Item {
 
     StateLayer {
         radius: Tokens.rounding.large
+
+        // One selection: the pointer moves the list's highlight (the one the keyboard moves and Enter opens)
+        // instead of drawing a second one of its own
+        stateOpacity: 0
+        onContainsMouseChanged: {
+            if (containsMouse)
+                root.ListView.view?.selectFromPointer(root.index);
+        }
         onClicked: root.modelData?.onClicked(root.list)
     }
 
