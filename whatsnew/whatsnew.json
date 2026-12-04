@@ -2,6 +2,66 @@
     "_comment": "What's new after an update (services/Welcome.qml, modules/welcome/WhatsNewWindow.qml): per version, the highlights worth a card, in every language, with an optional screenshot (whatsnew/<version>/<file>.webp, about 1280x800, 100-200 KB). The full list of changes is CHANGELOG.md. A version is shown once, to whoever updates to it or past it.",
     "versions": [
         {
+            "version": "0.12.0",
+            "highlights": [
+                {
+                    "icon": "calculate",
+                    "title": {
+                        "en": "Sums right in the launcher",
+                        "es": "Cuentas en el lanzador"
+                    },
+                    "text": {
+                        "en": "Type 3*3, 10/3 or 200*15% and the result shows in a card. Enter copies it.",
+                        "es": "Escribe 3*3, 10/3 o 200*15 % y el resultado sale en una tarjeta. Intro lo copia."
+                    }
+                },
+                {
+                    "icon": "bolt",
+                    "title": {
+                        "en": "Commands as you search",
+                        "es": "Comandos al buscar"
+                    },
+                    "text": {
+                        "en": "Type «lock», «dark» or «screen» and the matching commands show under the apps: lock, dark mode, restart the shell and every kind of screenshot.",
+                        "es": "Escribe «bloq», «oscu» o «captu» y salen los comandos que encajan debajo de las apps: bloquear, modo oscuro, reiniciar la shell y todos los tipos de captura."
+                    }
+                },
+                {
+                    "icon": "content_paste",
+                    "title": {
+                        "en": "History and favourites, apart",
+                        "es": "Historial y favoritos, por separado"
+                    },
+                    "text": {
+                        "en": "The clipboard opens on the history; your favourites, passwords included, only show in their own tab. Long texts, JSON and code get a preview.",
+                        "es": "El portapapeles se abre en el historial; tus favoritos, contraseñas incluidas, solo salen en su pestaña. Los textos largos, el JSON y el código tienen vista previa."
+                    }
+                },
+                {
+                    "icon": "history",
+                    "title": {
+                        "en": "Every release, whenever you want",
+                        "es": "Todas las versiones, cuando quieras"
+                    },
+                    "text": {
+                        "en": "Settings → About opens the release history: each version with its highlights, its presentation and all its changes.",
+                        "es": "Ajustes → Acerca de abre el historial de versiones: cada una con sus novedades, su presentación y todos sus cambios."
+                    }
+                },
+                {
+                    "icon": "foggy",
+                    "title": {
+                        "en": "Fog that looks real",
+                        "es": "Niebla de verdad"
+                    },
+                    "text": {
+                        "en": "Banks of mist drift around the horizon and low over the ground, and the wallpaper stays sharp.",
+                        "es": "Bancos de niebla que se mueven por el horizonte y a ras de suelo, sin que el fondo pierda nitidez."
+                    }
+                }
+            ]
+        },
+        {
             "version": "0.11.0",
             "highlights": [
                 {

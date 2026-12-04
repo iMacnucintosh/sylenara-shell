@@ -2,7 +2,7 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
-## Sin publicar
+## 0.12.0 (2026-12-04)
 
 - **Lanzador más fluido:** la lista se ha rehecho. La rueda avanza dos filas por muesca con un deslizamiento corto, reacciona al momento al girar al revés y se acelera al girar rápido; el panel táctil va 1:1. Mientras se desplaza, la selección se queda en su fila y, al parar, pasa a la que está bajo el puntero. Pulsar una app deja una onda y la fila cede un poco.
 - **La búsqueda del lanzador no distingue mayúsculas:** «Fire» encuentra Firefox.
@@ -17,6 +17,8 @@ Cambios relevantes de este fork respecto a releases internas. El detalle de uso 
 - **Comandos del lanzador (`>`) al día:** quedan Modo oscuro (como la luna de los ajustes rápidos), Bloquear, Suspender y Ajustes, y Apagar, Reiniciar y Cerrar sesión con las acciones peligrosas activadas. Esquema, variante, fondo y fondo aleatorio se van: cambiaban el aspecto saltándose la actividad y se perdían al siguiente cambio. Ajustes ya abre la ventana (antes no hacía nada) y Suspender ya no habla de hibernar.
 - **Fondo aleatorio y fondo del escritorio vacío:** el botón «Aleatorio» de Ajustes → Fondos y el selector que sale sin fondo lo guardan en la actividad, como el resto del aspecto.
 - **Sin el «fondo destacado»** en Ajustes → Fondos: era una imagen fija heredada.
+- **Notificaciones:** cada grupo se ve en su tarjeta, destacada del panel.
+- **Interruptor del fondo animado** con icono del tiempo, y la página de Pantalla más ordenada (la sincronización adaptativa explica en su fila lo que hace).
 
 ## 0.11.0 (2026-12-01)
 
