@@ -5,7 +5,6 @@ import Quickshell
 import Quickshell.Widgets
 import Sylenara.Components
 import Sylenara.Config
-import Sylenara.I18n
 import qs.components
 import qs.components.controls
 import qs.services
@@ -17,71 +16,18 @@ Item {
 
     required property DesktopEntry modelData
     required property int index
-    required property ScreenState screenState
 
     implicitHeight: Tokens.sizes.launcher.itemHeight
 
     anchors.left: parent?.left
     anchors.right: parent?.right
+    // Gives a little under a held button
+    scale: ListView.view?.pressedIndex === index ? 0.97 : 1
 
-    StateLayer {
-        id: layer
-
-        radius: Tokens.rounding.large
-
-        // One selection: the pointer moves the list's highlight (the one the keyboard moves and Enter opens)
-        // instead of drawing a second one of its own
-        stateOpacity: 0
-        onContainsMouseChanged: {
-            if (containsMouse)
-                root.ListView.view?.selectFromPointer(root.index);
+    Behavior on scale {
+        Anim {
+            type: Anim.FastSpatial
         }
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
-        onClicked: event => {
-            if (event.button === Qt.RightButton) {
-                // Menus.activate closes any other open menu first
-                contextMenu.expanded = true;
-                event.accepted = true;
-                return;
-            }
-            Apps.launch(root.modelData);
-            root.screenState.launcher = false;
-        }
-    }
-
-    Menu {
-        id: contextMenu
-
-        attachTo: root
-        attachSideX: Menu.Left
-        attachSideY: Menu.Bottom
-        thisSideX: Menu.Left
-        thisSideY: Menu.Top
-        marginX: Tokens.padding.medium
-        marginY: Tokens.padding.extraSmall
-
-        items: [
-            MenuItem {
-                icon: "edit"
-                text: Tr.tr("Edit application…")
-                onClicked: Apps.requestEdit(root.modelData)
-            },
-            MenuItem {
-                icon: Apps.isFavourite(root.modelData?.id ?? "") ? "star" : "star_outline"
-                text: Apps.isFavourite(root.modelData?.id ?? "") ? Tr.tr("Remove from favourites") : Tr.tr("Add to favourites")
-                onClicked: Apps.toggleFavourite(root.modelData.id)
-            },
-            MenuItem {
-                icon: "visibility_off"
-                text: Tr.tr("Hide from launcher")
-                onClicked: Apps.hideFromLauncher(root.modelData.id)
-            },
-            MenuItem {
-                icon: "restart_alt"
-                text: Tr.tr("Reset customization")
-                onClicked: Apps.resetDesktopOverride(root.modelData.id)
-            }
-        ]
     }
 
     Item {
@@ -105,14 +51,14 @@ Item {
                 anchors.fill: parent
                 asynchronous: true
                 source: icon.iconSource
-                visible: icon.iconSource.length > 0 && status === Image.Ready
+                visible: icon.iconSource.length > 0 && status !== Image.Error
             }
 
             StyledRect {
                 anchors.fill: parent
                 radius: width * 0.22
                 color: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
-                visible: !iconImage.visible
+                visible: icon.iconSource.length === 0 || iconImage.status === Image.Error
 
                 MaterialIcon {
                     anchors.centerIn: parent
@@ -128,7 +74,7 @@ Item {
             anchors.leftMargin: Tokens.spacing.medium
             anchors.verticalCenter: icon.verticalCenter
 
-            implicitWidth: parent.width - icon.width - favouriteIcon.width
+            implicitWidth: parent.width - icon.width - (favouriteIcon.visible ? favouriteIcon.width : 0)
             implicitHeight: name.implicitHeight + comment.implicitHeight
 
             StyledText {
@@ -146,25 +92,21 @@ Item {
                 color: Colours.palette.m3outline
 
                 elide: Text.ElideRight
-                width: root.width - icon.width - favouriteIcon.width - Tokens.rounding.extraLargeIncreased
+                width: root.width - icon.width - (favouriteIcon.visible ? favouriteIcon.width : 0) - Tokens.rounding.extraLargeIncreased
 
                 anchors.top: name.bottom
             }
         }
 
-        Loader {
+        MaterialIcon {
             id: favouriteIcon
 
-            asynchronous: true
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
-            active: root.modelData && Strings.testRegexList(GlobalConfig.launcher.favouriteApps, root.modelData.id)
-
-            sourceComponent: MaterialIcon {
-                text: "favorite"
-                fill: 1
-                color: Colours.palette.m3primary
-            }
+            visible: !!root.modelData && Strings.testRegexList(GlobalConfig.launcher.favouriteApps, root.modelData.id)
+            text: "favorite"
+            fill: 1
+            color: Colours.palette.m3primary
         }
     }
 }

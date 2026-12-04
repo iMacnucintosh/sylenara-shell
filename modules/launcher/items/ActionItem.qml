@@ -14,18 +14,13 @@ Item {
 
     anchors.left: parent?.left
     anchors.right: parent?.right
+    // Gives a little under a held button
+    scale: ListView.view?.pressedIndex === index ? 0.97 : 1
 
-    StateLayer {
-        radius: Tokens.rounding.large
-
-        // One selection: the pointer moves the list's highlight (the one the keyboard moves and Enter opens)
-        // instead of drawing a second one of its own
-        stateOpacity: 0
-        onContainsMouseChanged: {
-            if (containsMouse)
-                root.ListView.view?.selectFromPointer(root.index);
+    Behavior on scale {
+        Anim {
+            type: Anim.FastSpatial
         }
-        onClicked: root.modelData?.onClicked(root.list)
     }
 
     Item {
