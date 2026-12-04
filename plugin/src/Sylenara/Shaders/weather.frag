@@ -6,7 +6,7 @@
 //   2 storm  heavier rain, a darker sky and flashes of lightning (`lightning` sets how often)
 //   3 snow   flakes in five layers of depth carried by the wind (drifts and gusts), the near ones big
 //            and out of focus, lit by the scene, in a faint cold haze
-//   4 fog    mist settling around the horizon in drifting wisps, in the colour of the scene's light
+//   4 fog    banks of mist around the horizon and low over the ground, over a light haze
 //   5 sun    sunlight shining into the camera from the top corner: warm glow, soft rays and lens flare
 // The wallpaper keeps its sharpness: every effect adds to it, none blurs it. `intensity` (0.01..1) goes
 // from barely there to the strongest each effect allows.
@@ -219,32 +219,38 @@ vec3 snow(vec3 colour, vec2 g, float k) {
 
 // ── Fog ─────────────────────────────────────────────────────────────────────────────────────────────
 
-// Mist settling over the landscape: thickest in a band around the middle of the picture, where the horizon
-// and the distance usually are, thinning towards the sky and staying a little over the ground. It moves in
-// long wisps at two depths with clearings that open and close, takes the colour of the scene's light,
-// glows around bright parts and softens what it covers, only as much as it covers it. Needs the wallpaper
-// with mipmaps (DesktopEffect turns them on for fog).
+// Fog in banks: clouds of mist with a shape, lying around the horizon and low over the ground (or water),
+// drifting at two depths and opening in slow clearings, over a light haze that only softens the distance.
+// The wallpaper keeps its full resolution (no blur: lower mip levels looked pixelated); the mist hides it
+// by covering it with the pale colour of the scene's light, glowing around bright parts.
 vec3 fog(vec3 colour, vec2 uv, vec2 g, float k) {
-    // Where it settles: a wide band around the horizon, less above, some below
-    float band = exp(-pow((uv.y - 0.55) / 0.3, 2.0));
-    float height = mix(0.3, 1.0, band) * mix(0.75, 1.0, smoothstep(0.2, 0.6, uv.y));
+    // Where the banks lie: a band around the horizon and a layer low over the ground
+    float horizon = exp(-pow((uv.y - 0.58) / 0.22, 2.0));
+    float ground = smoothstep(0.6, 0.95, uv.y) * 0.8;
+    float place = max(horizon, ground);
 
-    // Wisps: stretched sideways, two layers drifting at their own pace, and slow clearings
-    vec2 drift = vec2(time * 0.008, 0.0);
-    float wisps = fbm(vec2(g.x * 0.8, g.y * 3.2) + drift + 3.0) * 0.6
-                + fbm(vec2(g.x * 1.6, g.y * 5.0) - drift * 2.4 + vec2(0.0, time * 0.003) + 11.0) * 0.4;
-    float clearing = smoothstep(0.25, 0.65, noise(vec2(g.x * 0.5 + time * 0.004, g.y * 0.8 + 2.0)));
-    float banks = clamp(wisps * 1.3 - 0.15, 0.0, 1.0) * mix(0.6, 1.0, clearing);
-    float amount = clamp(k * 1.7 * height * banks, 0.0, 0.9);
+    // Their shape: big soft clouds stretched sideways, two layers at their own pace, and clearings
+    vec2 drift = vec2(time * 0.01, 0.0);
+    float far = fbm(vec2(g.x * 0.55, g.y * 1.7) + drift + 3.0);
+    float near = fbm(vec2(g.x * 1.1, g.y * 2.8) - drift * 2.2 + vec2(0.0, time * 0.004) + 11.0);
+    float clouds = smoothstep(0.32, 0.7, far * 0.65 + near * 0.45);
+    float clearing = smoothstep(0.2, 0.7, noise(vec2(g.x * 0.3 + time * 0.005, g.y * 0.5 + 2.0)));
+    float banks = clouds * mix(0.5, 1.0, clearing) * place;
 
-    // Softer where the mist is thick, sharp where it is not
-    colour = mix(colour, textureLod(source, uv, 1.5 * amount).rgb, smoothstep(0.25, 0.75, amount));
+    // A light haze everywhere (the distance), the banks on top of it. Twice the range of the other effects:
+    // 50 % is a clear fog already, 100 % hides most of the picture
+    float f = k * 2.0;
+    float haze = f * 0.18 * mix(0.6, 1.0, horizon);
+    float amount = clamp(haze + f * 1.15 * banks, 0.0, 0.96);
 
-    // The colour of the scene's light, made pale; and a glow around its bright parts
+    // The colour of the scene's light, made pale, and a glow around its bright parts
     vec3 ambient = textureLod(source, uv, 7.0).rgb;
-    vec3 tone = mix(ambient, vec3(luminance(ambient)), 0.35) * 0.5 + vec3(0.5);
-    vec3 glow = textureLod(source, uv, 5.0).rgb;
-    float bright = smoothstep(0.5, 0.95, luminance(glow));
+    vec3 tone = mix(ambient, vec3(luminance(ambient)), 0.45) * 0.45 + vec3(0.52);
+    vec3 glow = textureLod(source, uv, 6.0).rgb;
+    float bright = smoothstep(0.45, 0.95, luminance(glow));
+
+    // What the mist covers drains a little of its colour before it is covered
+    colour = mix(colour, vec3(luminance(colour)), amount * 0.3);
     return mix(colour, tone, amount) + glow * bright * amount * 0.2;
 }
 
