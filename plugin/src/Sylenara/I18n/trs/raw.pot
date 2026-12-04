@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 11:17+0100\n"
+"POT-Creation-Date: 2026-12-04 12:17+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -46,6 +46,11 @@ msgstr ""
 
 #: components/filedialog/FileDialog.qml
 msgid "Select"
+msgstr ""
+
+#: components/WindowFrame.qml modules/nexus/Nexus.qml
+#: modules/nexus/pages/UpdatesPage.qml
+msgid "Close"
 msgstr ""
 
 #: daemons/BatteryMonitor.qml
@@ -588,25 +593,16 @@ msgstr ""
 msgid "Connecting..."
 msgstr ""
 
-#: modules/clipboard/Panel.qml modules/nexus/pages/panels/UtilitiesPanel.qml
-msgid "Clipboard"
-msgstr ""
-
-#: modules/clipboard/Panel.qml
-msgid "Clear history"
-msgstr ""
-
-#: modules/clipboard/Panel.qml modules/nexus/Nexus.qml
-#: modules/nexus/pages/UpdatesPage.qml modules/welcome/WhatsNewWindow.qml
-msgid "Close"
-msgstr ""
-
 #: modules/clipboard/Panel.qml
 msgid "Search clipboard…"
 msgstr ""
 
 #: modules/clipboard/Panel.qml
 msgid "History"
+msgstr ""
+
+#: modules/clipboard/Panel.qml
+msgid "Clear history"
 msgstr ""
 
 #: modules/clipboard/Panel.qml
@@ -1691,12 +1687,8 @@ msgstr ""
 msgid "Versions, hardware, software"
 msgstr ""
 
-#: modules/nexus/pages/AboutPage.qml
-msgid "Welcome guide"
-msgstr ""
-
-#: modules/nexus/pages/AboutPage.qml modules/welcome/WhatsNewWindow.qml
-msgid "What's new"
+#: modules/nexus/pages/AboutPage.qml modules/welcome/ReleaseHistoryWindow.qml
+msgid "Release history"
 msgstr ""
 
 #: modules/nexus/pages/AboutPage.qml
@@ -2269,26 +2261,16 @@ msgid "Always"
 msgstr ""
 
 #: modules/nexus/pages/DisplayPage.qml
-msgid "Currently active on this output"
-msgstr ""
-
-#: modules/nexus/pages/DisplayPage.qml
-msgid "Currently inactive on this output"
-msgstr ""
-
-#: modules/nexus/pages/DisplayPage.qml
 #, qt-format
 msgid "This connection tops out at %1 Hz. The panel may support a higher rate over DisplayPort."
 msgstr ""
 
 #: modules/nexus/pages/DisplayPage.qml
-#: modules/nexus/pages/panels/UtilitiesPanel.qml
-#: modules/utilities/cards/Toggles.qml
-msgid "Compact layout"
+msgid "Automatic HDR"
 msgstr ""
 
 #: modules/nexus/pages/DisplayPage.qml
-msgid "Session toggle for zero gaps/rounding lives in Panels → Utilities"
+msgid "When a fullscreen window asks for it. Chrome and Electron apps ask with no reason"
 msgstr ""
 
 #: modules/nexus/pages/ExtensionsPage.qml
@@ -3493,6 +3475,11 @@ msgid "Everything dark, light apps included, over every activity's look"
 msgstr ""
 
 #: modules/nexus/pages/panels/UtilitiesPanel.qml
+#: modules/utilities/cards/Toggles.qml
+msgid "Compact layout"
+msgstr ""
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
 msgid "Maximise screen use: no frame or gaps"
 msgstr ""
 
@@ -3507,6 +3494,10 @@ msgstr ""
 
 #: modules/nexus/pages/panels/UtilitiesPanel.qml
 msgid "Connect or disconnect the VPN"
+msgstr ""
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Clipboard"
 msgstr ""
 
 #: modules/nexus/pages/panels/UtilitiesPanel.qml
@@ -4468,6 +4459,47 @@ msgctxt "button"
 msgid "Delete"
 msgstr ""
 
+#. TRANSLATORS: %1 = a version, e.g. 0.11.0
+#: modules/welcome/ReleaseHistoryWindow.qml
+#, qt-format
+msgid "Version %1"
+msgstr ""
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgid "In development"
+msgstr ""
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgid "Not released yet"
+msgstr ""
+
+#. TRANSLATORS: %1 = the installed version
+#: modules/welcome/ReleaseHistoryWindow.qml
+#, qt-format
+msgid "You have %1"
+msgstr ""
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgid "Changes not released yet"
+msgstr ""
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgctxt "release history: the version you have"
+msgid "Installed"
+msgstr ""
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgid "Presentation"
+msgstr ""
+
+#: modules/welcome/ReleaseHistoryWindow.qml modules/welcome/WhatsNewWindow.qml
+msgid "Every change"
+msgstr ""
+
+#: modules/welcome/ReleaseHistoryWindow.qml modules/welcome/WhatsNewWindow.qml
+msgid "The list of changes is not available."
+msgstr ""
+
 #: modules/welcome/WelcomeWindow.qml
 msgid "Welcome to Sylenara"
 msgstr ""
@@ -4656,18 +4688,14 @@ msgstr ""
 msgid "Done"
 msgstr ""
 
+#: modules/welcome/WhatsNewWindow.qml
+msgid "What's new"
+msgstr ""
+
 #. TRANSLATORS: %1 = the version Sylenara was updated to
 #: modules/welcome/WhatsNewWindow.qml
 #, qt-format
 msgid "Sylenara was updated to %1"
-msgstr ""
-
-#: modules/welcome/WhatsNewWindow.qml
-msgid "Every change"
-msgstr ""
-
-#: modules/welcome/WhatsNewWindow.qml
-msgid "The list of changes is not available."
 msgstr ""
 
 #: modules/windowinfo/Buttons.qml
@@ -5027,15 +5055,19 @@ msgid "%1 Hz"
 msgstr ""
 
 #: services/Displays.qml
-msgid "Adaptive Sync stays on, including the desktop"
+msgid "On all the time, the desktop too"
 msgstr ""
 
 #: services/Displays.qml
-msgid "Adaptive Sync only while a window is fullscreen"
+msgid "Only with a fullscreen window · on now"
 msgstr ""
 
 #: services/Displays.qml
-msgid "Fixed refresh rate; least flicker on flaky HDMI FreeSync"
+msgid "Only with a fullscreen window · off now"
+msgstr ""
+
+#: services/Displays.qml
+msgid "Fixed refresh rate, the least flicker over HDMI"
 msgstr ""
 
 #: services/Displays.qml

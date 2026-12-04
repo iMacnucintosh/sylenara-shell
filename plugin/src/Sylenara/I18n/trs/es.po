@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 11:17+0100\n"
+"POT-Creation-Date: 2026-12-04 12:17+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -46,6 +46,11 @@ msgstr "Selecciona un archivo"
 #: components/filedialog/FileDialog.qml
 msgid "Select"
 msgstr "Seleccionar"
+
+#: components/WindowFrame.qml modules/nexus/Nexus.qml
+#: modules/nexus/pages/UpdatesPage.qml
+msgid "Close"
+msgstr "Cerrar"
 
 #: daemons/BatteryMonitor.qml
 msgid "Battery warning"
@@ -587,19 +592,6 @@ msgstr "Error de conexión. Comprueba la contraseña e inténtalo de nuevo."
 msgid "Connecting..."
 msgstr "Conectando..."
 
-#: modules/clipboard/Panel.qml modules/nexus/pages/panels/UtilitiesPanel.qml
-msgid "Clipboard"
-msgstr "Portapapeles"
-
-#: modules/clipboard/Panel.qml
-msgid "Clear history"
-msgstr "Borrar historial"
-
-#: modules/clipboard/Panel.qml modules/nexus/Nexus.qml
-#: modules/nexus/pages/UpdatesPage.qml modules/welcome/WhatsNewWindow.qml
-msgid "Close"
-msgstr "Cerrar"
-
 #: modules/clipboard/Panel.qml
 msgid "Search clipboard…"
 msgstr "Buscar en el portapapeles…"
@@ -607,6 +599,10 @@ msgstr "Buscar en el portapapeles…"
 #: modules/clipboard/Panel.qml
 msgid "History"
 msgstr "Historial"
+
+#: modules/clipboard/Panel.qml
+msgid "Clear history"
+msgstr "Borrar historial"
 
 #: modules/clipboard/Panel.qml
 msgid "Favourites"
@@ -618,7 +614,8 @@ msgstr "Sin resultados"
 
 #: modules/clipboard/Panel.qml
 msgid "No favourites yet. Mark an entry with the star to keep it here."
-msgstr "Aún no hay favoritos. Marca una entrada con la estrella para guardarla aquí."
+msgstr ""
+"Aún no hay favoritos. Marca una entrada con la estrella para guardarla aquí."
 
 #: modules/clipboard/Panel.qml
 msgid "Clipboard is empty"
@@ -1708,13 +1705,9 @@ msgstr "Información del sistema"
 msgid "Versions, hardware, software"
 msgstr "Versiones, hardware, software"
 
-#: modules/nexus/pages/AboutPage.qml
-msgid "Welcome guide"
-msgstr "Guía de bienvenida"
-
-#: modules/nexus/pages/AboutPage.qml modules/welcome/WhatsNewWindow.qml
-msgid "What's new"
-msgstr "Novedades"
+#: modules/nexus/pages/AboutPage.qml modules/welcome/ReleaseHistoryWindow.qml
+msgid "Release history"
+msgstr "Historial de versiones"
 
 #: modules/nexus/pages/AboutPage.qml
 msgid "Hostname"
@@ -2296,14 +2289,6 @@ msgid "Always"
 msgstr "Siempre"
 
 #: modules/nexus/pages/DisplayPage.qml
-msgid "Currently active on this output"
-msgstr "Activa ahora en esta salida"
-
-#: modules/nexus/pages/DisplayPage.qml
-msgid "Currently inactive on this output"
-msgstr "Inactiva ahora en esta salida"
-
-#: modules/nexus/pages/DisplayPage.qml
 #, qt-format
 msgid ""
 "This connection tops out at %1 Hz. The panel may support a higher rate over "
@@ -2313,14 +2298,16 @@ msgstr ""
 "DisplayPort."
 
 #: modules/nexus/pages/DisplayPage.qml
-#: modules/nexus/pages/panels/UtilitiesPanel.qml
-#: modules/utilities/cards/Toggles.qml
-msgid "Compact layout"
-msgstr "Diseño compacto"
+msgid "Automatic HDR"
+msgstr "HDR automático"
 
 #: modules/nexus/pages/DisplayPage.qml
-msgid "Session toggle for zero gaps/rounding lives in Panels → Utilities"
-msgstr "El interruptor de sesión sin gaps/redondeo vive en Paneles → Utilities"
+msgid ""
+"When a fullscreen window asks for it. Chrome and Electron apps ask with no "
+"reason"
+msgstr ""
+"Cuando una ventana a pantalla completa lo pide. Chrome y las apps Electron "
+"lo piden sin motivo"
 
 #: modules/nexus/pages/ExtensionsPage.qml
 msgid "Find more in Things"
@@ -3565,6 +3552,11 @@ msgstr ""
 "actividad"
 
 #: modules/nexus/pages/panels/UtilitiesPanel.qml
+#: modules/utilities/cards/Toggles.qml
+msgid "Compact layout"
+msgstr "Diseño compacto"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
 msgid "Maximise screen use: no frame or gaps"
 msgstr "Aprovechar la pantalla: sin marco ni huecos"
 
@@ -3580,6 +3572,10 @@ msgstr "Silenciar notificaciones"
 #: modules/nexus/pages/panels/UtilitiesPanel.qml
 msgid "Connect or disconnect the VPN"
 msgstr "Conectar o desconectar la VPN"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Clipboard"
+msgstr "Portapapeles"
 
 #: modules/nexus/pages/panels/UtilitiesPanel.qml
 msgid "Floating popout (Super+Shift+V) backed by cliphist"
@@ -4573,6 +4569,47 @@ msgctxt "button"
 msgid "Delete"
 msgstr "Eliminar"
 
+#. TRANSLATORS: %1 = a version, e.g. 0.11.0
+#: modules/welcome/ReleaseHistoryWindow.qml
+#, qt-format
+msgid "Version %1"
+msgstr "Versión %1"
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgid "In development"
+msgstr "En desarrollo"
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgid "Not released yet"
+msgstr "Sin publicar"
+
+#. TRANSLATORS: %1 = the installed version
+#: modules/welcome/ReleaseHistoryWindow.qml
+#, qt-format
+msgid "You have %1"
+msgstr "Tienes la %1"
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgid "Changes not released yet"
+msgstr "Cambios aún sin publicar"
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgctxt "release history: the version you have"
+msgid "Installed"
+msgstr "Instalada"
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgid "Presentation"
+msgstr "Presentación"
+
+#: modules/welcome/ReleaseHistoryWindow.qml modules/welcome/WhatsNewWindow.qml
+msgid "Every change"
+msgstr "Todos los cambios"
+
+#: modules/welcome/ReleaseHistoryWindow.qml modules/welcome/WhatsNewWindow.qml
+msgid "The list of changes is not available."
+msgstr "La lista de cambios no está disponible."
+
 #: modules/welcome/WelcomeWindow.qml
 msgid "Welcome to Sylenara"
 msgstr "Te damos la bienvenida a Sylenara"
@@ -4787,19 +4824,15 @@ msgstr "Novedades de Sylenara %1"
 msgid "Done"
 msgstr "Listo"
 
+#: modules/welcome/WhatsNewWindow.qml
+msgid "What's new"
+msgstr "Novedades"
+
 #. TRANSLATORS: %1 = the version Sylenara was updated to
 #: modules/welcome/WhatsNewWindow.qml
 #, qt-format
 msgid "Sylenara was updated to %1"
 msgstr "Sylenara se ha actualizado a la %1"
-
-#: modules/welcome/WhatsNewWindow.qml
-msgid "Every change"
-msgstr "Todos los cambios"
-
-#: modules/welcome/WhatsNewWindow.qml
-msgid "The list of changes is not available."
-msgstr "La lista de cambios no está disponible."
 
 #: modules/windowinfo/Buttons.qml
 msgid "Move to workspace"
@@ -5167,17 +5200,20 @@ msgid "%1 Hz"
 msgstr "%1 Hz"
 
 #: services/Displays.qml
-msgid "Adaptive Sync stays on, including the desktop"
-msgstr ""
-"La sincronización adaptativa permanece activa, también en el escritorio"
+msgid "On all the time, the desktop too"
+msgstr "Siempre activa, también en el escritorio"
 
 #: services/Displays.qml
-msgid "Adaptive Sync only while a window is fullscreen"
-msgstr "Sincronización adaptativa solo con una ventana a pantalla completa"
+msgid "Only with a fullscreen window · on now"
+msgstr "Solo con una ventana a pantalla completa · activa ahora"
 
 #: services/Displays.qml
-msgid "Fixed refresh rate; least flicker on flaky HDMI FreeSync"
-msgstr "Frecuencia fija; menos parpadeo con FreeSync inestable por HDMI"
+msgid "Only with a fullscreen window · off now"
+msgstr "Solo con una ventana a pantalla completa · inactiva ahora"
+
+#: services/Displays.qml
+msgid "Fixed refresh rate, the least flicker over HDMI"
+msgstr "Frecuencia fija, la que menos parpadea por HDMI"
 
 #: services/Displays.qml
 msgid "Display settings went back"
@@ -6646,3 +6682,26 @@ msgstr "Ajustes"
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgid "Open the settings"
 msgstr "Abre los ajustes"
+
+#~ msgid "Currently active on this output"
+#~ msgstr "Activa ahora en esta salida"
+
+#~ msgid "Currently inactive on this output"
+#~ msgstr "Inactiva ahora en esta salida"
+
+#~ msgid "Adaptive Sync stays on, including the desktop"
+#~ msgstr ""
+#~ "La sincronización adaptativa permanece activa, también en el escritorio"
+
+#~ msgid "Adaptive Sync only while a window is fullscreen"
+#~ msgstr "Sincronización adaptativa solo con una ventana a pantalla completa"
+
+#~ msgid "Session toggle for zero gaps/rounding lives in Panels → Utilities"
+#~ msgstr ""
+#~ "El interruptor de sesión sin gaps/redondeo vive en Paneles → Utilities"
+
+#~ msgid "Welcome guide"
+#~ msgstr "Guía de bienvenida"
+
+#~ msgid "Coming next"
+#~ msgstr "Lo próximo"

@@ -55,7 +55,7 @@ En **Ajustes → Actividades**, cada actividad tiene **Efecto de escritorio**: N
 - **Lluvia:** cae en vertical en tres capas de profundidad y brilla más sobre las partes oscuras del fondo; unas pocas gotas se quedan en el cristal y bajan despacio, refractando lo que hay detrás. Su 100 % es lluvia constante, nunca un chaparrón.
 - **Tormenta:** oscurece el fondo y lleva lluvia (**Intensidad de la lluvia**) y rayos (**Frecuencia de los rayos**). Cada rayo es distinto: cerca o lejos, desde otro punto del cielo, con uno a cuatro destellos y un tono blanco, azulado o violeta.
 - **Nieve:** copos en cinco capas que derivan con ráfagas de viento, los cercanos grandes y desenfocados; un velo frío y los copos toman la luz del fondo.
-- **Niebla:** una franja en el horizonte con jirones que se mueven y claros; suaviza lo que cubre y toma el color y la luz del fondo.
+- **Niebla:** bancos de niebla con forma alrededor del horizonte y a ras de suelo (o de agua), que se mueven a dos profundidades y se abren en claros, sobre una bruma ligera; toma el color y la luz del fondo, que conserva su nitidez.
 - **Soleado:** luz cálida, rayos y un destello de lente con reflejos de colores en línea entre el sol y el centro de la pantalla.
 
 El fondo no pierde nitidez. El efecto solo se mueve, a 30 fps, mientras se ve el escritorio (ninguna ventana en mosaico en esa pantalla); con ventanas encima se queda quieto en su último fotograma. Al cambiar de actividad, el efecto anterior se desvanece enseguida y el nuevo entra a la vez que la transición del fondo nuevo; cambiar los ajustes en la misma actividad se ve al momento.
@@ -195,7 +195,7 @@ configuración que ya tengas, y no vuelve a ejecutarse (`~/.local/state/sylenara
 
 ## Asistente de bienvenida
 
-Una ventana propia, **flotante y de tamaño fijo** (960×720, centrada: Hyprland flota las ventanas de tamaño fijo, sin reglas), con cinco pasos que sale **sola la primera vez** que arranca la shell (a los 4 s) y se puede volver a abrir con el **botón de varita** de la tarjeta de Sylenara en **Ajustes → Acerca de** (abajo a la izquierda; tooltip «Guía de bienvenida»):
+Una ventana propia, **flotante y de tamaño fijo** (960×720, centrada: Hyprland flota las ventanas de tamaño fijo, sin reglas), con cinco pasos que sale **sola la primera vez** que arranca la shell (a los 4 s) y se puede volver a abrir, como guiño escondido, con **cinco clics seguidos** en el orbe o en el nombre «Sylenara» de **Ajustes → Acerca de** (o `qs -c sylenara ipc call welcome open`):
 
 1. **Qué es Sylenara:** el orbe, una frase, quién la hace (**iMacnucintosh**, con enlace a GitHub) (el crédito al proyecto original vive en el README y en `NOTICE`).
 2. **Qué te ofrece:** tarjetas con Actividades, Ajustes, el panel, Material You, Extensiones y bloqueo/inicio de sesión.
@@ -216,7 +216,9 @@ Después de una actualización, a los 5 s de arrancar la shell sale una ventana 
 2. **Una página por novedad:** captura con esquinas redondeadas (o un icono grande si no tiene), título y dos líneas.
 3. **Todos los cambios:** las secciones de esas versiones del `CHANGELOG.md`, con formato.
 
-Flechas `←`/`→` (o `RePág`/`AvPág`) o la rueda del ratón en cualquier punto de la ventana para pasar páginas (sobre la lista de cambios, la rueda la desplaza), `Esc` para cerrar. Si te saltaste varias versiones, las junta. En una instalación nueva no sale (sale la bienvenida). Se vuelve a ver con el botón **Novedades** (confeti, abajo a la derecha) de la tarjeta de Sylenara en **Ajustes → Acerca de**, o `qs -c sylenara ipc call welcome whatsnew` (`closeNews`, y `resetNews` para probarla).
+Flechas `←`/`→` (o `RePág`/`AvPág`) o la rueda del ratón en cualquier punto de la ventana para pasar páginas (sobre la lista de cambios, la rueda la desplaza), `Esc` para cerrar. Si te saltaste varias versiones, las junta. En una instalación nueva no sale (sale la bienvenida). Se vuelve a ver desde el historial de versiones (botón **Presentación** de cada versión), o con `qs -c sylenara ipc call welcome whatsnew` (`closeNews`, y `resetNews` para probarla).
+
+**Historial de versiones:** el único botón de la tarjeta de Sylenara (el reloj, `history`, abajo a la derecha; une novedades e historial) en **Ajustes → Acerca de** abre una ventana con todas las versiones (desde la 0.2.0) a la izquierda, la instalada marcada y con un destello las que tienen presentación. A la derecha, la elegida: sus novedades destacadas en tarjetas (con captura si la tienen), el botón **Presentación** (la ventana de novedades de esa versión) y todos sus cambios del CHANGELOG. Si la shell corre desde un checkout de git (desarrollo), arriba sale además **En desarrollo** con la sección «Sin publicar»; con el paquete no. `↑`/`↓` cambian de versión y `Esc` cierra; también `qs -c sylenara ipc call welcome history` (`closeHistory`).
 
 **Al sacar una versión:** su entrada en `whatsnew/whatsnew.json` (novedades destacadas, en inglés y español, con `icon` de Material Symbols y, si se quiere, `image` → `whatsnew/<versión>/<nombre>.webp`, ~1280 px de ancho, 50-150 KB) y la sección «Sin publicar» del CHANGELOG renombrada a `## X.Y.Z (fecha)`.
 ## Pantalla (disposición, modos, escala, rotación, VRR)
@@ -245,6 +247,7 @@ Con una sola pantalla no hay esquema: solo sus ajustes. Una tarjeta por monitor:
 - **Resolución** y **Frecuencia** por separado (la lista de Hz solo muestra modos de la resolución actual).
 - **Escala**.
 - **VRR / Adaptive Sync** con política estilo Plasma: **Nunca / Automático / Siempre** (Automático = solo mientras haya algo a pantalla completa).
+- **HDR automático** (apagado de serie): Hyprland pasa la pantalla a HDR cuando una ventana a pantalla completa lo pide (`render:cm_auto_hdr`). Los navegadores y las apps Electron (Claude, VS Code…) lo piden al maximizarse sin mostrar nada en HDR, y cada cambio deja la pantalla en negro un instante; enciéndelo para juegos o vídeo HDR. Se guarda en `sylenara-monitors.lua`.
 
 Persistencia por conector en `~/.config/hypr/sylenara-monitors.lua` (modo, posición, escala, rotación, duplicado, apagado y VRR); al aplicar se ejecuta `hyprctl reload`, que es lo que hace que el apagado de VRR llegue de verdad al CRTC. La política vive en el Lua y el estado "activo" que reporta `hyprctl` no pisa tu elección. Requiere en tu config de Hyprland:
 
@@ -389,11 +392,12 @@ El reloj lleva siempre la pastilla de fondo; al hover se resalta como el resto d
 
 Popout flotante junto al cursor (estilo Sylenara), respaldado por **cliphist** + `wl-clipboard`:
 
-- **Vista previa de imágenes:** al quedarte ~300 ms sobre una entrada de imagen (o al seleccionarla con las flechas) su miniatura sale de la fila hacia un panel que brota del borde de la tarjeta —a la izquierda, salvo que no quepa— como los drawers de la shell (una sola forma con esquinas cóncavas donde se unen) y crece desde la propia fila y la convierte en la imagen grande (hasta 480×360, sin ampliar de más); no captura el ratón.
+- **Vista previa de imágenes:** al quedarte ~300 ms sobre una entrada de imagen (o al seleccionarla con las flechas) su miniatura sale de la fila hacia un panel que brota del borde de la tarjeta —a la izquierda, salvo que no quepa— como los drawers de la shell (una sola forma con esquinas cóncavas donde se unen) y crece desde la propia fila y la convierte en la imagen grande (hasta 480×360, sin ampliar de más). Puedes llevar el puntero encima sin que se cierre.
+- **Vista previa de textos largos:** igual, para el JSON, el código y los textos que no caben en su fila: un panel con el texto entero en letra pequeña y con scroll (JSON con sangría; JSON, código y órdenes en monoespaciada).
 - Atajo por defecto: **Super + Shift + V** (Super+V sigue siendo float de ventana; remapeable en Ajustes).
-- Dos pestañas: **Historial** y **Favoritos**. Siempre se abre en el historial; los favoritos (contraseñas, por ejemplo) solo se ven al pasar a su pestaña y nunca salen mezclados en el historial. `Tab` cambia de pestaña.
+- Dos pestañas: **Historial** y **Favoritos**. Siempre se abre en el historial; los favoritos (contraseñas, por ejemplo) solo se ven al pasar a su pestaña y nunca salen mezclados en el historial. `Tab`, la rueda del ratón sobre las pestañas o un clic con la rueda cambian de pestaña.
 - Cada texto lleva un icono según lo que parece: enlace, correo, color, JSON, ruta, teléfono, número, orden de terminal o código; si no, el «Aa» de texto.
-- Buscar (en la pestaña abierta; si hay favoritos que coinciden, su pestaña lo dice con un número, sin enseñarlos), favoritos persistentes (estrella a la derecha; vacía solo al hover), borrar entradas o limpiar el historial.
+- Buscar (en la pestaña abierta; si hay favoritos que coinciden, su pestaña lo dice con un número, sin enseñarlos), favoritos persistentes (estrella a la derecha; vacía solo al hover), borrar entradas o limpiar el historial (clic en la pestaña Historial ya elegida: abre su menú).
 - Al elegir un ítem: se copia y se pega con **Ctrl+V** en la ventana que tenía el foco (`wtype`).
 - Texto, imágenes del portapapeles (miniatura) y rutas/`file://` a imagen copiadas desde el explorador (también con preview). Un `preview` que acaba en `.jpg` solo se trata como imagen **si el fichero existe** (comprobado en lote tras cada parse; si no, queda como texto).
 - Miniaturas decodificadas **al tamaño del thumb** (`sourceSize`), no al del fichero completo; los favoritos de imágenes binarias se emparejan por el **id de cliphist** de origen (el preview genérico `[[ binary data… ]]` ya no provoca estrellas cruzadas).
