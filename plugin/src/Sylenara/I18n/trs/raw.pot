@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 11:01+0100\n"
+"POT-Creation-Date: 2026-12-04 11:10+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6355,6 +6355,51 @@ msgstr ""
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgid "Turn dark mode on or off in every activity"
+msgstr ""
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Restart the shell"
+msgstr ""
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgid "Start the shell again, like syl shell -r"
+msgstr ""
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Screenshot"
+msgstr ""
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgid "Choose an area or a window, then mark it up"
+msgstr ""
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Screenshot of a frozen screen"
+msgstr ""
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgid "Freeze the screen first, to catch menus and tooltips"
+msgstr ""
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Screenshot to clipboard"
+msgstr ""
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgid "Choose an area or a window and copy it, without the preview"
+msgstr ""
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Screenshot of a frozen screen to clipboard"
+msgstr ""
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgid "Freeze the screen, choose and copy it"
 msgstr ""
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp

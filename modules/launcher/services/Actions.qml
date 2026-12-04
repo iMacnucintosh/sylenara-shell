@@ -66,6 +66,15 @@ Searcher {
                 // The moon of the quick settings: dark in every activity, without changing them
                 list.screenState.launcher = false;
                 Activities.setForceDark(!Activities.forceDark);
+            } else if (command[0] === "restartShell") {
+                // From a process of its own, which outlives the shell it restarts; with ~/.local/bin, where the
+                // CLI may be and which is not on the shell's PATH
+                list.screenState.launcher = false;
+                Quickshell.execDetached(["sh", "-c", 'PATH="$HOME/.local/bin:$PATH"; exec syl shell -r -d']);
+            } else if (command[0] === "screenshot" && ["open", "openFreeze", "openClip", "openFreezeClip"].includes(command[1])) {
+                // The picker's own modes; it waits for the launcher to be gone, so a frozen screen does not catch it
+                list.screenState.launcher = false;
+                Quickshell.execDetached(["sh", "-c", 'sleep 0.35; exec qs -c sylenara ipc call picker "$1"', "_", command[1]]);
             } else if (command[0] === "openSettings") {
                 // From the shell itself: the CLI is not always on the shell's PATH (~/.local/bin)
                 list.screenState.launcher = false;

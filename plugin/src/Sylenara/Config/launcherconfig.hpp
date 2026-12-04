@@ -61,6 +61,36 @@ class LauncherConfig : public settings::ObjectNode {
                 { u"command"_s, QStringList{ u"toggleDarkMode"_s } },
             }),
             vmap({
+                { u"name"_s, markCtx(u"Restart the shell"_s, u"launcher action"_s) },
+                { u"icon"_s, u"restart_alt"_s },
+                { u"description"_s, mark(u"Start the shell again, like syl shell -r"_s) },
+                { u"command"_s, QStringList{ u"restartShell"_s } },
+            }),
+            vmap({
+                { u"name"_s, markCtx(u"Screenshot"_s, u"launcher action"_s) },
+                { u"icon"_s, u"screenshot_region"_s },
+                { u"description"_s, mark(u"Choose an area or a window, then mark it up"_s) },
+                { u"command"_s, QStringList{ u"screenshot"_s, u"open"_s } },
+            }),
+            vmap({
+                { u"name"_s, markCtx(u"Screenshot of a frozen screen"_s, u"launcher action"_s) },
+                { u"icon"_s, u"ac_unit"_s },
+                { u"description"_s, mark(u"Freeze the screen first, to catch menus and tooltips"_s) },
+                { u"command"_s, QStringList{ u"screenshot"_s, u"openFreeze"_s } },
+            }),
+            vmap({
+                { u"name"_s, markCtx(u"Screenshot to clipboard"_s, u"launcher action"_s) },
+                { u"icon"_s, u"content_paste"_s },
+                { u"description"_s, mark(u"Choose an area or a window and copy it, without the preview"_s) },
+                { u"command"_s, QStringList{ u"screenshot"_s, u"openClip"_s } },
+            }),
+            vmap({
+                { u"name"_s, markCtx(u"Screenshot of a frozen screen to clipboard"_s, u"launcher action"_s) },
+                { u"icon"_s, u"content_paste_go"_s },
+                { u"description"_s, mark(u"Freeze the screen, choose and copy it"_s) },
+                { u"command"_s, QStringList{ u"screenshot"_s, u"openFreezeClip"_s } },
+            }),
+            vmap({
                 { u"name"_s, markCtx(u"Shutdown"_s, u"launcher action"_s) },
                 { u"icon"_s, u"power_settings_new"_s },
                 { u"description"_s, mark(u"Shutdown the system"_s) },

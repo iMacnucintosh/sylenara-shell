@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 11:01+0100\n"
+"POT-Creation-Date: 2026-12-04 11:10+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -6534,6 +6534,51 @@ msgstr "Modo oscuro"
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgid "Turn dark mode on or off in every activity"
 msgstr "Activa o desactiva el modo oscuro en todas las actividades"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Restart the shell"
+msgstr "Reiniciar la shell"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgid "Start the shell again, like syl shell -r"
+msgstr "Vuelve a arrancar la shell, como syl shell -r"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Screenshot"
+msgstr "Captura de pantalla"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgid "Choose an area or a window, then mark it up"
+msgstr "Elige una zona o una ventana y márcala"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Screenshot of a frozen screen"
+msgstr "Captura con la pantalla congelada"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgid "Freeze the screen first, to catch menus and tooltips"
+msgstr "Congela antes la pantalla, para atrapar menús y descripciones emergentes"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Screenshot to clipboard"
+msgstr "Captura al portapapeles"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgid "Choose an area or a window and copy it, without the preview"
+msgstr "Elige una zona o una ventana y cópiala, sin previsualización"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Screenshot of a frozen screen to clipboard"
+msgstr "Captura con la pantalla congelada al portapapeles"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgid "Freeze the screen, choose and copy it"
+msgstr "Congela la pantalla, elige y copia"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgctxt "launcher action"
