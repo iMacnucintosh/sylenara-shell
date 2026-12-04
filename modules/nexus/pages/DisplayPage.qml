@@ -439,7 +439,7 @@ ColumnLayout {
                 visible: !mon.disabled
                 last: true
                 label: Tr.tr("Adaptive Sync")
-                subtext: Displays.vrrLabel(monCol.vrrPolicy)
+                subtext: Displays.vrrSummary(monCol.vrrPolicy, mon.vrrActive)
                 active: {
                     if (monCol.vrrPolicy === 1)
                         return vrrAlways;
@@ -477,28 +477,9 @@ ColumnLayout {
 
             StyledText {
                 Layout.fillWidth: true
-                Layout.leftMargin: Tokens.padding.small
-                visible: !mon.disabled
-                text: Displays.vrrHint(monCol.vrrPolicy)
-                color: Colours.palette.m3outline
-                font: Tokens.font.label.small
-                wrapMode: Text.Wrap
-            }
-
-            StyledText {
-                Layout.fillWidth: true
-                Layout.leftMargin: Tokens.padding.small
-                visible: !mon.disabled && monCol.vrrPolicy !== 0
-                text: mon.vrrActive ? Tr.tr("Currently active on this output") : Tr.tr("Currently inactive on this output")
-                color: Colours.palette.m3outline
-                font: Tokens.font.label.small
-                wrapMode: Text.Wrap
-            }
-
-            StyledText {
-                Layout.fillWidth: true
                 Layout.topMargin: Tokens.spacing.small
-                Layout.leftMargin: Tokens.padding.small
+                Layout.leftMargin: Tokens.padding.large
+                Layout.rightMargin: Tokens.padding.large
                 visible: !mon.disabled && monCol.connectorLimited
                 text: Tr.tr("This connection tops out at %1 Hz. The panel may support a higher rate over DisplayPort.").arg(Math.round(monCol.maxHz))
                 color: Colours.palette.m3outline
@@ -508,13 +489,14 @@ ColumnLayout {
         }
     }
 
-    NavRow {
+    ToggleRow {
         Layout.topMargin: Tokens.spacing.large - parent.spacing
         first: true
         last: true
-        icon: "crop_free"
-        text: Tr.tr("Compact layout")
-        subtext: Tr.tr("Session toggle for zero gaps/rounding lives in Panels → Utilities")
-        onClicked: root.nState.currentPageIdx = PageRegistry.idxOf("panels")
+        text: Tr.tr("Automatic HDR")
+        subtext: Tr.tr("When a fullscreen window asks for it. Chrome and Electron apps ask with no reason")
+        checked: Displays.autoHdr
+        onToggled: Displays.setAutoHdr(checked)
     }
+
 }
