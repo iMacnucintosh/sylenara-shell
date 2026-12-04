@@ -322,7 +322,7 @@ Item {
                                         anchors.left: placeIcon.right
                                         anchors.leftMargin: root.u * 0.8
                                         anchors.verticalCenter: parent?.verticalCenter
-                                        width: (parent.width - placeIcon.width - root.u * 3) * [0.7, 0.85, 0.6, 0.75, 0.55, 0.65][place.index]
+                                        width: ((parent?.width ?? 0) - placeIcon.width - (root?.u ?? 0) * 3) * [0.7, 0.85, 0.6, 0.75, 0.55, 0.65][place.index]
                                         height: root.u * 0.6
                                         radius: height / 2
                                         color: place.index === 0 ? root.c("onSecondaryContainer", 0.7) : root.c("onSurfaceVariant", 0.45)
