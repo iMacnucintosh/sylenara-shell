@@ -300,6 +300,11 @@ Singleton {
         return "match_case";
     }
 
+    // What a text entry looks like (link, json, code…; cliptext.js), "" for images and files
+    function textKindOf(item: var): string {
+        return item?.kind === "text" ? ClipText.kind(item.text || item.preview) : "";
+    }
+
     // The row's icon: for text, what it looks like (a link, JSON, a path, code…; cliptext.js)
     function iconFor(item: var): string {
         if (item?.kind !== "text")
