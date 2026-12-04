@@ -391,7 +391,9 @@ Popout flotante junto al cursor (estilo Sylenara), respaldado por **cliphist** +
 
 - **Vista previa de imágenes:** al quedarte ~300 ms sobre una entrada de imagen (o al seleccionarla con las flechas) su miniatura sale de la fila hacia un panel que brota del borde de la tarjeta —a la izquierda, salvo que no quepa— como los drawers de la shell (una sola forma con esquinas cóncavas donde se unen) y crece desde la propia fila y la convierte en la imagen grande (hasta 480×360, sin ampliar de más); no captura el ratón.
 - Atajo por defecto: **Super + Shift + V** (Super+V sigue siendo float de ventana; remapeable en Ajustes).
-- Buscar, favoritos persistentes (estrella a la derecha; vacía solo al hover), borrar entradas o limpiar historial.
+- Dos pestañas: **Historial** y **Favoritos**. Siempre se abre en el historial; los favoritos (contraseñas, por ejemplo) solo se ven al pasar a su pestaña y nunca salen mezclados en el historial. `Tab` cambia de pestaña.
+- Cada texto lleva un icono según lo que parece: enlace, correo, color, JSON, ruta, teléfono, número, orden de terminal o código; si no, el «Aa» de texto.
+- Buscar (en la pestaña abierta; si hay favoritos que coinciden, su pestaña lo dice con un número, sin enseñarlos), favoritos persistentes (estrella a la derecha; vacía solo al hover), borrar entradas o limpiar el historial.
 - Al elegir un ítem: se copia y se pega con **Ctrl+V** en la ventana que tenía el foco (`wtype`).
 - Texto, imágenes del portapapeles (miniatura) y rutas/`file://` a imagen copiadas desde el explorador (también con preview). Un `preview` que acaba en `.jpg` solo se trata como imagen **si el fichero existe** (comprobado en lote tras cada parse; si no, queda como texto).
 - Miniaturas decodificadas **al tamaño del thumb** (`sourceSize`), no al del fichero completo; los favoritos de imágenes binarias se emparejan por el **id de cliphist** de origen (el preview genérico `[[ binary data… ]]` ya no provoca estrellas cruzadas).

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 11:10+0100\n"
+"POT-Creation-Date: 2026-12-04 11:17+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -605,8 +605,20 @@ msgid "Search clipboard…"
 msgstr "Buscar en el portapapeles…"
 
 #: modules/clipboard/Panel.qml
+msgid "History"
+msgstr "Historial"
+
+#: modules/clipboard/Panel.qml
+msgid "Favourites"
+msgstr "Favoritos"
+
+#: modules/clipboard/Panel.qml
 msgid "No matches"
 msgstr "Sin resultados"
+
+#: modules/clipboard/Panel.qml
+msgid "No favourites yet. Mark an entry with the star to keep it here."
+msgstr "Aún no hay favoritos. Marca una entrada con la estrella para guardarla aquí."
 
 #: modules/clipboard/Panel.qml
 msgid "Clipboard is empty"
@@ -6560,7 +6572,8 @@ msgstr "Captura con la pantalla congelada"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgid "Freeze the screen first, to catch menus and tooltips"
-msgstr "Congela antes la pantalla, para atrapar menús y descripciones emergentes"
+msgstr ""
+"Congela antes la pantalla, para atrapar menús y descripciones emergentes"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgctxt "launcher action"

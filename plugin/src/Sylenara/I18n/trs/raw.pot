@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 11:10+0100\n"
+"POT-Creation-Date: 2026-12-04 11:17+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -606,7 +606,19 @@ msgid "Search clipboard…"
 msgstr ""
 
 #: modules/clipboard/Panel.qml
+msgid "History"
+msgstr ""
+
+#: modules/clipboard/Panel.qml
+msgid "Favourites"
+msgstr ""
+
+#: modules/clipboard/Panel.qml
 msgid "No matches"
+msgstr ""
+
+#: modules/clipboard/Panel.qml
+msgid "No favourites yet. Mark an entry with the star to keep it here."
 msgstr ""
 
 #: modules/clipboard/Panel.qml

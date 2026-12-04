@@ -84,6 +84,8 @@ StyledWindow {
         keyboardNav = true;
         Clipboard.moveSelection(1);
     }
+    Keys.onTabPressed: Clipboard.nextTab()
+    Keys.onBacktabPressed: Clipboard.nextTab()
     Keys.onReturnPressed: Clipboard.activateCurrent()
     Keys.onEnterPressed: Clipboard.activateCurrent()
     Keys.onPressed: event => {
@@ -208,6 +210,7 @@ StyledWindow {
                         icon: "delete_sweep"
                         tooltip: Tr.tr("Clear history")
                         type: IconButton.Text
+                        visible: Clipboard.tab === "history"
                         onClicked: Clipboard.clearHistory()
                     }
 
@@ -234,6 +237,73 @@ StyledWindow {
                     Keys.onUpPressed: Clipboard.moveSelection(-1)
                     Keys.onDownPressed: Clipboard.moveSelection(1)
                     Keys.onEscapePressed: Clipboard.close()
+                    Keys.onTabPressed: Clipboard.nextTab()
+                    Keys.onBacktabPressed: Clipboard.nextTab()
+                }
+
+                // History and favourites, apart, as a segmented control: a favourite (a password, say) only shows once
+                // its segment is chosen
+                StyledRect {
+                    id: tabs
+
+                    // While searching, how many favourites match, without showing them
+                    readonly property int favMatches: Clipboard.search.trim().length ? Clipboard.filteredFavorites.length : 0
+                    readonly property ClipTab current: Clipboard.tab === "favorites" ? favouritesTab : historyTab
+                    readonly property real inset: Tokens.padding.extraSmall
+
+                    Layout.fillWidth: true
+                    implicitHeight: tabRow.implicitHeight + inset * 2
+                    radius: Tokens.rounding.full
+                    color: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
+
+                    // The chosen segment's pill, which slides between them
+                    StyledRect {
+                        x: tabs.current.x + tabs.inset
+                        y: tabs.inset
+                        width: tabs.current.width
+                        height: tabs.current.height
+                        radius: Tokens.rounding.full
+                        color: Colours.palette.m3secondaryContainer
+
+                        Behavior on x {
+                            Anim {
+                                type: Anim.FastSpatial
+                            }
+                        }
+
+                        Behavior on width {
+                            Anim {
+                                type: Anim.FastSpatial
+                            }
+                        }
+                    }
+
+                    // Two equal halves across the whole panel
+                    Row {
+                        id: tabRow
+
+                        x: tabs.inset
+                        y: tabs.inset
+                        width: tabs.width - tabs.inset * 2
+                        spacing: 0
+
+                        ClipTab {
+                            id: historyTab
+
+                            name: "history"
+                            icon: "history"
+                            text: Tr.tr("History")
+                        }
+
+                        ClipTab {
+                            id: favouritesTab
+
+                            name: "favorites"
+                            icon: "star"
+                            text: Tr.tr("Favourites")
+                            badge: tabs.favMatches
+                        }
+                    }
                 }
 
                 StyledText {
@@ -242,7 +312,8 @@ StyledWindow {
                     Layout.topMargin: Tokens.padding.medium
                     Layout.bottomMargin: Tokens.padding.medium
                     horizontalAlignment: Text.AlignHCenter
-                    text: Clipboard.search.length ? Tr.tr("No matches") : Tr.tr("Clipboard is empty")
+                    text: Clipboard.search.length ? Tr.tr("No matches") : Clipboard.tab === "favorites" ? Tr.tr("No favourites yet. Mark an entry with the star to keep it here.") : Tr.tr("Clipboard is empty")
+                    wrapMode: Text.WordWrap
                     color: Colours.palette.m3onSurfaceVariant
                     font: Tokens.font.body.medium
                 }
@@ -420,7 +491,7 @@ StyledWindow {
                                 MaterialIcon {
                                     anchors.centerIn: parent
                                     visible: !leading.isImage
-                                    text: Clipboard.iconForKind(row.modelData.kind)
+                                    text: Clipboard.iconFor(row.modelData)
                                     color: row.selected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
                                 }
                             }
@@ -582,6 +653,80 @@ StyledWindow {
                 smooth: true
                 mipmap: true
                 source: big.source
+            }
+        }
+    }
+
+    // One segment of the panel's tabs: icon and label, over the sliding pill when chosen
+    component ClipTab: Item {
+        id: clipTab
+
+        required property string name
+        required property string icon
+        required property string text
+        property int badge: 0
+        readonly property bool current: Clipboard.tab === name
+        readonly property color fg: current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+
+        width: parent.width / 2
+        implicitWidth: tabContent.implicitWidth + Tokens.padding.large * 2
+        implicitHeight: tabContent.implicitHeight + Tokens.padding.small * 2
+
+        StateLayer {
+            radius: Tokens.rounding.full
+            color: clipTab.fg
+            onClicked: Clipboard.setTab(clipTab.name)
+        }
+
+        RowLayout {
+            id: tabContent
+
+            anchors.centerIn: parent
+            spacing: Tokens.spacing.small
+
+            MaterialIcon {
+                text: clipTab.icon
+                color: clipTab.fg
+                fill: clipTab.current ? 1 : 0
+                fontStyle: Tokens.font.icon.small
+
+                Behavior on fill {
+                    Anim {
+                        type: Anim.DefaultEffects
+                    }
+                }
+
+                Behavior on color {
+                    CAnim {}
+                }
+            }
+
+            StyledText {
+                text: clipTab.text
+                color: clipTab.fg
+                font: Tokens.font.label.large
+
+                Behavior on color {
+                    CAnim {}
+                }
+            }
+
+            // How many of its entries match the search, shown on the other segment only
+            StyledRect {
+                visible: clipTab.badge > 0 && !clipTab.current
+                implicitWidth: Math.max(implicitHeight, badgeText.implicitWidth + Tokens.padding.small * 2)
+                implicitHeight: badgeText.implicitHeight + 2
+                radius: Tokens.rounding.full
+                color: Colours.palette.m3primary
+
+                StyledText {
+                    id: badgeText
+
+                    anchors.centerIn: parent
+                    text: clipTab.badge
+                    color: Colours.palette.m3onPrimary
+                    font: Tokens.font.label.small
+                }
             }
         }
     }
