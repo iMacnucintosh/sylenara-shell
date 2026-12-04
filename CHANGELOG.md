@@ -2,6 +2,11 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
+## 0.13.0 (2026-12-04)
+
+- **Guía de bienvenida nueva:** seis pasos más visuales. Una portada con tu fondo, **Hazla tuya** (fondo, efecto de escritorio y tema cambiados en vivo, con la miniatura del escritorio al lado), lo que hay dentro en formas de Material 3, las apps con su icono real, seis atajos con teclas en relieve (y la lista entera con «Ver todos») y un final con accesos a Ajustes, el Hub y el historial de versiones. Ventana algo más grande, páginas que se deslizan y puntos que llevan a cada paso. Quien ya tenga Sylenara la encuentra en las novedades de esta versión, con un botón para abrirla.
+- **El corazón del orbe** (al desbloquear y al terminar la guía) se dibuja limpio, sin la costura que dejaba el icono relleno.
+
 ## 0.12.0 (2026-12-04)
 
 - **Lanzador más fluido:** la lista se ha rehecho. La rueda avanza dos filas por muesca con un deslizamiento corto, reacciona al momento al girar al revés y se acelera al girar rápido; el panel táctil va 1:1. Mientras se desplaza, la selección se queda en su fila y, al parar, pasa a la que está bajo el puntero. Pulsar una app deja una onda y la fila cede un poco.
