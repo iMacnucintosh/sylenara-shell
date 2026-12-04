@@ -500,7 +500,6 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
         "enabled": true,
         "showOnHover": false,
         "maxShown": 7,
-        "maxWallpapers": 9,
         "specialPrefix": "@",
         "actionPrefix": ">",
         "enableDangerousActions": false,
@@ -510,65 +509,22 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
         "hiddenApps": [],
         "useFuzzy": {
             "apps": false,
-            "actions": false,
-            "schemes": false,
-            "variants": false,
-            "wallpapers": false
+            "actions": false
         },
         "actions": [
             {
                 "name": "Calculator",
                 "icon": "calculate",
-                "description": "Do simple math equations (powered by Qalc)",
+                "description": "Do simple maths equations (powered by Qalc)",
                 "command": ["autocomplete", "calc"],
                 "enabled": true,
                 "dangerous": false
             },
             {
-                "name": "Scheme",
-                "icon": "palette",
-                "description": "Change the current colour scheme",
-                "command": ["autocomplete", "scheme"],
-                "enabled": true,
-                "dangerous": false
-            },
-            {
-                "name": "Wallpaper",
-                "icon": "image",
-                "description": "Change the current wallpaper",
-                "command": ["autocomplete", "wallpaper"],
-                "enabled": true,
-                "dangerous": false
-            },
-            {
-                "name": "Variant",
-                "icon": "colors",
-                "description": "Change the current scheme variant",
-                "command": ["autocomplete", "variant"],
-                "enabled": true,
-                "dangerous": false
-            },
-            {
-                "name": "Random",
-                "icon": "casino",
-                "description": "Switch to a random wallpaper",
-                "command": ["syl", "wallpaper", "-r"],
-                "enabled": true,
-                "dangerous": false
-            },
-            {
-                "name": "Light",
-                "icon": "light_mode",
-                "description": "Change the scheme to light mode",
-                "command": ["setMode", "light"],
-                "enabled": true,
-                "dangerous": false
-            },
-            {
-                "name": "Dark",
+                "name": "Dark mode",
                 "icon": "dark_mode",
-                "description": "Change the scheme to dark mode",
-                "command": ["setMode", "dark"],
+                "description": "Turn dark mode on or off in every activity",
+                "command": ["toggleDarkMode"],
                 "enabled": true,
                 "dangerous": false
             },
@@ -607,16 +563,16 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
             {
                 "name": "Sleep",
                 "icon": "bedtime",
-                "description": "Suspend then hibernate",
-                "command": ["suspendThenHibernate"],
+                "description": "Suspend the computer",
+                "command": ["suspend"],
                 "enabled": true,
                 "dangerous": false
             },
             {
                 "name": "Settings",
                 "icon": "settings",
-                "description": "Configure the shell",
-                "command": ["syl", "shell", "nexus", "open"],
+                "description": "Open the settings",
+                "command": ["openSettings"],
                 "enabled": true,
                 "dangerous": false
             }

@@ -76,15 +76,6 @@ PageBase {
         }
 
         StepperRow {
-            label: Tr.tr("Max wallpapers")
-            value: Config.launcher.maxWallpapers
-            from: 1
-            to: 30
-            stepSize: 1
-            onMoved: v => GlobalConfig.launcher.maxWallpapers = v
-        }
-
-        StepperRow {
             last: true
             label: Tr.tr("Drag threshold")
             subtext: Tr.tr("Pixels dragged before the launcher opens")
@@ -129,28 +120,10 @@ PageBase {
         }
 
         ToggleRow {
+            last: true
             text: Tr.tr("Actions")
             checked: GlobalConfig.launcher.useFuzzy.actions
             onToggled: GlobalConfig.launcher.useFuzzy.actions = checked
-        }
-
-        ToggleRow {
-            text: Tr.tr("Schemes")
-            checked: GlobalConfig.launcher.useFuzzy.schemes
-            onToggled: GlobalConfig.launcher.useFuzzy.schemes = checked
-        }
-
-        ToggleRow {
-            text: Tr.tr("Variants")
-            checked: GlobalConfig.launcher.useFuzzy.variants
-            onToggled: GlobalConfig.launcher.useFuzzy.variants = checked
-        }
-
-        ToggleRow {
-            last: true
-            text: Tr.tr("Wallpapers")
-            checked: GlobalConfig.launcher.useFuzzy.wallpapers
-            onToggled: GlobalConfig.launcher.useFuzzy.wallpapers = checked
         }
     }
 }

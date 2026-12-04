@@ -37,8 +37,11 @@ Searcher {
         Quickshell.execDetached(["python3", root.quietCli, ...cliArgs]);
     }
 
-    function setRandom(): void {
-        root.runWallpaper(["wallpaper", "-r", ...smartArg]);
+    // A wallpaper from the list other than the one on screen ("" with none). The look belongs to an activity, so the
+    // caller stores it there (Activities.setActivityWallpaper) instead of setting it straight away.
+    function randomPath(): string {
+        const others = root.list.map(w => w.path).filter(p => p !== root.actualCurrent);
+        return others.length > 0 ? others[Math.floor(Math.random() * others.length)] : "";
     }
 
     function setWallpaper(path: string, noSmart = false): void {
@@ -80,8 +83,9 @@ Searcher {
             return root.actualCurrent;
         }
 
+        // Into the current activity, which owns the look (set straight away, the next apply put the activity's back)
         function set(path: string): void {
-            root.setWallpaper(path);
+            Activities.setActivityWallpaper(Activities.styleTargetId(), path);
         }
 
         function list(): string {

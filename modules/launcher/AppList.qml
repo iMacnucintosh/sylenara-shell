@@ -10,7 +10,7 @@ import qs.services
 import qs.modules.launcher.items
 import qs.modules.launcher.services
 
-// The launcher's results: apps, or (with the action prefix) actions, a calculation, schemes or variants. Scrolling,
+// The launcher's results: apps, or (with the action prefix) actions or a calculation. Scrolling,
 // the selection and the pointer live in ScrollingList; this adds the modes, their rows and what a click does.
 ScrollingList {
     id: root
@@ -35,9 +35,8 @@ ScrollingList {
     function stateForText(text: string): string {
         const prefix = GlobalConfig.launcher.actionPrefix;
         if (text.startsWith(prefix)) {
-            for (const action of ["calc", "scheme", "variant"])
-                if (text.startsWith(`${prefix}${action} `))
-                    return action;
+            if (text.startsWith(`${prefix}calc `))
+                return "calc";
 
             return "actions";
         }
@@ -51,10 +50,6 @@ ScrollingList {
             return Actions.query(text);
         case "calc":
             return [0];
-        case "scheme":
-            return Schemes.query(text);
-        case "variant":
-            return M3Variants.query(text);
         default:
             return Apps.search(text);
         }
@@ -142,11 +137,6 @@ ScrollingList {
 
     state: screenState.launcher ? requestedState : displayState
 
-    onStateChanged: {
-        if (state === "scheme" || state === "variant")
-            Schemes.reload();
-    }
-
     Component.onCompleted: displayText = search.text
 
     states: [
@@ -169,20 +159,6 @@ ScrollingList {
 
             PropertyChanges {
                 root.delegate: calcItem
-            }
-        },
-        State {
-            name: "scheme"
-
-            PropertyChanges {
-                root.delegate: schemeItem
-            }
-        },
-        State {
-            name: "variant"
-
-            PropertyChanges {
-                root.delegate: variantItem
             }
         }
     ]
@@ -300,22 +276,6 @@ ScrollingList {
         id: calcItem
 
         CalcItem {
-            list: root
-        }
-    }
-
-    Component {
-        id: schemeItem
-
-        SchemeItem {
-            list: root
-        }
-    }
-
-    Component {
-        id: variantItem
-
-        VariantItem {
             list: root
         }
     }

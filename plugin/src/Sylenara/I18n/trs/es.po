@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 14:19+0100\n"
+"POT-Creation-Date: 2026-12-04 10:52+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -612,11 +612,11 @@ msgstr "Sin resultados"
 msgid "Clipboard is empty"
 msgstr "El portapapeles está vacío"
 
-#: modules/clipboard/Panel.qml modules/launcher/items/AppItem.qml
+#: modules/clipboard/Panel.qml modules/launcher/AppList.qml
 msgid "Remove from favourites"
 msgstr "Quitar de favoritos"
 
-#: modules/clipboard/Panel.qml modules/launcher/items/AppItem.qml
+#: modules/clipboard/Panel.qml modules/launcher/AppList.qml
 msgid "Add to favourites"
 msgstr "Añadir a favoritos"
 
@@ -955,23 +955,26 @@ msgstr "No se puede cambiar la foto de perfil"
 msgid "Failed to change profile picture to %1"
 msgstr "No se pudo cambiar la foto de perfil a %1"
 
+#: modules/launcher/AppList.qml
+msgid "Edit application…"
+msgstr "Editar aplicación…"
+
+#: modules/launcher/AppList.qml
+msgid "Hide from launcher"
+msgstr "Ocultar del lanzador"
+
+#: modules/launcher/AppList.qml
+msgid "Reset customization"
+msgstr "Restablecer personalización"
+
 #: modules/launcher/Content.qml
 #, qt-format
 msgid "Type \"%1\" for commands"
 msgstr "Escribe \"%1\" para ver los comandos"
 
 #: modules/launcher/ContentList.qml
-msgid "No wallpapers found"
-msgstr "No se han encontrado fondos de pantalla"
-
-#: modules/launcher/ContentList.qml
 msgid "No results"
 msgstr "Sin resultados"
-
-#: modules/launcher/ContentList.qml
-#, qt-format
-msgid "Try putting some wallpapers in %1"
-msgstr "Prueba a poner algunos fondos de pantalla en %1"
 
 #: modules/launcher/ContentList.qml
 msgid "Try searching for something else"
@@ -1050,18 +1053,6 @@ msgstr "Elegir icono"
 #: modules/launcher/DesktopEditDialog.qml
 msgid "Images"
 msgstr "Imágenes"
-
-#: modules/launcher/items/AppItem.qml
-msgid "Edit application…"
-msgstr "Editar aplicación…"
-
-#: modules/launcher/items/AppItem.qml
-msgid "Hide from launcher"
-msgstr "Ocultar del lanzador"
-
-#: modules/launcher/items/AppItem.qml
-msgid "Reset customization"
-msgstr "Restablecer personalización"
 
 #: modules/launcher/items/CalcItem.qml
 msgid "Calculating..."
@@ -3157,10 +3148,6 @@ msgid "Max items shown"
 msgstr "Máx. de elementos mostrados"
 
 #: modules/nexus/pages/panels/LauncherPanel.qml
-msgid "Max wallpapers"
-msgstr "Máx. de fondos de pantalla"
-
-#: modules/nexus/pages/panels/LauncherPanel.qml
 msgid "Pixels dragged before the launcher opens"
 msgstr "Píxeles arrastrados antes de que se abra el lanzador"
 
@@ -3187,20 +3174,6 @@ msgstr "Búsqueda difusa"
 #: modules/nexus/pages/panels/LauncherPanel.qml
 msgid "Actions"
 msgstr "Acciones"
-
-#: modules/nexus/pages/panels/LauncherPanel.qml
-msgid "Schemes"
-msgstr "Esquemas"
-
-#: modules/nexus/pages/panels/LauncherPanel.qml
-msgid "Variants"
-msgstr "Variantes"
-
-#: modules/nexus/pages/panels/LauncherPanel.qml
-#: modules/nexus/pages/ShellPage.qml
-#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
-msgid "Wallpapers"
-msgstr "Fondos de pantalla"
 
 #: modules/nexus/pages/panels/SidebarPanel.qml
 #: modules/nexus/pages/PanelsPage.qml services/Keybinds.qml
@@ -4156,6 +4129,11 @@ msgstr "Apariencia"
 #: modules/nexus/pages/ShellPage.qml
 msgid "Inheriting wallpaper and colours from Home"
 msgstr "Heredando fondo y colores de Principal"
+
+#: modules/nexus/pages/ShellPage.qml
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "Wallpapers"
+msgstr "Fondos de pantalla"
 
 #: modules/nexus/pages/ShellPage.qml
 #: modules/nexus/pages/wallandstyle/ColourSelect.qml
@@ -6567,57 +6545,12 @@ msgstr "Resuelve ecuaciones matemáticas sencillas (con tecnología Qalc)"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgctxt "launcher action"
-msgid "Scheme"
-msgstr "Esquema"
+msgid "Dark mode"
+msgstr "Modo oscuro"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Change the current colour scheme"
-msgstr "Cambia el esquema de color actual"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgctxt "launcher action"
-msgid "Wallpaper"
-msgstr "Fondo de pantalla"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Change the current wallpaper"
-msgstr "Cambia el fondo de pantalla actual"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgctxt "launcher action"
-msgid "Variant"
-msgstr "Variante"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Change the current scheme variant"
-msgstr "Cambia la variante del esquema actual"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgctxt "launcher action"
-msgid "Random"
-msgstr "Aleatorio"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Switch to a random wallpaper"
-msgstr "Cambia a un fondo de pantalla aleatorio"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgctxt "launcher action"
-msgid "Light"
-msgstr "Claro"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Change the scheme to light mode"
-msgstr "Cambia el esquema al modo claro"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgctxt "launcher action"
-msgid "Dark"
-msgstr "Oscuro"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Change the scheme to dark mode"
-msgstr "Cambia el esquema al modo oscuro"
+msgid "Turn dark mode on or off in every activity"
+msgstr "Activa o desactiva el modo oscuro en todas las actividades"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgctxt "launcher action"
@@ -6661,8 +6594,8 @@ msgid "Sleep"
 msgstr "Suspender"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Suspend then hibernate"
-msgstr "Suspender y luego hibernar"
+msgid "Suspend the computer"
+msgstr "Suspende el equipo"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgctxt "launcher action"
@@ -6670,5 +6603,5 @@ msgid "Settings"
 msgstr "Ajustes"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Configure the shell"
-msgstr "Configura el shell"
+msgid "Open the settings"
+msgstr "Abre los ajustes"

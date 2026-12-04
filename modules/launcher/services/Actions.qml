@@ -8,6 +8,7 @@ import Sylenara.I18n
 import Sylenara.Services
 import qs.services
 import qs.utils
+import qs.modules.nexus
 
 Searcher {
     id: root
@@ -45,9 +46,14 @@ Searcher {
 
             if (command[0] === "autocomplete" && command.length > 1) {
                 list.search.text = `${GlobalConfig.launcher.actionPrefix}${command[1]} `;
-            } else if (command[0] === "setMode" && command.length > 1) {
+            } else if (command[0] === "toggleDarkMode") {
+                // The moon of the quick settings: dark in every activity, without changing them
                 list.screenState.launcher = false;
-                Colours.setMode(command[1]);
+                Activities.setForceDark(!Activities.forceDark);
+            } else if (command[0] === "openSettings") {
+                // From the shell itself: the CLI is not always on the shell's PATH (~/.local/bin)
+                list.screenState.launcher = false;
+                WindowFactory.create();
             } else {
                 list.screenState.launcher = false;
                 if (!SessionManager.exec(command))

@@ -77,10 +77,5 @@ Searcher {
         required property string icon
         required property string name
         required property string description
-
-        function onClicked(list: AppList): void {
-            list.screenState.launcher = false;
-            Schemes.setVariant(variant);
-        }
     }
 }

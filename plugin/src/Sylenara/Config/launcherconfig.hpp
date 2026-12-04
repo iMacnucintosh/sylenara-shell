@@ -61,40 +61,10 @@ class LauncherConfig : public settings::ObjectNode {
                 { u"command"_s, QStringList{ u"autocomplete"_s, u"calc"_s } },
             }),
             vmap({
-                { u"name"_s, markCtx(u"Scheme"_s, u"launcher action"_s) },
-                { u"icon"_s, u"palette"_s },
-                { u"description"_s, mark(u"Change the current colour scheme"_s) },
-                { u"command"_s, QStringList{ u"autocomplete"_s, u"scheme"_s } },
-            }),
-            vmap({
-                { u"name"_s, markCtx(u"Wallpaper"_s, u"launcher action"_s) },
-                { u"icon"_s, u"image"_s },
-                { u"description"_s, mark(u"Change the current wallpaper"_s) },
-                { u"command"_s, QStringList{ u"autocomplete"_s, u"wallpaper"_s } },
-            }),
-            vmap({
-                { u"name"_s, markCtx(u"Variant"_s, u"launcher action"_s) },
-                { u"icon"_s, u"colors"_s },
-                { u"description"_s, mark(u"Change the current scheme variant"_s) },
-                { u"command"_s, QStringList{ u"autocomplete"_s, u"variant"_s } },
-            }),
-            vmap({
-                { u"name"_s, markCtx(u"Random"_s, u"launcher action"_s) },
-                { u"icon"_s, u"casino"_s },
-                { u"description"_s, mark(u"Switch to a random wallpaper"_s) },
-                { u"command"_s, QStringList{ u"sylenara"_s, u"wallpaper"_s, u"-r"_s } },
-            }),
-            vmap({
-                { u"name"_s, markCtx(u"Light"_s, u"launcher action"_s) },
-                { u"icon"_s, u"light_mode"_s },
-                { u"description"_s, mark(u"Change the scheme to light mode"_s) },
-                { u"command"_s, QStringList{ u"setMode"_s, u"light"_s } },
-            }),
-            vmap({
-                { u"name"_s, markCtx(u"Dark"_s, u"launcher action"_s) },
+                { u"name"_s, markCtx(u"Dark mode"_s, u"launcher action"_s) },
                 { u"icon"_s, u"dark_mode"_s },
-                { u"description"_s, mark(u"Change the scheme to dark mode"_s) },
-                { u"command"_s, QStringList{ u"setMode"_s, u"dark"_s } },
+                { u"description"_s, mark(u"Turn dark mode on or off in every activity"_s) },
+                { u"command"_s, QStringList{ u"toggleDarkMode"_s } },
             }),
             vmap({
                 { u"name"_s, markCtx(u"Shutdown"_s, u"launcher action"_s) },
@@ -126,14 +96,14 @@ class LauncherConfig : public settings::ObjectNode {
             vmap({
                 { u"name"_s, markCtx(u"Sleep"_s, u"launcher action"_s) },
                 { u"icon"_s, u"bedtime"_s },
-                { u"description"_s, mark(u"Suspend then hibernate"_s) },
-                { u"command"_s, QStringList{ u"suspendThenHibernate"_s } },
+                { u"description"_s, mark(u"Suspend the computer"_s) },
+                { u"command"_s, QStringList{ u"suspend"_s } },
             }),
             vmap({
                 { u"name"_s, markCtx(u"Settings"_s, u"launcher action"_s) },
                 { u"icon"_s, u"settings"_s },
-                { u"description"_s, mark(u"Configure the shell"_s) },
-                { u"command"_s, QStringList{ u"sylenara"_s, u"shell"_s, u"nexus"_s, u"open"_s } },
+                { u"description"_s, mark(u"Open the settings"_s) },
+                { u"command"_s, QStringList{ u"openSettings"_s } },
             }),
         }))
 };

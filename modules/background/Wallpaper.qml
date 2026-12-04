@@ -61,7 +61,8 @@ Item {
                             title: Tr.tr("Select a wallpaper")
                             filterLabel: Tr.tr("Image files")
                             filters: Images.validImageExtensions
-                            onAccepted: path => Wallpapers.setWallpaper(path)
+                            // Into the current activity, which owns the look
+                            onAccepted: path => Activities.setActivityWallpaper(Activities.styleTargetId(), path)
                         }
 
                         StateLayer {
