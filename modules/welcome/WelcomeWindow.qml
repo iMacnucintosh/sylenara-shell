@@ -91,6 +91,11 @@ FloatingWindow {
         onTriggered: win.syncOrb()
     }
 
+    // The content pane and the close button's tab, as in the Settings window
+    WindowFrame {
+        onCloseRequested: win.dismiss()
+    }
+
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: Tokens.padding.extraLarge

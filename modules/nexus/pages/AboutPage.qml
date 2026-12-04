@@ -166,34 +166,40 @@ PageBase {
             last: true
             implicitHeight: hero.implicitHeight + Tokens.padding.extraLarge * 2
 
-            // The welcome guide (bottom left of the card) and the news of the latest version (bottom right), again
+            // Every release, its highlights and its changes: one window for the news and the history
             IconButton {
-                id: guideButton
-
-                anchors.left: parent.left
-                anchors.bottom: parent.bottom
-                anchors.margins: Tokens.padding.large
-                z: 3
-                type: IconButton.Tonal
-                isRound: true
-                icon: "auto_fix_high"
-                tooltip: Tr.tr("Welcome guide")
-                onClicked: Welcome.show()
-            }
-
-            IconButton {
-                id: newsButton
-
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
                 anchors.margins: Tokens.padding.large
                 z: 3
                 type: IconButton.Tonal
                 isRound: true
-                icon: "celebration"
-                tooltip: Tr.tr("What's new")
-                visible: (Welcome.news?.length ?? 0) > 0
-                onClicked: Welcome.showLatestNews()
+                icon: "history"
+                tooltip: Tr.tr("Release history")
+                onClicked: Welcome.showHistory()
+            }
+
+            // The welcome guide is hidden: five clicks in a row on the orb or the name open it again
+            QtObject {
+                id: guideTaps
+
+                property int count: 0
+
+                function tap(): void {
+                    count++;
+                    tapReset.restart();
+                    if (count >= 5) {
+                        count = 0;
+                        Welcome.show();
+                    }
+                }
+            }
+
+            Timer {
+                id: tapReset
+
+                interval: 1500
+                onTriggered: guideTaps.count = 0
             }
 
             ColumnLayout {
@@ -219,6 +225,20 @@ PageBase {
 
                         anchors.centerIn: parent
                         orbSize: 96
+                        // A little give with each click towards the hidden guide
+                        scale: orbTap.pressed ? 0.94 : 1
+
+                        Behavior on scale {
+                            Anim {
+                                type: Anim.FastSpatial
+                            }
+                        }
+                    }
+
+                    TapHandler {
+                        id: orbTap
+
+                        onTapped: guideTaps.tap()
                     }
 
                     MaterialShape {
@@ -252,6 +272,10 @@ PageBase {
                     Layout.topMargin: Tokens.spacing.small
                     text: "Sylenara"
                     font: Tokens.font.headline.builders.large.width(110).build()
+
+                    TapHandler {
+                        onTapped: guideTaps.tap()
+                    }
                 }
 
                 StyledRect {

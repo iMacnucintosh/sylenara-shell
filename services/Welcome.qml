@@ -88,6 +88,47 @@ Singleton {
         root.newsWindow = newsComp.createObject(root, { versions: copy, changelog: root.changelogFor(copy) });
     }
 
+    // ---- Release history -----------------------------------------------------------------
+    property var historyWindow: null
+
+    // Every release in CHANGELOG.md, newest first: [{ version, date, notes (Markdown), highlights }]. Only numbered
+    // releases: the dated sections before 0.2 were the fork's own notes. "Sin publicar" (what is not released yet) only
+    // when the shell runs from a git checkout, i.e. for whoever develops it: a package has no .git.
+    function releases(): var {
+        const out = [];
+        const sections = (changelogFile.text() || "").split(/^## /m).slice(1);
+        for (const sec of sections) {
+            const nl = sec.indexOf("\n");
+            const head = (nl < 0 ? sec : sec.slice(0, nl)).trim();
+            const notes = (nl < 0 ? "" : sec.slice(nl + 1)).trim();
+            const m = head.match(/^(\d+\.\d+\.\d+)\s*(?:\((.*)\))?/);
+            if (m)
+                out.push({ version: m[1], date: m[2] ?? "", notes, highlights: root.news?.find(v => v.version === m[1])?.highlights ?? [] });
+            else if (root.fromCheckout && /^(Sin publicar|Unreleased)/.test(head) && notes.length)
+                out.push({ version: "", date: "", notes, highlights: [] });
+        }
+        return out;
+    }
+
+    // The shell runs from a git checkout (development), not from a package
+    readonly property bool fromCheckout: gitHead.loaded
+
+    FileView {
+        id: gitHead
+
+        property bool loaded: false
+
+        path: Quickshell.shellPath(".git/HEAD")
+        printErrors: false
+        onLoaded: loaded = true
+    }
+
+    function showHistory(): void {
+        if (root.historyWindow)
+            return;
+        root.historyWindow = historyComp.createObject(root, { releases: root.releases() });
+    }
+
     // The latest news again, whatever was seen
     function showLatestNews(): void {
         if (root.news?.length)
@@ -115,6 +156,15 @@ Singleton {
                     root.saveState({ newsSeen: shown });
                 root.newsWindow = null;
             }
+        }
+    }
+
+    Component {
+        id: historyComp
+
+        ReleaseHistoryWindow {
+            onFinished: root.historyWindow = null
+            onPresentationRequested: release => root.showNews([release])
         }
     }
 
@@ -185,6 +235,15 @@ Singleton {
         // The news of the latest version, whatever was seen
         function whatsnew(): void {
             root.showLatestNews();
+        }
+
+        // Every release and its changes, to browse
+        function history(): void {
+            root.showHistory();
+        }
+
+        function closeHistory(): void {
+            root.historyWindow?.dismiss();
         }
 
         function closeNews(): void {
