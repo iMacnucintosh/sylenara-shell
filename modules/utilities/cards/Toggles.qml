@@ -259,7 +259,7 @@ StyledRect {
                 DelegateChoice {
                     roleValue: "wallpaperPlaying"
                     delegate: Toggle {
-                        icon: "smart_display"
+                        icon: "partly_cloudy_day"
                         tooltip: Tr.tr("Live wallpaper")
                         checked: PersistentState.wallpaperPlaying
                         onClicked: PersistentState.wallpaperPlaying = !PersistentState.wallpaperPlaying
