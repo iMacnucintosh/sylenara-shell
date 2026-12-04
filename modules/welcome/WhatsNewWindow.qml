@@ -16,7 +16,8 @@ import qs.services
 FloatingWindow {
     id: win
 
-    // [{ version, highlights: [{ icon, image, title: {en, es}, text: {en, es} }] }], oldest first
+    // [{ version, highlights: [{ icon, image, title: {en, es}, text: {en, es}, action, actionLabel: {en, es} }] }],
+    // oldest first. action: a button under the text ("welcome" opens the welcome guide)
     required property var versions
     // The CHANGELOG sections of those versions, Markdown
     required property string changelog
@@ -38,6 +39,7 @@ FloatingWindow {
     property int step: 0
 
     signal finished
+    signal actionRequested(string action)
 
     // A text of the catalogue in the language of the shell (English when it has no translation)
     function localised(texts: var): string {
@@ -384,6 +386,21 @@ FloatingWindow {
                         color: Colours.palette.m3onSurfaceVariant
                         font: Tokens.font.body.large
                         wrapMode: Text.WordWrap
+                    }
+
+                    // What the highlight offers to do (open the welcome guide…); the news close to make room for it
+                    TextButton {
+                        Layout.alignment: page.hasImage ? Qt.AlignLeft : Qt.AlignHCenter
+                        Layout.topMargin: Tokens.spacing.small
+                        visible: !!page.item.action
+                        isRound: true
+                        horizontalPadding: Tokens.padding.extraLarge
+                        verticalPadding: Tokens.padding.medium
+                        text: win.localised(page.item.actionLabel) || Tr.tr("Open")
+                        onClicked: {
+                            win.actionRequested(page.item.action);
+                            win.dismiss();
+                        }
                     }
                 }
             }

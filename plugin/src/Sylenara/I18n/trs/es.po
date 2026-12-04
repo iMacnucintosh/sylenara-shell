@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 12:17+0100\n"
+"POT-Creation-Date: 2026-12-04 14:46+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -202,7 +202,8 @@ msgstr "Escritorio"
 
 #: modules/bar/components/OsIcon.qml modules/nexus/pages/apps/AppInfo.qml
 #: modules/nexus/pages/panels/LauncherPanel.qml
-#: modules/nexus/pages/PanelsPage.qml services/Keybinds.qml
+#: modules/nexus/pages/PanelsPage.qml modules/welcome/WelcomeWindow.qml
+#: services/Keybinds.qml
 msgid "Launcher"
 msgstr "Lanzador"
 
@@ -515,7 +516,7 @@ msgstr "Actualizando…"
 
 #: modules/bar/popouts/UpdatesPopout.qml modules/nexus/PageRegistry.qml
 #: modules/nexus/pages/panels/taskbar/BarStatusIcons.qml
-#: modules/nexus/pages/UpdatesPage.qml
+#: modules/nexus/pages/UpdatesPage.qml modules/welcome/WelcomeWindow.qml
 msgid "Updates"
 msgstr "Actualizaciones"
 
@@ -1706,6 +1707,7 @@ msgid "Versions, hardware, software"
 msgstr "Versiones, hardware, software"
 
 #: modules/nexus/pages/AboutPage.qml modules/welcome/ReleaseHistoryWindow.qml
+#: modules/welcome/WelcomeWindow.qml
 msgid "Release history"
 msgstr "Historial de versiones"
 
@@ -1788,6 +1790,7 @@ msgid "App info"
 msgstr "Información de la aplicación"
 
 #: modules/nexus/pages/apps/AppInfo.qml modules/welcome/WelcomeWindow.qml
+#: modules/welcome/WhatsNewWindow.qml
 msgid "Open"
 msgstr "Abrir"
 
@@ -3574,6 +3577,7 @@ msgid "Connect or disconnect the VPN"
 msgstr "Conectar o desconectar la VPN"
 
 #: modules/nexus/pages/panels/UtilitiesPanel.qml
+#: modules/welcome/WelcomeWindow.qml
 msgid "Clipboard"
 msgstr "Portapapeles"
 
@@ -3597,8 +3601,8 @@ msgstr "Número máximo de entradas del portapapeles a conservar"
 msgid "Folders"
 msgstr "Carpetas"
 
-#: modules/nexus/pages/panels/UtilitiesPanel.qml services/Keybinds.qml
-#: utils/Paths.qml
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+#: modules/welcome/WelcomeWindow.qml services/Keybinds.qml utils/Paths.qml
 msgid "Screenshots"
 msgstr "Capturas de pantalla"
 
@@ -4052,37 +4056,37 @@ msgctxt "desktop effect"
 msgid "Same as Home"
 msgstr "Igual que Principal"
 
-#: modules/nexus/pages/ShellPage.qml
+#: modules/nexus/pages/ShellPage.qml modules/welcome/WelcomeWindow.qml
 msgctxt "desktop effect"
 msgid "None"
 msgstr "Ninguno"
 
-#: modules/nexus/pages/ShellPage.qml
+#: modules/nexus/pages/ShellPage.qml modules/welcome/WelcomeWindow.qml
 msgctxt "desktop effect"
 msgid "Automatic"
 msgstr "Automático"
 
-#: modules/nexus/pages/ShellPage.qml
+#: modules/nexus/pages/ShellPage.qml modules/welcome/WelcomeWindow.qml
 msgctxt "desktop effect"
 msgid "Rain"
 msgstr "Lluvia"
 
-#: modules/nexus/pages/ShellPage.qml
+#: modules/nexus/pages/ShellPage.qml modules/welcome/WelcomeWindow.qml
 msgctxt "desktop effect"
 msgid "Storm"
 msgstr "Tormenta"
 
-#: modules/nexus/pages/ShellPage.qml
+#: modules/nexus/pages/ShellPage.qml modules/welcome/WelcomeWindow.qml
 msgctxt "desktop effect"
 msgid "Snow"
 msgstr "Nieve"
 
-#: modules/nexus/pages/ShellPage.qml
+#: modules/nexus/pages/ShellPage.qml modules/welcome/WelcomeWindow.qml
 msgctxt "desktop effect"
 msgid "Fog"
 msgstr "Niebla"
 
-#: modules/nexus/pages/ShellPage.qml
+#: modules/nexus/pages/ShellPage.qml modules/welcome/WelcomeWindow.qml
 msgctxt "desktop effect"
 msgid "Sunny"
 msgstr "Soleado"
@@ -4155,6 +4159,7 @@ msgstr "Tema oscuro"
 
 #: modules/nexus/pages/ShellPage.qml
 #: modules/nexus/pages/wallandstyle/ColourSelect.qml
+#: modules/welcome/WelcomeWindow.qml
 msgid "Paused: dark mode is on in the quick toggles"
 msgstr "En pausa: el modo oscuro de los ajustes rápidos está activado"
 
@@ -4173,16 +4178,16 @@ msgstr "Aplicaciones claras"
 msgid "Keep GTK/Qt apps light even if the shell is dark"
 msgstr "Mantiene las aplicaciones GTK/Qt en claro aunque el shell sea oscuro"
 
-#: modules/nexus/pages/ShellPage.qml
+#: modules/nexus/pages/ShellPage.qml modules/welcome/WelcomeWindow.qml
 msgid "Desktop effect"
 msgstr "Efecto de escritorio"
 
-#: modules/nexus/pages/ShellPage.qml
+#: modules/nexus/pages/ShellPage.qml modules/welcome/WelcomeWindow.qml
 #, qt-format
 msgid "Follows the weather where you are; now: %1"
 msgstr "Sigue el tiempo de donde estás; ahora: %1"
 
-#: modules/nexus/pages/ShellPage.qml
+#: modules/nexus/pages/ShellPage.qml modules/welcome/WelcomeWindow.qml
 msgid "Follows the weather where you are"
 msgstr "Sigue el tiempo de donde estás"
 
@@ -4619,6 +4624,10 @@ msgid "Skip"
 msgstr "Omitir"
 
 #: modules/welcome/WelcomeWindow.qml
+msgid "Get started"
+msgstr "Empezar"
+
+#: modules/welcome/WelcomeWindow.qml
 msgid "Finish"
 msgstr "Terminar"
 
@@ -4638,12 +4647,56 @@ msgid "Made by %1"
 msgstr "Hecho por %1"
 
 #: modules/welcome/WelcomeWindow.qml
-msgid "What Sylenara gives you"
-msgstr "Qué te ofrece Sylenara"
+msgid "Make it yours"
+msgstr "Hazla tuya"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid ""
+"Try a few things: they change your desktop right now. Every activity takes "
+"this look unless it has its own."
+msgstr ""
+"Prueba cosas: tu escritorio cambia al momento. Todas las actividades usan "
+"este aspecto salvo las que tengan uno propio."
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Wallpaper, colours and desktop effect of Home"
+msgstr "Fondo, colores y efecto de escritorio de Principal"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Wallpaper"
+msgstr "Fondo de pantalla"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Random wallpaper"
+msgstr "Fondo aleatorio"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Put images in your wallpapers folder to see them here."
+msgstr "Pon imágenes en tu carpeta de fondos para verlas aquí."
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Theme"
+msgstr "Tema"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Light"
+msgstr "Claro"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Dark"
+msgstr "Oscuro"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "More in Settings"
+msgstr "Más en Ajustes"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "What is inside"
+msgstr "Lo que hay dentro"
 
 #: modules/welcome/WelcomeWindow.qml
 msgid "A quick look. You can change all of it in Settings."
-msgstr "Un vistazo rápido. Todo se cambia en Ajustes."
+msgstr "Un vistazo rápido. Todo se puede cambiar en Ajustes."
 
 #: modules/welcome/WelcomeWindow.qml
 msgid ""
@@ -4654,17 +4707,20 @@ msgstr ""
 "sus escritorios."
 
 #: modules/welcome/WelcomeWindow.qml
-msgid "Every setting in one window, with search."
-msgstr "Todos los ajustes en una sola ventana, con búsqueda."
-
-#: modules/welcome/WelcomeWindow.qml
 msgid "Weather, music, performance and your widgets at a glance."
 msgstr "El tiempo, la música, el rendimiento y tus widgets de un vistazo."
 
 #: modules/welcome/WelcomeWindow.qml
-msgid "Colours that follow your wallpaper, in the shell and in your apps."
-msgstr ""
-"Colores que siguen a tu fondo de pantalla, en la shell y en tus aplicaciones."
+msgid "Apps, sums and commands, all from the same search."
+msgstr "Apps, cálculos y comandos, todo desde la misma búsqueda."
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Everything you copied, with favourites and a preview before you paste."
+msgstr "Todo lo que has copiado, con favoritos y vista previa antes de pegar."
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Capture a region, blur what should not be seen and copy or save it."
+msgstr "Captura una zona, difumina lo que no deba verse y cópiala o guárdala."
 
 #: modules/welcome/WelcomeWindow.qml
 msgid ""
@@ -4680,6 +4736,11 @@ msgstr "Bloqueo e inicio de sesión"
 msgid "A lock screen and a login screen that match the shell."
 msgstr ""
 "Una pantalla de bloqueo y otra de inicio de sesión que combinan con la shell."
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "System, apps and Sylenara itself, updated from one place."
+msgstr ""
+"El sistema, las apps y la propia Sylenara, actualizados desde un solo sitio."
 
 #: modules/welcome/WelcomeWindow.qml
 msgid "Apps made for Sylenara"
@@ -4751,6 +4812,30 @@ msgid "Wheel ↑"
 msgstr "Rueda ↑"
 
 #: modules/welcome/WelcomeWindow.qml
+msgid "Open the launcher"
+msgstr "Abrir el lanzador"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Open a terminal"
+msgstr "Abrir una terminal"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Open your files"
+msgstr "Abrir tus archivos"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Go to a workspace"
+msgstr "Ir a un escritorio"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "See your activities"
+msgstr "Ver tus actividades"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Take a screenshot"
+msgstr "Hacer una captura"
+
+#: modules/welcome/WelcomeWindow.qml
 msgid "Go to workspace 1–10"
 msgstr "Ir al escritorio 1–10"
 
@@ -4767,6 +4852,10 @@ msgid "Your shortcuts"
 msgstr "Tus atajos"
 
 #: modules/welcome/WelcomeWindow.qml
+msgid "Six shortcuts to start"
+msgstr "Seis atajos para empezar"
+
+#: modules/welcome/WelcomeWindow.qml
 msgid ""
 "These are the ones in use now. Change any of them in Settings and they "
 "update here."
@@ -4779,6 +4868,14 @@ msgid "In Settings you can also export and import them."
 msgstr "En Ajustes también puedes exportarlos e importarlos."
 
 #: modules/welcome/WelcomeWindow.qml
+msgid "Show the essentials"
+msgstr "Ver los esenciales"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "Show all"
+msgstr "Ver todos"
+
+#: modules/welcome/WelcomeWindow.qml
 msgid "Edit in Settings"
 msgstr "Editar en Ajustes"
 
@@ -4788,31 +4885,27 @@ msgstr "Todo listo"
 
 #: modules/welcome/WelcomeWindow.qml
 msgid ""
-"Open Settings whenever you want to change something. This guide is in "
-"Settings → About."
+"Open Settings whenever you want to change something. To see this guide "
+"again, click the orb in Settings → About five times."
 msgstr ""
-"Abre Ajustes cuando quieras cambiar algo. Esta guía está en Ajustes → Acerca "
-"de."
+"Abre Ajustes cuando quieras cambiar algo. Para volver a ver esta guía, pulsa "
+"cinco veces el orbe de Ajustes → Acerca de."
 
 #: modules/welcome/WelcomeWindow.qml
-msgid "Make it yours: create your own extensions"
-msgstr "Hazla tuya: crea tus propias extensiones"
-
-#: modules/welcome/WelcomeWindow.qml
-msgid ""
-"An extension is a folder with a manifest and a few QML files. Build one for "
-"yourself, and share it in the Sylenara Hub for others to install."
-msgstr ""
-"Una extensión es una carpeta con un manifiesto y unos pocos ficheros QML. "
-"Crea una para ti y compártela en el Sylenara Hub para que otros la instalen."
+msgid "Every option, with search"
+msgstr "Todas las opciones, con buscador"
 
 #: modules/welcome/WelcomeWindow.qml
 msgid "Sylenara Hub"
 msgstr "Sylenara Hub"
 
 #: modules/welcome/WelcomeWindow.qml
-msgid "Open Settings"
-msgstr "Abrir Ajustes"
+msgid "Extensions, and how to build your own"
+msgstr "Extensiones, y cómo crear las tuyas"
+
+#: modules/welcome/WelcomeWindow.qml
+msgid "What changed in each version"
+msgstr "Qué cambió en cada versión"
 
 #. TRANSLATORS: %1 = the version, e.g. 0.6.0
 #: modules/welcome/WhatsNewWindow.qml
@@ -6682,6 +6775,28 @@ msgstr "Ajustes"
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgid "Open the settings"
 msgstr "Abre los ajustes"
+
+#~ msgid "What Sylenara gives you"
+#~ msgstr "Qué te ofrece Sylenara"
+
+#~ msgid "Colours that follow your wallpaper, in the shell and in your apps."
+#~ msgstr ""
+#~ "Colores que siguen a tu fondo de pantalla, en la shell y en tus "
+#~ "aplicaciones."
+
+#~ msgid "Make it yours: create your own extensions"
+#~ msgstr "Hazla tuya: crea tus propias extensiones"
+
+#~ msgid ""
+#~ "An extension is a folder with a manifest and a few QML files. Build one "
+#~ "for yourself, and share it in the Sylenara Hub for others to install."
+#~ msgstr ""
+#~ "Una extensión es una carpeta con un manifiesto y unos pocos ficheros QML. "
+#~ "Crea una para ti y compártela en el Sylenara Hub para que otros la "
+#~ "instalen."
+
+#~ msgid "Open Settings"
+#~ msgstr "Abrir Ajustes"
 
 #~ msgid "Currently active on this output"
 #~ msgstr "Activa ahora en esta salida"

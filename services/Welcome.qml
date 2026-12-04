@@ -139,6 +139,7 @@ Singleton {
         id: windowComp
 
         WelcomeWindow {
+            onHistoryRequested: root.showHistory()
             onFinished: {
                 root.markSeen();
                 root.window = null;
@@ -150,6 +151,10 @@ Singleton {
         id: newsComp
 
         WhatsNewWindow {
+            onActionRequested: action => {
+                if (action === "welcome")
+                    root.show();
+            }
             onFinished: {
                 const shown = versions.map(v => v.version).reduce((a, b) => root.compareVersions(a, b) >= 0 ? a : b, root.state?.newsSeen ?? "0");
                 if (root.compareVersions(shown, root.state?.newsSeen ?? "0") > 0)

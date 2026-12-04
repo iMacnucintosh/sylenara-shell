@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Shapes
 import Quickshell
 import M3Shapes
 import Sylenara.Config
@@ -252,11 +253,39 @@ Item {
             }
         }
 
+        // The heart is the outline of Material Symbols' "favorite" drawn as a path: the font's filled glyph leaves a
+        // seam inside, however the text is rendered
+        Shape {
+            anchors.centerIn: parent
+            width: 24
+            height: 24
+            scale: (root.welcomed ? 1 : 0) * root.iconPx / 24
+            visible: scale > 0
+            preferredRendererType: Shape.CurveRenderer
+
+            ShapePath {
+                strokeWidth: -1
+                fillColor: Colours.palette.m3onPrimaryContainer
+
+                PathSvg {
+                    path: "M12 21l-1.45-1.3q-2.525-2.275-4.175-3.925T3.75 12.812 2.388 10.4 2 8.15Q2 5.8 3.575 4.225T7.5 2.65q1.3 0 2.475.55T12 4.75q.85-1 2.025-1.55t2.475-.55q2.35 0 3.925 1.575T22 8.15q0 1.15-.387 2.25t-1.363 2.412-2.625 2.963T13.45 19.7L12 21Z"
+                }
+            }
+
+            Behavior on scale {
+                Anim {
+                    type: Anim.FastSpatial
+                }
+            }
+        }
+
         // Sibling of the shape so the glyph stays upright while the blob morphs/rotates.
         Text {
             anchors.centerIn: parent
             renderType: Text.QtRendering
-            text: root.welcomed ? "favorite" : root.troubled ? "priority_high" : root.listening ? "hearing" : "auto_awesome"
+            scale: root.welcomed ? 0 : 1
+            visible: scale > 0
+            text: root.troubled ? "priority_high" : root.listening ? "hearing" : "auto_awesome"
             color: root.troubled ? Colours.palette.m3onErrorContainer : root.listening ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onPrimaryContainer
             // One font value: MaterialIcon rebuilds from fontStyle.pointSize, which
             // comes back as -1 after a QFont round-trip and collapses to 1px.
@@ -264,7 +293,7 @@ Item {
                 family: "Material Symbols Rounded",
                 pixelSize: root.iconPx,
                 variableAxes: ({
-                    FILL: root.welcomed || root.listening ? 1 : 0,
+                    FILL: root.listening ? 1 : 0,
                     wght: 400,
                     GRAD: Colours.light ? 0 : -25,
                     opsz: Math.min(48, Math.max(20, root.iconPx))
@@ -273,6 +302,12 @@ Item {
 
             Behavior on color {
                 CAnim {}
+            }
+
+            Behavior on scale {
+                Anim {
+                    type: Anim.FastSpatial
+                }
             }
         }
     }

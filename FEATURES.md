@@ -195,25 +195,26 @@ configuración que ya tengas, y no vuelve a ejecutarse (`~/.local/state/sylenara
 
 ## Asistente de bienvenida
 
-Una ventana propia, **flotante y de tamaño fijo** (960×720, centrada: Hyprland flota las ventanas de tamaño fijo, sin reglas), con cinco pasos que sale **sola la primera vez** que arranca la shell (a los 4 s) y se puede volver a abrir, como guiño escondido, con **cinco clics seguidos** en el orbe o en el nombre «Sylenara» de **Ajustes → Acerca de** (o `qs -c sylenara ipc call welcome open`):
+Una ventana propia, **flotante y de tamaño fijo** (1080×800, centrada: Hyprland flota las ventanas de tamaño fijo, sin reglas), con el marco y la X de Ajustes, que sale **sola la primera vez** que arranca la shell (a los 4 s) y se puede volver a abrir, como guiño escondido, con **cinco clics seguidos** en el orbe o en el nombre «Sylenara» de **Ajustes → Acerca de** (o `qs -c sylenara ipc call welcome open`). Seis pasos, que entran deslizándose hacia el lado al que avanzas; los puntos de abajo llevan a cada paso, `←`/`→` cambian de paso y `Esc` cierra:
 
-1. **Qué es Sylenara:** el orbe, una frase, quién la hace (**iMacnucintosh**, con enlace a GitHub) (el crédito al proyecto original vive en el README y en `NOTICE`).
-2. **Qué te ofrece:** tarjetas con Actividades, Ajustes, el panel, Material You, Extensiones y bloqueo/inicio de sesión.
-3. **Aplicaciones hechas para Sylenara:** presenta **Seeker** (explorador de archivos), **Things** (gestor de paquetes), **Veo** (reproductor de vídeo) y **kitty** (la terminal, que la shell recolorea en vivo). Es **informativo**: no instala nada (las instala el paquete base); si una está instalada ofrece abrirla, y si no, indica «No instalada». Debajo, una nota aclara que **kitty viene preinstalada pero se puede usar cualquier otra terminal**, con un botón «Elegir terminal» que abre Ajustes → Aplicaciones.
-4. **Tus atajos:** tabla de los atajos en uso ahora, por categorías y con las teclas dibujadas (los numerados se agrupan: «Ir al escritorio 1–10»). Sigue a Ajustes: si cambias uno allí, cambia aquí. Botón **Editar en Ajustes** (Ajustes → Teclado y ratón, donde también se exportan e importan).
-5. **Todo listo:** abre Ajustes o termina. Incluye una invitación a **crear tus propias extensiones** (una carpeta con un manifiesto y unos pocos ficheros QML) y a compartirlas en el Sylenara Hub, con enlace a su repo. El paso 2 también lo menciona en la tarjeta de Extensiones.
+1. **Portada:** tu fondo difuminado detrás del orbe grande, una frase y quién la hace (**iMacnucintosh**, con enlace a GitHub) (el crédito al proyecto original vive en el README y en `NOTICE`).
+2. **Hazla tuya:** la miniatura en vivo de Principal (la de Ajustes → Actividades) y, al lado, controles que cambian el escritorio al momento: hasta cinco fondos de tu carpeta y uno aleatorio, el **efecto de escritorio** (ninguno, automático, lluvia, tormenta, nieve, niebla, sol) y el tema claro u oscuro. Se guarda en Principal, así que lo heredan las actividades sin aspecto propio.
+3. **Lo que hay dentro:** ocho funciones (Actividades, Panel, Lanzador, Portapapeles, Capturas, Extensiones, Bloqueo e inicio de sesión, Actualizaciones), cada una con su icono en una forma de Material 3 en los acentos del esquema; al pasar el ratón la forma se transforma y gira.
+4. **Aplicaciones hechas para Sylenara:** **Seeker** (explorador de archivos), **Things** (gestor de paquetes), **Veo** (reproductor de vídeo) y **kitty** (la terminal, que la shell recolorea en vivo), en tarjetas con su icono real. Es **informativo**: no instala nada (las instala el paquete base); si una está instalada ofrece abrirla, y si no, indica «No instalada». Debajo, una nota aclara que **kitty viene preinstalada pero se puede usar cualquier otra terminal**, con un botón «Elegir terminal» que abre Ajustes → Aplicaciones.
+5. **Seis atajos para empezar:** lanzador, terminal, archivos, escritorios, vista de actividades y captura, con las teclas en relieve (se iluminan al pasar el ratón). **Ver todos** cambia a la lista completa de los atajos en uso, por categorías (los numerados se agrupan: «Ir al escritorio 1–10»). Sigue a Ajustes: si cambias uno allí, cambia aquí. Botón **Editar en Ajustes** (Ajustes → Teclado y ratón, donde también se exportan e importan).
+6. **Todo listo:** el orbe con un corazón y una ráfaga de chispas, cómo volver a ver la guía, y tres accesos: Ajustes, el Sylenara Hub (extensiones y cómo crear las tuyas) y el historial de versiones.
 
-Cerrarla, omitirla o terminarla cuenta como vista (`~/.local/state/sylenara/welcome.json`); para que vuelva a salir sola: `qs -c sylenara ipc call welcome reset`. Las capturas reales de la shell se añadirán más adelante (por ahora el orbe y tarjetas Material You).
+Cerrarla, omitirla o terminarla cuenta como vista (`~/.local/state/sylenara/welcome.json`); para que vuelva a salir sola: `qs -c sylenara ipc call welcome reset`.
 
 En **Ajustes → Extensiones**, la fila **Buscar más en Things** abre Things (botón desactivado, con aviso, si no está instalado).
 
 
 ## Novedades tras actualizar
 
-Después de una actualización, a los 5 s de arrancar la shell sale una ventana **Novedades** (como la bienvenida: flotante, 960×720) con lo que traen las versiones nuevas respecto a la que tenías, **una sola vez**:
+Después de una actualización, a los 5 s de arrancar la shell sale una ventana **Novedades** (flotante, 960×720, con el marco de Ajustes) con lo que traen las versiones nuevas respecto a la que tenías, **una sola vez**:
 
 1. **Portada:** el orbe, «Sylenara se ha actualizado a la X» y las novedades en pastillas (clic → su página).
-2. **Una página por novedad:** captura con esquinas redondeadas (o un icono grande si no tiene), título y dos líneas.
+2. **Una página por novedad:** captura con esquinas redondeadas (o un icono grande si no tiene), título y dos líneas. Una novedad puede llevar un botón (`action` en `whatsnew.json`; `welcome` abre la guía de bienvenida).
 3. **Todos los cambios:** las secciones de esas versiones del `CHANGELOG.md`, con formato.
 
 Flechas `←`/`→` (o `RePág`/`AvPág`) o la rueda del ratón en cualquier punto de la ventana para pasar páginas (sobre la lista de cambios, la rueda la desplaza), `Esc` para cerrar. Si te saltaste varias versiones, las junta. En una instalación nueva no sale (sale la bienvenida). Se vuelve a ver desde el historial de versiones (botón **Presentación** de cada versión), o con `qs -c sylenara ipc call welcome whatsnew` (`closeNews`, y `resetNews` para probarla).
@@ -424,7 +425,7 @@ Popout flotante junto al cursor (estilo Sylenara), respaldado por **cliphist** +
 | Fijar ventana (solo flotantes) | Super + Shift + P |
 | Volumen +/−, silencio, silenciar micro | teclas XF86 (antes fijas en `hyprland.lua`; ahora remapeables) |
 
-El resto de atajos de base son los de serie (cerrar Super + C, terminal Super + Q, launcher Super + Espacio, escritorios Super + 1…0, mover a escritorio Super + Shift + 1…0…). La lista completa y los que tengas cambiados salen en el paso «Tus atajos» del asistente de bienvenida, con un botón para editarlos en Ajustes.
+El resto de atajos de base son los de serie (cerrar Super + C, terminal Super + Q, launcher Super + Espacio, escritorios Super + 1…0, mover a escritorio Super + Shift + 1…0…). La lista completa y los que tengas cambiados salen en el paso de atajos del asistente de bienvenida («Ver todos»), con un botón para editarlos en Ajustes.
 
 Cámbialos en **Ajustes → Teclado y ratón**.
 
