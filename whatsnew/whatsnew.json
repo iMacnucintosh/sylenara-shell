@@ -2,6 +2,27 @@
     "_comment": "What's new after an update (services/Welcome.qml, modules/welcome/WhatsNewWindow.qml): per version, the highlights worth a card, in every language, with an optional screenshot (whatsnew/<version>/<file>.webp, about 1280x800, 100-200 KB). The full list of changes is CHANGELOG.md. A version is shown once, to whoever updates to it or past it.",
     "versions": [
         {
+            "version": "0.13.0",
+            "highlights": [
+                {
+                    "icon": "waving_hand",
+                    "title": {
+                        "en": "A new welcome guide",
+                        "es": "Una guía de bienvenida nueva"
+                    },
+                    "text": {
+                        "en": "Change your wallpaper, desktop effect and theme live, see what is inside Sylenara, its apps and the six shortcuts to start. Take a look even if you already know your way around.",
+                        "es": "Cambia en vivo el fondo, el efecto de escritorio y el tema, y descubre lo que hay dentro de Sylenara, sus apps y seis atajos para empezar. Échale un vistazo aunque ya la conozcas."
+                    },
+                    "action": "welcome",
+                    "actionLabel": {
+                        "en": "Open the welcome guide",
+                        "es": "Abrir la guía de bienvenida"
+                    }
+                }
+            ]
+        },
+        {
             "version": "0.12.0",
             "highlights": [
                 {
