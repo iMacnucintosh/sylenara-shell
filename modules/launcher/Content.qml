@@ -76,18 +76,9 @@ Item {
         placeholderText: Tr.tr("Type \"%1\" for commands").arg(GlobalConfig.launcher.actionPrefix)
 
         onAccepted: {
-            const currentItem = list.currentList?.currentItem;
-            if (currentItem) {
-                if (text.startsWith(GlobalConfig.launcher.actionPrefix)) {
-                    if (text.startsWith(`${GlobalConfig.launcher.actionPrefix}calc `))
-                        currentItem.onClicked();
-                    else
-                        currentItem.modelData.onClicked(list.currentList);
-                } else {
-                    Apps.launch(currentItem.modelData);
-                    root.screenState.launcher = false;
-                }
-            }
+            const l = list.currentList;
+            if (l && l.currentIndex >= 0)
+                l.activate(l.currentIndex, Qt.NoButton);
         }
 
         Keys.onUpPressed: root.moveSelection(false)

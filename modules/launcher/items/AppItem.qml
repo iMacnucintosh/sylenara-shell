@@ -14,21 +14,8 @@ import qs.modules.launcher.services
 Item {
     id: root
 
-    required property DesktopEntry modelData
-    required property int index
-
-    implicitHeight: Tokens.sizes.launcher.itemHeight
-
-    anchors.left: parent?.left
-    anchors.right: parent?.right
-    // Gives a little under a held button
-    scale: ListView.view?.pressedIndex === index ? 0.97 : 1
-
-    Behavior on scale {
-        Anim {
-            type: Anim.FastSpatial
-        }
-    }
+    // The look of an app in ResultItem
+    property DesktopEntry entry
 
     Item {
         anchors.fill: parent
@@ -43,7 +30,7 @@ Item {
             implicitHeight: parent.height * 0.8
             anchors.verticalCenter: parent.verticalCenter
 
-            readonly property string iconSource: Icons.resolveThemeIcon(root.modelData?.icon || "", "application-x-executable")
+            readonly property string iconSource: Icons.resolveThemeIcon(root.entry?.icon || "", "application-x-executable")
 
             IconImage {
                 id: iconImage
@@ -80,14 +67,14 @@ Item {
             StyledText {
                 id: name
 
-                text: root.modelData?.name ?? ""
+                text: root.entry?.name ?? ""
                 font: Tokens.font.body.medium
             }
 
             StyledText {
                 id: comment
 
-                text: (root.modelData?.comment || root.modelData?.genericName || root.modelData?.name) ?? ""
+                text: (root.entry?.comment || root.entry?.genericName || root.entry?.name) ?? ""
                 font: Tokens.font.body.small
                 color: Colours.palette.m3outline
 
@@ -103,7 +90,7 @@ Item {
 
             anchors.verticalCenter: parent.verticalCenter
             anchors.right: parent.right
-            visible: !!root.modelData && Strings.testRegexList(GlobalConfig.launcher.favouriteApps, root.modelData.id)
+            visible: !!root.entry && Strings.testRegexList(GlobalConfig.launcher.favouriteApps, root.entry.id)
             text: "favorite"
             fill: 1
             color: Colours.palette.m3primary

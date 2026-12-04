@@ -10,7 +10,8 @@ import qs.services
 import qs.modules.launcher.items
 import qs.modules.launcher.services
 
-// The launcher's results: apps, or (with the action prefix) actions or a calculation. Scrolling,
+// The launcher's results: apps (and, for a search, the commands whose name matches it, after them), or with the
+// action prefix only the commands or a calculation. Scrolling,
 // the selection and the pointer live in ScrollingList; this adds the modes, their rows and what a click does.
 ScrollingList {
     id: root
@@ -51,7 +52,39 @@ ScrollingList {
         case "calc":
             return [0];
         default:
-            return Apps.search(text);
+            {
+                const apps = Apps.search(text);
+                // Commands only for a plain search, not with nothing typed or with the special prefix (@)
+                if (!text.trim() || text.startsWith(GlobalConfig.launcher.specialPrefix))
+                    return apps;
+                return [...apps, ...Actions.matchingWords(text)];
+            }
+        }
+    }
+
+    // What a click or Enter does with a row: open the app or run the command (right button: the app's menu). Enter
+    // comes with no button.
+    function activate(index: int, button: int): void {
+        if (state === "calc") {
+            itemAtIndex(0)?.onClicked();
+            return;
+        }
+        const row = itemAtIndex(index);
+        const data = row?.modelData;
+        if (!data)
+            return;
+        if (data.isLauncherAction) {
+            if (button !== Qt.RightButton)
+                data.onClicked(root);
+        } else if (button === Qt.RightButton) {
+            openAppMenu(row, data);
+        } else {
+            Apps.launch(data);
+            // After a click, a moment for the press to show before the launcher closes
+            if (button === Qt.NoButton)
+                screenState.launcher = false;
+            else
+                closeDelay.restart();
         }
     }
 
@@ -71,22 +104,7 @@ ScrollingList {
         onValuesChanged: root.reset()
     }
 
-    onRowClicked: (index, button) => {
-        const row = itemAtIndex(index);
-        if (!row)
-            return;
-        if (state === "apps") {
-            if (button === Qt.RightButton) {
-                openAppMenu(row, row.modelData);
-            } else {
-                Apps.launch(row.modelData);
-                // A moment for the press to show before the launcher closes
-                closeDelay.restart();
-            }
-        } else if (button === Qt.LeftButton) {
-            row.modelData?.onClicked(root);
-        }
-    }
+    onRowClicked: (index, button) => activate(index, button)
 
     onRowPressed: (index, x, y) => {
         ripple.y = originY + index * rowHeight;
@@ -144,14 +162,14 @@ ScrollingList {
             name: "apps"
 
             PropertyChanges {
-                root.delegate: appItem
+                root.delegate: resultItem
             }
         },
         State {
             name: "actions"
 
             PropertyChanges {
-                root.delegate: actionItem
+                root.delegate: resultItem
             }
         },
         State {
@@ -259,17 +277,9 @@ ScrollingList {
     }
 
     Component {
-        id: appItem
+        id: resultItem
 
-        AppItem {}
-    }
-
-    Component {
-        id: actionItem
-
-        ActionItem {
-            list: root
-        }
+        ResultItem {}
     }
 
     Component {

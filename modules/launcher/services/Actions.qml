@@ -17,6 +17,20 @@ Searcher {
         return search.slice(GlobalConfig.launcher.actionPrefix.length);
     }
 
+    // For a plain search (no prefix): the commands with a word in their name that starts with what was typed
+    // ("bloq" → Lock in Spanish), after the apps. By word, not fuzzy, so a single letter does not fill the list.
+    function matchingWords(search: string): var {
+        const q = root.fold(search.trim());
+        if (q.length < 2)
+            return [];
+        return variants.instances.filter(a => root.fold(a.name).split(/\s+/).some(w => w.startsWith(q)));
+    }
+
+    // Lower case without accents, so "modo oscuro" and "MODO" or "configuración" and "configuracion" meet
+    function fold(text: string): string {
+        return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
     list: variants.instances
     useFuzzy: GlobalConfig.launcher.useFuzzy.actions
 
@@ -32,6 +46,8 @@ Searcher {
     }
 
     component Action: QtObject {
+        // Tells a command from an app in a mixed list of results
+        readonly property bool isLauncherAction: true
         required property var modelData
         readonly property string name: modelData.name ? Tr.trMarked(modelData.name) : Tr.trCtx("Unnamed", "launcher action with no name")
         readonly property string desc: modelData.description ? Tr.trMarked(modelData.description) : Tr.trCtx("No description", "launcher action with no description")

@@ -6,22 +6,8 @@ import qs.services
 Item {
     id: root
 
-    required property var modelData
-    required property int index
-    required property var list
-
-    implicitHeight: Tokens.sizes.launcher.itemHeight
-
-    anchors.left: parent?.left
-    anchors.right: parent?.right
-    // Gives a little under a held button
-    scale: ListView.view?.pressedIndex === index ? 0.97 : 1
-
-    Behavior on scale {
-        Anim {
-            type: Anim.FastSpatial
-        }
-    }
+    // The look of a command in ResultItem
+    property var action
 
     Item {
         anchors.fill: parent
@@ -33,7 +19,7 @@ Item {
             id: icon
 
             anchors.verticalCenter: parent.verticalCenter
-            text: root.modelData?.icon ?? ""
+            text: root.action?.icon ?? ""
             color: Colours.palette.m3onSurfaceVariant
             fontStyle: Tokens.font.icon.builders.large.scale(1.3).build()
         }
@@ -49,14 +35,14 @@ Item {
             StyledText {
                 id: name
 
-                text: root.modelData?.name ?? ""
+                text: root.action?.name ?? ""
                 font: Tokens.font.body.medium
             }
 
             StyledText {
                 id: desc
 
-                text: root.modelData?.desc ?? ""
+                text: root.action?.desc ?? ""
                 font: Tokens.font.body.small
                 color: Colours.palette.m3outline
 
