@@ -35,9 +35,10 @@ Item {
         closeDelay.restart();
     }
 
+    // The expression itself, not active: that binding may not have caught up yet when this runs
     onExpressionChanged: {
         copied = false;
-        if (active)
+        if (expression.length > 0)
             Qalculator.evalAsync(expression);
     }
 
