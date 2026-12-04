@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 10:52+0100\n"
+"POT-Creation-Date: 2026-12-04 11:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1055,16 +1055,12 @@ msgstr ""
 msgid "Images"
 msgstr ""
 
-#: modules/launcher/items/CalcItem.qml
-msgid "Calculating..."
+#: modules/launcher/MathCard.qml modules/notifications/Notification.qml
+msgid "Copied"
 msgstr ""
 
-#: modules/launcher/items/CalcItem.qml
-msgid "Type an expression to calculate"
-msgstr ""
-
-#: modules/launcher/items/CalcItem.qml
-msgid "Open in calculator"
+#: modules/launcher/MathCard.qml
+msgid "Enter to copy"
 msgstr ""
 
 #: modules/launcher/services/Actions.qml
@@ -4310,10 +4306,6 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: modules/notifications/Notification.qml
-msgid "Copied"
-msgstr ""
-
 #: modules/session/Content.qml
 msgid "Log out"
 msgstr ""
@@ -6354,15 +6346,6 @@ msgstr ""
 
 #: plugin/src/Sylenara/Config/generalconfig.hpp
 msgid "PLUG THE CHARGER RIGHT NOW!!"
-msgstr ""
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgctxt "launcher action"
-msgid "Calculator"
-msgstr ""
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Do simple maths equations (powered by Qalc)"
 msgstr ""
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp

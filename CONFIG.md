@@ -513,14 +513,6 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
         },
         "actions": [
             {
-                "name": "Calculator",
-                "icon": "calculate",
-                "description": "Do simple maths equations (powered by Qalc)",
-                "command": ["autocomplete", "calc"],
-                "enabled": true,
-                "dangerous": false
-            },
-            {
                 "name": "Dark mode",
                 "icon": "dark_mode",
                 "description": "Turn dark mode on or off in every activity",

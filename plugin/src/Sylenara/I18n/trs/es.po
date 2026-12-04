@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 10:52+0100\n"
+"POT-Creation-Date: 2026-12-04 11:01+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1054,17 +1054,13 @@ msgstr "Elegir icono"
 msgid "Images"
 msgstr "Imágenes"
 
-#: modules/launcher/items/CalcItem.qml
-msgid "Calculating..."
-msgstr "Calculando..."
+#: modules/launcher/MathCard.qml modules/notifications/Notification.qml
+msgid "Copied"
+msgstr "Copiado"
 
-#: modules/launcher/items/CalcItem.qml
-msgid "Type an expression to calculate"
-msgstr "Escribe una expresión para calcular"
-
-#: modules/launcher/items/CalcItem.qml
-msgid "Open in calculator"
-msgstr "Abrir en la calculadora"
+#: modules/launcher/MathCard.qml
+msgid "Enter to copy"
+msgstr "Intro para copiar"
 
 #: modules/launcher/services/Actions.qml
 msgctxt "launcher action with no name"
@@ -4415,10 +4411,6 @@ msgstr "Ajustes — %1"
 msgid "Dismiss"
 msgstr "Descartar"
 
-#: modules/notifications/Notification.qml
-msgid "Copied"
-msgstr "Copiado"
-
 #: modules/session/Content.qml
 msgid "Log out"
 msgstr "Cerrar sesión"
@@ -6533,15 +6525,6 @@ msgstr "Nivel crítico de batería"
 #: plugin/src/Sylenara/Config/generalconfig.hpp
 msgid "PLUG THE CHARGER RIGHT NOW!!"
 msgstr "¡CONECTA EL CARGADOR AHORA MISMO!!"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgctxt "launcher action"
-msgid "Calculator"
-msgstr "Calculadora"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Do simple maths equations (powered by Qalc)"
-msgstr "Resuelve ecuaciones matemáticas sencillas (con tecnología Qalc)"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgctxt "launcher action"

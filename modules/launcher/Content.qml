@@ -76,6 +76,10 @@ Item {
         placeholderText: Tr.tr("Type \"%1\" for commands").arg(GlobalConfig.launcher.actionPrefix)
 
         onAccepted: {
+            if (list.math.active) {
+                list.math.copy();
+                return;
+            }
             const l = list.currentList;
             if (l && l.currentIndex >= 0)
                 l.activate(l.currentIndex, Qt.NoButton);

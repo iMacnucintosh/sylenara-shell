@@ -11,7 +11,7 @@ import qs.modules.launcher.items
 import qs.modules.launcher.services
 
 // The launcher's results: apps (and, for a search, the commands whose name matches it, after them), or with the
-// action prefix only the commands or a calculation. Scrolling,
+// action prefix only the commands. A sum shows its result in MathCard instead. Scrolling,
 // the selection and the pointer live in ScrollingList; this adds the modes, their rows and what a click does.
 ScrollingList {
     id: root
@@ -36,9 +36,6 @@ ScrollingList {
     function stateForText(text: string): string {
         const prefix = GlobalConfig.launcher.actionPrefix;
         if (text.startsWith(prefix)) {
-            if (text.startsWith(`${prefix}calc `))
-                return "calc";
-
             return "actions";
         }
 
@@ -49,8 +46,6 @@ ScrollingList {
         switch (stateForText(text)) {
         case "actions":
             return Actions.query(text);
-        case "calc":
-            return [0];
         default:
             {
                 const apps = Apps.search(text);
@@ -65,10 +60,6 @@ ScrollingList {
     // What a click or Enter does with a row: open the app or run the command (right button: the app's menu). Enter
     // comes with no button.
     function activate(index: int, button: int): void {
-        if (state === "calc") {
-            itemAtIndex(0)?.onClicked();
-            return;
-        }
         const row = itemAtIndex(index);
         const data = row?.modelData;
         if (!data)
@@ -95,8 +86,6 @@ ScrollingList {
     }
 
     rowHeight: Tokens.sizes.launcher.itemHeight
-    // The calculation row has buttons of its own
-    pointerEnabled: state !== "calc"
     implicitHeight: rowHeight * Math.min(Config.launcher.maxShown, count)
 
     model: ScriptModel {
@@ -170,13 +159,6 @@ ScrollingList {
 
             PropertyChanges {
                 root.delegate: resultItem
-            }
-        },
-        State {
-            name: "calc"
-
-            PropertyChanges {
-                root.delegate: calcItem
             }
         }
     ]
@@ -280,14 +262,6 @@ ScrollingList {
         id: resultItem
 
         ResultItem {}
-    }
-
-    Component {
-        id: calcItem
-
-        CalcItem {
-            list: root
-        }
     }
 
     Connections {

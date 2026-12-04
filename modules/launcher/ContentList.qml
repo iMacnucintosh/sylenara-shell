@@ -20,19 +20,29 @@ Item {
     required property int rounding
 
     readonly property var currentList: appList.item
+    // A sum in the search shows its result in place of the list
+    readonly property alias math: mathCard
 
     anchors.bottom: parent.bottom
     anchors.left: parent.left
     anchors.right: parent.right
 
     implicitWidth: Tokens.sizes.launcher.itemWidth
-    implicitHeight: Math.min(maxHeight, appList.implicitHeight > 0 ? appList.implicitHeight : empty.implicitHeight)
+    implicitHeight: Math.min(maxHeight, mathCard.active ? mathCard.implicitHeight : appList.implicitHeight > 0 ? appList.implicitHeight : empty.implicitHeight)
     clip: true
 
     Loader {
         id: appList
 
         anchors.fill: parent
+        opacity: mathCard.active ? 0 : 1
+        enabled: !mathCard.active
+
+        Behavior on opacity {
+            Anim {
+                type: Anim.DefaultEffects
+            }
+        }
 
         sourceComponent: AppList {
             objectName: "launcherAppList"
@@ -42,11 +52,23 @@ Item {
         }
     }
 
+    MathCard {
+        id: mathCard
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        text: root.search.text
+        screenState: root.screenState
+    }
+
     Row {
         id: empty
 
-        opacity: root.currentList?.count === 0 ? 1 : 0
-        scale: root.currentList?.count === 0 ? 1 : 0.5
+        readonly property bool shown: root.currentList?.count === 0 && !mathCard.active
+
+        opacity: shown ? 1 : 0
+        scale: shown ? 1 : 0.5
 
         spacing: Tokens.spacing.medium
         padding: Tokens.padding.large
