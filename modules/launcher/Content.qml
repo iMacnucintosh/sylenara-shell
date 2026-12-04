@@ -20,6 +20,19 @@ Item {
     readonly property int rounding: Tokens.rounding.extraLarge
     readonly property bool editingDesktop: editDialog.open
 
+    // The keyboard takes the selection back from the pointer (the app list then brings the row into view)
+    function moveSelection(down: bool): void {
+        const l = list.currentList;
+        if (!l)
+            return;
+        if (typeof l.moveSelection === "function")
+            l.moveSelection(down);
+        else if (down)
+            l.incrementCurrentIndex();
+        else
+            l.decrementCurrentIndex();
+    }
+
     implicitWidth: listWrapper.width + padding * 2
     implicitHeight: search.height + listWrapper.height + padding + search.anchors.bottomMargin
 
@@ -63,27 +76,17 @@ Item {
         placeholderText: Tr.tr("Type \"%1\" for commands").arg(GlobalConfig.launcher.actionPrefix)
 
         onAccepted: {
-            const currentItem = list.currentList?.currentItem;
-            if (currentItem) {
-                if (list.showWallpapers) {
-                    if (Colours.scheme === "dynamic" && currentItem.modelData.path !== Wallpapers.actualCurrent)
-                        Wallpapers.previewColourLock = true;
-                    Wallpapers.setWallpaper(currentItem.modelData.path);
-                    root.screenState.launcher = false;
-                } else if (text.startsWith(GlobalConfig.launcher.actionPrefix)) {
-                    if (text.startsWith(`${GlobalConfig.launcher.actionPrefix}calc `))
-                        currentItem.onClicked();
-                    else
-                        currentItem.modelData.onClicked(list.currentList);
-                } else {
-                    Apps.launch(currentItem.modelData);
-                    root.screenState.launcher = false;
-                }
+            if (list.math.active) {
+                list.math.copy();
+                return;
             }
+            const l = list.currentList;
+            if (l && l.currentIndex >= 0)
+                l.activate(l.currentIndex, Qt.NoButton);
         }
 
-        Keys.onUpPressed: list.currentList?.decrementCurrentIndex()
-        Keys.onDownPressed: list.currentList?.incrementCurrentIndex()
+        Keys.onUpPressed: root.moveSelection(false)
+        Keys.onDownPressed: root.moveSelection(true)
 
         Keys.onEscapePressed: {
             if (editDialog.open)
@@ -101,17 +104,17 @@ Item {
 
             if (event.modifiers & Qt.ControlModifier) {
                 if (event.key === Qt.Key_J || event.key === Qt.Key_N) {
-                    list.currentList?.incrementCurrentIndex();
+                    root.moveSelection(true);
                     event.accepted = true;
                 } else if (event.key === Qt.Key_K || event.key === Qt.Key_P) {
-                    list.currentList?.decrementCurrentIndex();
+                    root.moveSelection(false);
                     event.accepted = true;
                 }
             } else if (event.key === Qt.Key_Tab) {
-                list.currentList?.incrementCurrentIndex();
+                root.moveSelection(true);
                 event.accepted = true;
             } else if (event.key === Qt.Key_Backtab || (event.key === Qt.Key_Tab && (event.modifiers & Qt.ShiftModifier))) {
-                list.currentList?.decrementCurrentIndex();
+                root.moveSelection(false);
                 event.accepted = true;
             }
         }

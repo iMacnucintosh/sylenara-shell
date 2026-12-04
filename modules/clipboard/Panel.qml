@@ -62,7 +62,18 @@ StyledWindow {
             return;
         previewWanted = null;
         previewDelay.stop();
-        preview.close();
+        // A moment to reach the preview from the row: over it, it stays (to look closer, or scroll a text)
+        previewGrace.restart();
+    }
+
+    Timer {
+        id: previewGrace
+
+        interval: 200
+        onTriggered: {
+            if (!win.previewWanted && !previewHover.hovered)
+                preview.close();
+        }
     }
 
     Timer {
@@ -84,6 +95,8 @@ StyledWindow {
         keyboardNav = true;
         Clipboard.moveSelection(1);
     }
+    Keys.onTabPressed: Clipboard.nextTab()
+    Keys.onBacktabPressed: Clipboard.nextTab()
     Keys.onReturnPressed: Clipboard.activateCurrent()
     Keys.onEnterPressed: Clipboard.activateCurrent()
     Keys.onPressed: event => {
@@ -100,7 +113,8 @@ StyledWindow {
         anchors.fill: parent
         onClicked: event => {
             const p = mapToItem(card, event.x, event.y);
-            if (p.x < 0 || p.y < 0 || p.x > card.width || p.y > card.height)
+            const inCard = p.x >= 0 && p.y >= 0 && p.x <= card.width && p.y <= card.height;
+            if (!inCard && !previewHover.hovered)
                 Clipboard.close();
         }
     }
@@ -168,7 +182,7 @@ StyledWindow {
         width: maxW
         height: Math.min(maxH, col.implicitHeight + Tokens.padding.large * 2)
 
-        readonly property real radius: Tokens.rounding.extraLarge
+        readonly property real radius: Tokens.rounding.large
 
         StyledRect {
             id: panel
@@ -187,43 +201,19 @@ StyledWindow {
                 anchors.margins: Tokens.padding.large
                 spacing: Tokens.spacing.small
 
-                RowLayout {
-                    Layout.fillWidth: true
-                    spacing: Tokens.spacing.small
-
-                    MaterialIcon {
-                        text: "content_paste"
-                        color: Colours.palette.m3primary
-                        fontStyle: Tokens.font.icon.large
-                    }
-
-                    StyledText {
-                        Layout.fillWidth: true
-                        text: Tr.tr("Clipboard")
-                        font: Tokens.font.title.small
-                        color: Colours.palette.m3onSurface
-                    }
-
-                    IconButton {
-                        icon: "delete_sweep"
-                        tooltip: Tr.tr("Clear history")
-                        type: IconButton.Text
-                        onClicked: Clipboard.clearHistory()
-                    }
-
-                    IconButton {
-                        icon: "close"
-                        tooltip: Tr.tr("Close")
-                        type: IconButton.Text
-                        onClicked: Clipboard.close()
-                    }
-                }
-
                 SearchBar {
                     id: search
 
                     Layout.fillWidth: true
                     placeholderText: Tr.tr("Search clipboard…")
+                    font: Tokens.font.body.small
+                    topPadding: Tokens.padding.medium
+                    bottomPadding: Tokens.padding.medium
+                    // The clipboard's icon stands in for the title
+                    searchIcon.text: "content_paste"
+                    // As the Settings window's search
+                    bg.color: Colours.tPalette.m3surfaceContainerLowest
+                    bg.border.color: Colours.palette.m3outlineVariant
                     text: Clipboard.search
                     onTextChanged: {
                         Clipboard.search = text;
@@ -234,6 +224,116 @@ StyledWindow {
                     Keys.onUpPressed: Clipboard.moveSelection(-1)
                     Keys.onDownPressed: Clipboard.moveSelection(1)
                     Keys.onEscapePressed: Clipboard.close()
+                    Keys.onTabPressed: Clipboard.nextTab()
+                    Keys.onBacktabPressed: Clipboard.nextTab()
+                }
+
+                // History and favourites, apart, as a segmented control: a favourite (a password, say) only shows once
+                // its segment is chosen
+                StyledRect {
+                    id: tabs
+
+                    // While searching, how many favourites match, without showing them
+                    readonly property int favMatches: Clipboard.search.trim().length ? Clipboard.filteredFavorites.length : 0
+                    readonly property ClipTab current: Clipboard.tab === "favorites" ? favouritesTab : historyTab
+                    readonly property real inset: Tokens.padding.extraSmall
+
+                    Layout.fillWidth: true
+                    implicitHeight: tabRow.implicitHeight + inset * 2
+                    radius: Tokens.rounding.full
+                    color: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
+
+                    // The mouse wheel over the tabs switches between them (down: Favourites, up: History), and so
+                    // does a click of the wheel
+                    WheelHandler {
+                        property real pending: 0
+
+                        target: null
+                        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+                        onWheel: event => {
+                            pending += event.angleDelta.y !== 0 ? event.angleDelta.y : -event.angleDelta.x;
+                            if (Math.abs(pending) < 120)
+                                return;
+                            Clipboard.setTab(pending < 0 ? "favorites" : "history");
+                            pending = 0;
+                        }
+                    }
+
+                    TapHandler {
+                        acceptedButtons: Qt.MiddleButton
+                        onTapped: Clipboard.nextTab()
+                    }
+
+                    // The chosen segment's pill, which slides between them
+                    StyledRect {
+                        x: tabs.current.x + tabs.inset
+                        y: tabs.inset
+                        width: tabs.current.width
+                        height: tabs.current.height
+                        radius: Tokens.rounding.full
+                        color: Colours.palette.m3secondaryContainer
+
+                        Behavior on x {
+                            Anim {
+                                type: Anim.FastSpatial
+                            }
+                        }
+
+                        Behavior on width {
+                            Anim {
+                                type: Anim.FastSpatial
+                            }
+                        }
+                    }
+
+                    // Two equal halves across the whole panel
+                    Row {
+                        id: tabRow
+
+                        x: tabs.inset
+                        y: tabs.inset
+                        width: tabs.width - tabs.inset * 2
+                        spacing: 0
+
+                        // Chosen, a click opens its menu (clear the history)
+                        ClipTab {
+                            id: historyTab
+
+                            name: "history"
+                            icon: "history"
+                            text: Tr.tr("History")
+                            hasMenu: true
+                            onMenuRequested: historyMenu.expanded = true
+
+                            Menu {
+                                id: historyMenu
+
+                                attachTo: historyTab
+                                attachSideX: Menu.Left
+                                attachSideY: Menu.Bottom
+                                thisSideX: Menu.Left
+                                thisSideY: Menu.Top
+                                marginY: Tokens.padding.small
+
+                                items: [
+                                    MenuItem {
+                                        icon: "delete_sweep"
+                                        text: Tr.tr("Clear history")
+                                        onClicked: Clipboard.clearHistory()
+                                    }
+                                ]
+                            }
+                        }
+
+                        ClipTab {
+                            id: favouritesTab
+
+                            name: "favorites"
+                            icon: "star"
+                            text: Tr.tr("Favourites")
+                            badge: tabs.favMatches
+                        }
+                    }
                 }
 
                 StyledText {
@@ -242,7 +342,8 @@ StyledWindow {
                     Layout.topMargin: Tokens.padding.medium
                     Layout.bottomMargin: Tokens.padding.medium
                     horizontalAlignment: Text.AlignHCenter
-                    text: Clipboard.search.length ? Tr.tr("No matches") : Tr.tr("Clipboard is empty")
+                    text: Clipboard.search.length ? Tr.tr("No matches") : Clipboard.tab === "favorites" ? Tr.tr("No favourites yet. Mark an entry with the star to keep it here.") : Tr.tr("Clipboard is empty")
+                    wrapMode: Text.WordWrap
                     color: Colours.palette.m3onSurfaceVariant
                     font: Tokens.font.body.medium
                 }
@@ -256,8 +357,41 @@ StyledWindow {
                     clip: true
                     model: Clipboard.flatItems
                     currentIndex: Clipboard.currentIndex
-                    spacing: Tokens.spacing.extraSmall / 2
+                    spacing: Tokens.spacing.extraSmall
                     boundsBehavior: Flickable.StopAtBounds
+
+                    // Rows fade out at the edges while there is more to scroll, as in the Settings window
+                    layer.enabled: contentHeight > height
+                    layer.effect: Mask {
+                        maskSource: listMask
+
+                        Rectangle {
+                            id: listMask
+
+                            anchors.fill: parent
+                            visible: false
+                            layer.enabled: true
+
+                            gradient: Gradient {
+                                GradientStop {
+                                    position: 0
+                                    color: Qt.rgba(0, 0, 0, list.atYBeginning ? 1 : 0)
+                                }
+                                GradientStop {
+                                    position: 0.12
+                                    color: Qt.rgba(0, 0, 0, 1)
+                                }
+                                GradientStop {
+                                    position: 0.88
+                                    color: Qt.rgba(0, 0, 0, 1)
+                                }
+                                GradientStop {
+                                    position: 1
+                                    color: Qt.rgba(0, 0, 0, list.atYEnd ? 1 : 0)
+                                }
+                            }
+                        }
+                    }
 
                     onCurrentIndexChanged: {
                         if (currentIndex !== Clipboard.currentIndex)
@@ -283,7 +417,7 @@ StyledWindow {
                         // Over the whole row, its buttons included: a MouseArea loses the hover to the star, which then
                         // hid itself and let the click through to the row (pasting instead of marking a favourite)
                         readonly property bool hovered: rowHover.hovered
-                        readonly property bool wantsPreview: leading.isImage && leading.thumbReady && (hovered || (selected && win.keyboardNav))
+                        readonly property bool wantsPreview: ((leading.isImage && leading.thumbReady) || leading.isLongText) && (hovered || (selected && win.keyboardNav))
 
                         onWantsPreviewChanged: {
                             if (wantsPreview)
@@ -297,41 +431,59 @@ StyledWindow {
                         }
 
                         width: list.width
-                        height: Tokens.font.body.small.pointSize + Tokens.padding.large * 2
+                        height: Tokens.font.body.small.pointSize + Tokens.padding.large * 2 + Tokens.padding.extraSmall
 
                         HoverHandler {
                             id: rowHover
                         }
 
+                        // Grouped like the Settings window's rows: the list's ends round, the chosen row round all over
                         StyledRect {
-                            anchors.fill: parent
-                            radius: Tokens.rounding.large
-                            color: row.selected ? Colours.palette.m3secondaryContainer : "transparent"
+                            id: rowBg
 
-                            Behavior on color {
+                            readonly property real cornerTop: rowLayer.pressed ? Tokens.rounding.medium : row.selected ? Tokens.rounding.extraLargeIncreased : row.index === 0 ? Tokens.rounding.extraLarge : Tokens.rounding.extraSmall
+                            readonly property real cornerBottom: rowLayer.pressed ? Tokens.rounding.medium : row.selected ? Tokens.rounding.extraLargeIncreased : row.index === list.count - 1 ? Tokens.rounding.extraLarge : Tokens.rounding.extraSmall
+
+                            anchors.fill: parent
+                            color: row.selected ? Colours.palette.m3secondaryContainer : Colours.layer(Colours.palette.m3surfaceContainerHigh, 2)
+                            topLeftRadius: cornerTop
+                            topRightRadius: cornerTop
+                            bottomLeftRadius: cornerBottom
+                            bottomRightRadius: cornerBottom
+
+                            Behavior on topLeftRadius {
+                                Anim {
+                                    type: Anim.DefaultEffects
+                                }
+                            }
+
+                            Behavior on topRightRadius {
+                                Anim {
+                                    type: Anim.DefaultEffects
+                                }
+                            }
+
+                            Behavior on bottomLeftRadius {
+                                Anim {
+                                    type: Anim.DefaultEffects
+                                }
+                            }
+
+                            Behavior on bottomRightRadius {
                                 Anim {
                                     type: Anim.DefaultEffects
                                 }
                             }
                         }
 
-                        // Divider between entries (not under the last one, nor next to the highlighted row)
-                        StyledRect {
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.bottom: parent.bottom
-                            anchors.leftMargin: Tokens.padding.large
-                            anchors.rightMargin: Tokens.padding.large
-                            implicitHeight: 1
-                            color: Colours.palette.m3outlineVariant
-                            opacity: row.index === list.count - 1 || row.selected || row.index + 1 === Clipboard.currentIndex ? 0 : 0.5
-                        }
-
                         StateLayer {
                             id: rowLayer
 
                             anchors.fill: parent
-                            radius: Tokens.rounding.large
+                            topLeftRadius: rowBg.topLeftRadius
+                            topRightRadius: rowBg.topRightRadius
+                            bottomLeftRadius: rowBg.bottomLeftRadius
+                            bottomRightRadius: rowBg.bottomRightRadius
                             onClicked: {
                                 Clipboard.currentIndex = row.index;
                                 Clipboard.select(row.modelData);
@@ -340,19 +492,24 @@ StyledWindow {
 
                         RowLayout {
                             anchors.fill: parent
-                            anchors.leftMargin: Tokens.padding.medium
+                            anchors.leftMargin: Tokens.padding.small + Tokens.padding.extraSmall
                             anchors.rightMargin: Tokens.padding.small
-                            spacing: Tokens.spacing.small
+                            spacing: Tokens.spacing.medium
 
                             Item {
                                 id: leading
 
                                 readonly property bool isImage: row.modelData.kind === "image"
+                                readonly property var entry: row.modelData
+                                // What a text looks like, and whether it is worth a panel: JSON and code always, plain
+                                // text when it does not fit its row
+                                readonly property string textKind: Clipboard.textKindOf(row.modelData)
+                                readonly property bool isLongText: textKind === "json" || textKind === "code" || (textKind.length > 0 && (row.modelData.text || row.modelData.label || row.modelData.preview || "").length > 48)
                                 readonly property string thumbPath: Clipboard.thumbPathFor(row.modelData)
                                 property bool thumbReady: false
 
                                 Layout.preferredWidth: height
-                                Layout.preferredHeight: parent.height * 0.78
+                                Layout.preferredHeight: parent.height - Tokens.padding.small * 1.5
                                 Layout.alignment: Qt.AlignVCenter
 
                                 function ensureThumb(): void {
@@ -417,11 +574,18 @@ StyledWindow {
                                     }
                                 }
 
-                                MaterialIcon {
-                                    anchors.centerIn: parent
+                                StyledRect {
+                                    anchors.fill: parent
                                     visible: !leading.isImage
-                                    text: Clipboard.iconForKind(row.modelData.kind)
-                                    color: row.selected ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+                                    radius: Tokens.rounding.full
+                                    color: row.selected ? Colours.palette.m3primary : Colours.palette.m3secondaryContainer
+
+                                    MaterialIcon {
+                                        anchors.centerIn: parent
+                                        text: Clipboard.iconFor(row.modelData)
+                                        color: row.selected ? Colours.palette.m3onPrimary : Colours.palette.m3onSecondaryContainer
+                                        fill: 1
+                                    }
                                 }
                             }
 
@@ -472,15 +636,23 @@ StyledWindow {
     }
 
     // The hovered thumbnail slides out of its row into a panel that grows from the card's edge (to the left
-    // unless there is no room) and becomes the big image. Non-interactive: clicks and hover go to the list.
+    // unless there is no room) and becomes the big image. A long text (JSON, code…) opens a panel with all of it,
+    // scrollable. The pointer can go over the panel without it closing; clicks still go to the list.
     Item {
         id: preview
 
         readonly property real maxW: 480
         readonly property real maxH: 360
+        readonly property real textW: 440
         readonly property real pad: Tokens.padding.small
 
         property Item leading: null
+        // "image" or "text"
+        property string mode: "image"
+        // The whole text of the entry it shows, and which entry that is (cliphist id or favourite uid)
+        property string fullText: ""
+        property string textFor: ""
+        property bool monospace: false
         property real progress: 0
         property int side: -1 // -1: panel on the card's left, 1: on its right
         // thumbnail rect (start) and final image rect, in window coordinates
@@ -500,25 +672,75 @@ StyledWindow {
             return a + (b - a) * progress;
         }
 
+        function keyOf(entry: var): string {
+            return String(entry?.uid || entry?.id || "");
+        }
+
+        // JSON is shown indented; anything else as it is
+        function tidy(text: string, kind: string): string {
+            if (kind === "json") {
+                try {
+                    return JSON.stringify(JSON.parse(text), null, 2);
+                } catch (e) {}
+            }
+            return text;
+        }
+
         function open(l: Item): void {
+            if (!l)
+                return;
+            if (!l.isImage) {
+                openText(l);
+                return;
+            }
             const nw = big.implicitWidth;
             const nh = big.implicitHeight;
-            if (!l || nw <= 0 || nh <= 0)
+            if (nw <= 0 || nh <= 0)
                 return; // not decoded yet: big.onStatusChanged opens it when it is
-            const from = l.mapToItem(null, 0, 0);
             const r = Tokens.rounding.large;
             const availH = Math.min(maxH, card.height - r * 2 - pad * 2);
             const k = Math.min(1, maxW / nw, availH / nh);
             // Barely bigger than the thumbnail: nothing to gain from a panel
             if (nw * k < l.width * 1.5 && nh * k < l.height * 1.5)
                 return;
+            mode = "image";
+            place(l, Math.max(l.width, nw * k), Math.max(l.height, nh * k));
+        }
+
+        // A text: its whole content first (a favourite keeps it; the history asks cliphist), then a panel its size
+        function openText(l: Item): void {
+            const key = keyOf(l.entry);
+            if (!key)
+                return;
+            if (textFor !== key) {
+                if (l.entry.text) {
+                    fullText = tidy(l.entry.text, l.textKind);
+                    textFor = key;
+                } else {
+                    textProc.wantedKey = key;
+                    textProc.kind = l.textKind;
+                    textProc.command = ["cliphist", "decode", String(l.entry.id)];
+                    textProc.running = true;
+                    return; // textProc opens it once read
+                }
+            }
+            monospace = l.textKind === "json" || l.textKind === "code" || l.textKind === "command";
+            mode = "text";
+            const r = Tokens.rounding.large;
+            const availH = Math.min(maxH, card.height - r * 2 - pad * 2);
+            textMeasure.text = fullText;
+            place(l, textW, Math.min(availH, textMeasure.implicitHeight + Tokens.padding.medium * 2));
+        }
+
+        // Grows the panel from the row's leading item to a w × h content beside the card
+        function place(l: Item, w: real, h: real): void {
+            const from = l.mapToItem(null, 0, 0);
+            const r = Tokens.rounding.large;
             leading = l;
             fromX = from.x;
             fromY = from.y;
             fromW = l.width;
             fromH = l.height;
-            const w = Math.max(l.width, nw * k);
-            const h = Math.max(l.height, nh * k);
             side = card.x - (w + pad * 2) >= card.margin ? -1 : 1;
             imgW = w;
             imgH = h;
@@ -538,8 +760,94 @@ StyledWindow {
         }
 
         anchors.fill: parent
-        enabled: false
         visible: leading !== null && progress > 0.001
+
+        Process {
+            id: textProc
+
+            property string wantedKey
+            property string kind
+
+            stdout: StdioCollector {
+                onStreamFinished: {
+                    // Enough for a look; the paste still takes all of it
+                    preview.fullText = preview.tidy(text.slice(0, 20000), textProc.kind);
+                    preview.textFor = textProc.wantedKey;
+                    const l = win.previewWanted;
+                    if (l && preview.keyOf(l.entry) === textProc.wantedKey)
+                        preview.openText(l);
+                }
+            }
+        }
+
+        // Measures the text to size the panel
+        StyledText {
+            id: textMeasure
+
+            visible: false
+            width: preview.textW - Tokens.padding.medium * 2
+            wrapMode: Text.Wrap
+            textFormat: Text.PlainText
+            font: preview.monospace ? Tokens.font.mono.small : Tokens.font.body.small
+        }
+
+        // Over the open panel: keeps it open while the pointer is on it
+        Item {
+            x: preview.imgX - preview.pad
+            y: preview.imgY - preview.pad
+            width: preview.contW
+            height: preview.contH
+            visible: preview.visible
+
+            HoverHandler {
+                id: previewHover
+
+                onHoveredChanged: {
+                    if (!hovered)
+                        previewGrace.restart();
+                }
+            }
+        }
+
+        // A long text, all of it, in small print and scrollable
+        Item {
+            x: preview.imgX
+            y: preview.imgY
+            width: preview.imgW
+            height: preview.imgH
+            visible: preview.mode === "text"
+            opacity: preview.progress * preview.progress
+            clip: true
+
+            StyledFlickable {
+                id: textFlick
+
+                anchors.fill: parent
+                anchors.margins: Tokens.padding.medium
+                contentHeight: fullTextItem.implicitHeight
+                flickableDirection: Flickable.VerticalFlick
+                boundsBehavior: Flickable.StopAtBounds
+
+                StyledText {
+                    id: fullTextItem
+
+                    width: textFlick.width
+                    text: preview.fullText
+                    wrapMode: Text.Wrap
+                    textFormat: Text.PlainText
+                    color: Colours.palette.m3onSurface
+                    font: preview.monospace ? Tokens.font.mono.small : Tokens.font.body.small
+                }
+            }
+
+            StyledScrollBar {
+                flickable: textFlick
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
+                anchors.right: parent.right
+                anchors.margins: Tokens.padding.extraSmall
+            }
+        }
 
         Anim {
             id: anim
@@ -565,11 +873,16 @@ StyledWindow {
                 if (status === Image.Ready && win.previewWanted && !previewDelay.running && preview.progress < 0.001)
                     preview.open(win.previewWanted);
             }
-            source: preview.leading ? Qt.resolvedUrl(preview.leading.thumbPath) : (win.previewWanted ? Qt.resolvedUrl(win.previewWanted.thumbPath) : "")
+            // Only images: a text has no thumbnail (and resolvedUrl("") would be this file)
+            source: {
+                const l = preview.leading ?? win.previewWanted;
+                return l?.isImage && l.thumbPath ? Qt.resolvedUrl(l.thumbPath) : "";
+            }
         }
 
         // The thumbnail itself: leaves the row and grows into the panel
         ClipRect {
+            visible: preview.mode === "image"
             x: preview.lerp(preview.fromX, preview.imgX)
             y: preview.lerp(preview.fromY, preview.imgY)
             width: preview.lerp(preview.fromW, preview.imgW)
@@ -582,6 +895,95 @@ StyledWindow {
                 smooth: true
                 mipmap: true
                 source: big.source
+            }
+        }
+    }
+
+    // One segment of the panel's tabs: icon and label, over the sliding pill when chosen
+    component ClipTab: Item {
+        id: clipTab
+
+        required property string name
+        required property string icon
+        required property string text
+        property int badge: 0
+        // Has a menu, opened by a click once chosen (a small arrow says so)
+        property bool hasMenu: false
+        readonly property bool current: Clipboard.tab === name
+
+        signal menuRequested
+        readonly property color fg: current ? Colours.palette.m3onSecondaryContainer : Colours.palette.m3onSurfaceVariant
+
+        width: parent.width / 2
+        implicitWidth: tabContent.implicitWidth + Tokens.padding.large * 2
+        implicitHeight: tabContent.implicitHeight + Tokens.padding.small * 2
+
+        StateLayer {
+            radius: Tokens.rounding.full
+            color: clipTab.fg
+            onClicked: {
+                if (clipTab.current && clipTab.hasMenu)
+                    clipTab.menuRequested();
+                else
+                    Clipboard.setTab(clipTab.name);
+            }
+        }
+
+        RowLayout {
+            id: tabContent
+
+            anchors.centerIn: parent
+            spacing: Tokens.spacing.small
+
+            MaterialIcon {
+                text: clipTab.icon
+                color: clipTab.fg
+                fill: clipTab.current ? 1 : 0
+                fontStyle: Tokens.font.icon.small
+
+                Behavior on fill {
+                    Anim {
+                        type: Anim.DefaultEffects
+                    }
+                }
+
+                Behavior on color {
+                    CAnim {}
+                }
+            }
+
+            StyledText {
+                text: clipTab.text
+                color: clipTab.fg
+                font: Tokens.font.label.medium
+
+                Behavior on color {
+                    CAnim {}
+                }
+            }
+
+            MaterialIcon {
+                visible: clipTab.hasMenu && clipTab.current
+                text: "arrow_drop_down"
+                color: clipTab.fg
+            }
+
+            // How many of its entries match the search, shown on the other segment only
+            StyledRect {
+                visible: clipTab.badge > 0 && !clipTab.current
+                implicitWidth: Math.max(implicitHeight, badgeText.implicitWidth + Tokens.padding.small * 2)
+                implicitHeight: badgeText.implicitHeight + 2
+                radius: Tokens.rounding.full
+                color: Colours.palette.m3primary
+
+                StyledText {
+                    id: badgeText
+
+                    anchors.centerIn: parent
+                    text: clipTab.badge
+                    color: Colours.palette.m3onPrimary
+                    font: Tokens.font.label.small
+                }
             }
         }
     }

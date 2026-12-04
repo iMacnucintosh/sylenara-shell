@@ -8,6 +8,7 @@ import Sylenara.Config
 import Sylenara.I18n
 import qs.services
 import qs.utils
+import "cliptext.js" as ClipText
 
 Singleton {
     id: root
@@ -51,10 +52,11 @@ Singleton {
     }
 
     readonly property list<var> filteredHistory: {
-        const favText = new Set(root.favorites.filter(f => f.kind === "text").map(f => f.text || f.preview));
+        // A favourite lives only in its tab: a password marked with the star must not show up in the history
+        root.favorites;
         const q = root.search.trim().toLowerCase();
         return root.history.filter(e => {
-            if (e.kind === "text" && favText.has(e.preview))
+            if (root.isFavorite(e))
                 return false;
             if (!q.length)
                 return true;
@@ -62,11 +64,26 @@ Singleton {
         });
     }
 
-    readonly property list<var> flatItems: [...root.filteredFavorites.map(e => Object.assign({}, e, {
+    // Which tab the panel shows: "history" or "favorites". Favourites (passwords among them) only show in their own tab,
+    // never mixed into the history, and the panel always opens on the history.
+    property string tab: "history"
+
+    readonly property list<var> flatItems: root.tab === "favorites" ? root.filteredFavorites.map(e => Object.assign({}, e, {
                 section: "favorite"
-            })), ...root.filteredHistory.map(e => Object.assign({}, e, {
+            })) : root.filteredHistory.map(e => Object.assign({}, e, {
                 section: "history"
-            }))]
+            }))
+
+    function setTab(name: string): void {
+        if (root.tab === name)
+            return;
+        root.tab = name;
+        root.currentIndex = 0;
+    }
+
+    function nextTab(): void {
+        root.setTab(root.tab === "history" ? "favorites" : "history");
+    }
 
     function capturePasteTarget(): void {
         const t = Hypr.activeToplevel;
@@ -94,6 +111,7 @@ Singleton {
             return;
         root.capturePasteTarget();
         root.search = "";
+        root.tab = "history";
         root.currentIndex = 0;
         root.reloadHistory();
         cursorProc.running = true;
@@ -279,7 +297,19 @@ Singleton {
             return "image";
         if (kind === "binary")
             return "draft";
-        return "content_paste";
+        return "match_case";
+    }
+
+    // What a text entry looks like (link, json, code…; cliptext.js), "" for images and files
+    function textKindOf(item: var): string {
+        return item?.kind === "text" ? ClipText.kind(item.text || item.preview) : "";
+    }
+
+    // The row's icon: for text, what it looks like (a link, JSON, a path, code…; cliptext.js)
+    function iconFor(item: var): string {
+        if (item?.kind !== "text")
+            return root.iconForKind(item?.kind ?? "");
+        return ClipText.icon(ClipText.kind(item.text || item.preview));
     }
 
     function thumbExt(preview: string): string {

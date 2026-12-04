@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 14:19+0100\n"
+"POT-Creation-Date: 2026-12-04 12:17+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -46,6 +46,11 @@ msgstr "Selecciona un archivo"
 #: components/filedialog/FileDialog.qml
 msgid "Select"
 msgstr "Seleccionar"
+
+#: components/WindowFrame.qml modules/nexus/Nexus.qml
+#: modules/nexus/pages/UpdatesPage.qml
+msgid "Close"
+msgstr "Cerrar"
 
 #: daemons/BatteryMonitor.qml
 msgid "Battery warning"
@@ -587,36 +592,40 @@ msgstr "Error de conexión. Comprueba la contraseña e inténtalo de nuevo."
 msgid "Connecting..."
 msgstr "Conectando..."
 
-#: modules/clipboard/Panel.qml modules/nexus/pages/panels/UtilitiesPanel.qml
-msgid "Clipboard"
-msgstr "Portapapeles"
+#: modules/clipboard/Panel.qml
+msgid "Search clipboard…"
+msgstr "Buscar en el portapapeles…"
+
+#: modules/clipboard/Panel.qml
+msgid "History"
+msgstr "Historial"
 
 #: modules/clipboard/Panel.qml
 msgid "Clear history"
 msgstr "Borrar historial"
 
-#: modules/clipboard/Panel.qml modules/nexus/Nexus.qml
-#: modules/nexus/pages/UpdatesPage.qml modules/welcome/WhatsNewWindow.qml
-msgid "Close"
-msgstr "Cerrar"
-
 #: modules/clipboard/Panel.qml
-msgid "Search clipboard…"
-msgstr "Buscar en el portapapeles…"
+msgid "Favourites"
+msgstr "Favoritos"
 
 #: modules/clipboard/Panel.qml
 msgid "No matches"
 msgstr "Sin resultados"
 
 #: modules/clipboard/Panel.qml
+msgid "No favourites yet. Mark an entry with the star to keep it here."
+msgstr ""
+"Aún no hay favoritos. Marca una entrada con la estrella para guardarla aquí."
+
+#: modules/clipboard/Panel.qml
 msgid "Clipboard is empty"
 msgstr "El portapapeles está vacío"
 
-#: modules/clipboard/Panel.qml modules/launcher/items/AppItem.qml
+#: modules/clipboard/Panel.qml modules/launcher/AppList.qml
 msgid "Remove from favourites"
 msgstr "Quitar de favoritos"
 
-#: modules/clipboard/Panel.qml modules/launcher/items/AppItem.qml
+#: modules/clipboard/Panel.qml modules/launcher/AppList.qml
 msgid "Add to favourites"
 msgstr "Añadir a favoritos"
 
@@ -955,23 +964,26 @@ msgstr "No se puede cambiar la foto de perfil"
 msgid "Failed to change profile picture to %1"
 msgstr "No se pudo cambiar la foto de perfil a %1"
 
+#: modules/launcher/AppList.qml
+msgid "Edit application…"
+msgstr "Editar aplicación…"
+
+#: modules/launcher/AppList.qml
+msgid "Hide from launcher"
+msgstr "Ocultar del lanzador"
+
+#: modules/launcher/AppList.qml
+msgid "Reset customization"
+msgstr "Restablecer personalización"
+
 #: modules/launcher/Content.qml
 #, qt-format
 msgid "Type \"%1\" for commands"
 msgstr "Escribe \"%1\" para ver los comandos"
 
 #: modules/launcher/ContentList.qml
-msgid "No wallpapers found"
-msgstr "No se han encontrado fondos de pantalla"
-
-#: modules/launcher/ContentList.qml
 msgid "No results"
 msgstr "Sin resultados"
-
-#: modules/launcher/ContentList.qml
-#, qt-format
-msgid "Try putting some wallpapers in %1"
-msgstr "Prueba a poner algunos fondos de pantalla en %1"
 
 #: modules/launcher/ContentList.qml
 msgid "Try searching for something else"
@@ -1051,29 +1063,13 @@ msgstr "Elegir icono"
 msgid "Images"
 msgstr "Imágenes"
 
-#: modules/launcher/items/AppItem.qml
-msgid "Edit application…"
-msgstr "Editar aplicación…"
+#: modules/launcher/MathCard.qml modules/notifications/Notification.qml
+msgid "Copied"
+msgstr "Copiado"
 
-#: modules/launcher/items/AppItem.qml
-msgid "Hide from launcher"
-msgstr "Ocultar del lanzador"
-
-#: modules/launcher/items/AppItem.qml
-msgid "Reset customization"
-msgstr "Restablecer personalización"
-
-#: modules/launcher/items/CalcItem.qml
-msgid "Calculating..."
-msgstr "Calculando..."
-
-#: modules/launcher/items/CalcItem.qml
-msgid "Type an expression to calculate"
-msgstr "Escribe una expresión para calcular"
-
-#: modules/launcher/items/CalcItem.qml
-msgid "Open in calculator"
-msgstr "Abrir en la calculadora"
+#: modules/launcher/MathCard.qml
+msgid "Enter to copy"
+msgstr "Intro para copiar"
 
 #: modules/launcher/services/Actions.qml
 msgctxt "launcher action with no name"
@@ -1709,13 +1705,9 @@ msgstr "Información del sistema"
 msgid "Versions, hardware, software"
 msgstr "Versiones, hardware, software"
 
-#: modules/nexus/pages/AboutPage.qml
-msgid "Welcome guide"
-msgstr "Guía de bienvenida"
-
-#: modules/nexus/pages/AboutPage.qml modules/welcome/WhatsNewWindow.qml
-msgid "What's new"
-msgstr "Novedades"
+#: modules/nexus/pages/AboutPage.qml modules/welcome/ReleaseHistoryWindow.qml
+msgid "Release history"
+msgstr "Historial de versiones"
 
 #: modules/nexus/pages/AboutPage.qml
 msgid "Hostname"
@@ -2297,14 +2289,6 @@ msgid "Always"
 msgstr "Siempre"
 
 #: modules/nexus/pages/DisplayPage.qml
-msgid "Currently active on this output"
-msgstr "Activa ahora en esta salida"
-
-#: modules/nexus/pages/DisplayPage.qml
-msgid "Currently inactive on this output"
-msgstr "Inactiva ahora en esta salida"
-
-#: modules/nexus/pages/DisplayPage.qml
 #, qt-format
 msgid ""
 "This connection tops out at %1 Hz. The panel may support a higher rate over "
@@ -2314,14 +2298,16 @@ msgstr ""
 "DisplayPort."
 
 #: modules/nexus/pages/DisplayPage.qml
-#: modules/nexus/pages/panels/UtilitiesPanel.qml
-#: modules/utilities/cards/Toggles.qml
-msgid "Compact layout"
-msgstr "Diseño compacto"
+msgid "Automatic HDR"
+msgstr "HDR automático"
 
 #: modules/nexus/pages/DisplayPage.qml
-msgid "Session toggle for zero gaps/rounding lives in Panels → Utilities"
-msgstr "El interruptor de sesión sin gaps/redondeo vive en Paneles → Utilities"
+msgid ""
+"When a fullscreen window asks for it. Chrome and Electron apps ask with no "
+"reason"
+msgstr ""
+"Cuando una ventana a pantalla completa lo pide. Chrome y las apps Electron "
+"lo piden sin motivo"
 
 #: modules/nexus/pages/ExtensionsPage.qml
 msgid "Find more in Things"
@@ -3157,10 +3143,6 @@ msgid "Max items shown"
 msgstr "Máx. de elementos mostrados"
 
 #: modules/nexus/pages/panels/LauncherPanel.qml
-msgid "Max wallpapers"
-msgstr "Máx. de fondos de pantalla"
-
-#: modules/nexus/pages/panels/LauncherPanel.qml
 msgid "Pixels dragged before the launcher opens"
 msgstr "Píxeles arrastrados antes de que se abra el lanzador"
 
@@ -3187,20 +3169,6 @@ msgstr "Búsqueda difusa"
 #: modules/nexus/pages/panels/LauncherPanel.qml
 msgid "Actions"
 msgstr "Acciones"
-
-#: modules/nexus/pages/panels/LauncherPanel.qml
-msgid "Schemes"
-msgstr "Esquemas"
-
-#: modules/nexus/pages/panels/LauncherPanel.qml
-msgid "Variants"
-msgstr "Variantes"
-
-#: modules/nexus/pages/panels/LauncherPanel.qml
-#: modules/nexus/pages/ShellPage.qml
-#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
-msgid "Wallpapers"
-msgstr "Fondos de pantalla"
 
 #: modules/nexus/pages/panels/SidebarPanel.qml
 #: modules/nexus/pages/PanelsPage.qml services/Keybinds.qml
@@ -3584,6 +3552,11 @@ msgstr ""
 "actividad"
 
 #: modules/nexus/pages/panels/UtilitiesPanel.qml
+#: modules/utilities/cards/Toggles.qml
+msgid "Compact layout"
+msgstr "Diseño compacto"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
 msgid "Maximise screen use: no frame or gaps"
 msgstr "Aprovechar la pantalla: sin marco ni huecos"
 
@@ -3599,6 +3572,10 @@ msgstr "Silenciar notificaciones"
 #: modules/nexus/pages/panels/UtilitiesPanel.qml
 msgid "Connect or disconnect the VPN"
 msgstr "Conectar o desconectar la VPN"
+
+#: modules/nexus/pages/panels/UtilitiesPanel.qml
+msgid "Clipboard"
+msgstr "Portapapeles"
 
 #: modules/nexus/pages/panels/UtilitiesPanel.qml
 msgid "Floating popout (Super+Shift+V) backed by cliphist"
@@ -4158,6 +4135,11 @@ msgid "Inheriting wallpaper and colours from Home"
 msgstr "Heredando fondo y colores de Principal"
 
 #: modules/nexus/pages/ShellPage.qml
+#: modules/nexus/pages/wallandstyle/WallpaperSelect.qml
+msgid "Wallpapers"
+msgstr "Fondos de pantalla"
+
+#: modules/nexus/pages/ShellPage.qml
 #: modules/nexus/pages/wallandstyle/ColourSelect.qml
 msgid "Colours"
 msgstr "Colores"
@@ -4437,10 +4419,6 @@ msgstr "Ajustes — %1"
 msgid "Dismiss"
 msgstr "Descartar"
 
-#: modules/notifications/Notification.qml
-msgid "Copied"
-msgstr "Copiado"
-
 #: modules/session/Content.qml
 msgid "Log out"
 msgstr "Cerrar sesión"
@@ -4590,6 +4568,47 @@ msgstr "La grabación '%1' se eliminará permanentemente."
 msgctxt "button"
 msgid "Delete"
 msgstr "Eliminar"
+
+#. TRANSLATORS: %1 = a version, e.g. 0.11.0
+#: modules/welcome/ReleaseHistoryWindow.qml
+#, qt-format
+msgid "Version %1"
+msgstr "Versión %1"
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgid "In development"
+msgstr "En desarrollo"
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgid "Not released yet"
+msgstr "Sin publicar"
+
+#. TRANSLATORS: %1 = the installed version
+#: modules/welcome/ReleaseHistoryWindow.qml
+#, qt-format
+msgid "You have %1"
+msgstr "Tienes la %1"
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgid "Changes not released yet"
+msgstr "Cambios aún sin publicar"
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgctxt "release history: the version you have"
+msgid "Installed"
+msgstr "Instalada"
+
+#: modules/welcome/ReleaseHistoryWindow.qml
+msgid "Presentation"
+msgstr "Presentación"
+
+#: modules/welcome/ReleaseHistoryWindow.qml modules/welcome/WhatsNewWindow.qml
+msgid "Every change"
+msgstr "Todos los cambios"
+
+#: modules/welcome/ReleaseHistoryWindow.qml modules/welcome/WhatsNewWindow.qml
+msgid "The list of changes is not available."
+msgstr "La lista de cambios no está disponible."
 
 #: modules/welcome/WelcomeWindow.qml
 msgid "Welcome to Sylenara"
@@ -4805,19 +4824,15 @@ msgstr "Novedades de Sylenara %1"
 msgid "Done"
 msgstr "Listo"
 
+#: modules/welcome/WhatsNewWindow.qml
+msgid "What's new"
+msgstr "Novedades"
+
 #. TRANSLATORS: %1 = the version Sylenara was updated to
 #: modules/welcome/WhatsNewWindow.qml
 #, qt-format
 msgid "Sylenara was updated to %1"
 msgstr "Sylenara se ha actualizado a la %1"
-
-#: modules/welcome/WhatsNewWindow.qml
-msgid "Every change"
-msgstr "Todos los cambios"
-
-#: modules/welcome/WhatsNewWindow.qml
-msgid "The list of changes is not available."
-msgstr "La lista de cambios no está disponible."
 
 #: modules/windowinfo/Buttons.qml
 msgid "Move to workspace"
@@ -5185,17 +5200,20 @@ msgid "%1 Hz"
 msgstr "%1 Hz"
 
 #: services/Displays.qml
-msgid "Adaptive Sync stays on, including the desktop"
-msgstr ""
-"La sincronización adaptativa permanece activa, también en el escritorio"
+msgid "On all the time, the desktop too"
+msgstr "Siempre activa, también en el escritorio"
 
 #: services/Displays.qml
-msgid "Adaptive Sync only while a window is fullscreen"
-msgstr "Sincronización adaptativa solo con una ventana a pantalla completa"
+msgid "Only with a fullscreen window · on now"
+msgstr "Solo con una ventana a pantalla completa · activa ahora"
 
 #: services/Displays.qml
-msgid "Fixed refresh rate; least flicker on flaky HDMI FreeSync"
-msgstr "Frecuencia fija; menos parpadeo con FreeSync inestable por HDMI"
+msgid "Only with a fullscreen window · off now"
+msgstr "Solo con una ventana a pantalla completa · inactiva ahora"
+
+#: services/Displays.qml
+msgid "Fixed refresh rate, the least flicker over HDMI"
+msgstr "Frecuencia fija, la que menos parpadea por HDMI"
 
 #: services/Displays.qml
 msgid "Display settings went back"
@@ -6558,66 +6576,58 @@ msgstr "¡CONECTA EL CARGADOR AHORA MISMO!!"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgctxt "launcher action"
-msgid "Calculator"
-msgstr "Calculadora"
+msgid "Dark mode"
+msgstr "Modo oscuro"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Do simple maths equations (powered by Qalc)"
-msgstr "Resuelve ecuaciones matemáticas sencillas (con tecnología Qalc)"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgctxt "launcher action"
-msgid "Scheme"
-msgstr "Esquema"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Change the current colour scheme"
-msgstr "Cambia el esquema de color actual"
+msgid "Turn dark mode on or off in every activity"
+msgstr "Activa o desactiva el modo oscuro en todas las actividades"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgctxt "launcher action"
-msgid "Wallpaper"
-msgstr "Fondo de pantalla"
+msgid "Restart the shell"
+msgstr "Reiniciar la shell"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Change the current wallpaper"
-msgstr "Cambia el fondo de pantalla actual"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgctxt "launcher action"
-msgid "Variant"
-msgstr "Variante"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Change the current scheme variant"
-msgstr "Cambia la variante del esquema actual"
+msgid "Start the shell again, like syl shell -r"
+msgstr "Vuelve a arrancar la shell, como syl shell -r"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgctxt "launcher action"
-msgid "Random"
-msgstr "Aleatorio"
+msgid "Screenshot"
+msgstr "Captura de pantalla"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Switch to a random wallpaper"
-msgstr "Cambia a un fondo de pantalla aleatorio"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgctxt "launcher action"
-msgid "Light"
-msgstr "Claro"
-
-#: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Change the scheme to light mode"
-msgstr "Cambia el esquema al modo claro"
+msgid "Choose an area or a window, then mark it up"
+msgstr "Elige una zona o una ventana y márcala"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgctxt "launcher action"
-msgid "Dark"
-msgstr "Oscuro"
+msgid "Screenshot of a frozen screen"
+msgstr "Captura con la pantalla congelada"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Change the scheme to dark mode"
-msgstr "Cambia el esquema al modo oscuro"
+msgid "Freeze the screen first, to catch menus and tooltips"
+msgstr ""
+"Congela antes la pantalla, para atrapar menús y descripciones emergentes"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Screenshot to clipboard"
+msgstr "Captura al portapapeles"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgid "Choose an area or a window and copy it, without the preview"
+msgstr "Elige una zona o una ventana y cópiala, sin previsualización"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgctxt "launcher action"
+msgid "Screenshot of a frozen screen to clipboard"
+msgstr "Captura con la pantalla congelada al portapapeles"
+
+#: plugin/src/Sylenara/Config/launcherconfig.hpp
+msgid "Freeze the screen, choose and copy it"
+msgstr "Congela la pantalla, elige y copia"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgctxt "launcher action"
@@ -6661,8 +6671,8 @@ msgid "Sleep"
 msgstr "Suspender"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Suspend then hibernate"
-msgstr "Suspender y luego hibernar"
+msgid "Suspend the computer"
+msgstr "Suspende el equipo"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
 msgctxt "launcher action"
@@ -6670,5 +6680,28 @@ msgid "Settings"
 msgstr "Ajustes"
 
 #: plugin/src/Sylenara/Config/launcherconfig.hpp
-msgid "Configure the shell"
-msgstr "Configura el shell"
+msgid "Open the settings"
+msgstr "Abre los ajustes"
+
+#~ msgid "Currently active on this output"
+#~ msgstr "Activa ahora en esta salida"
+
+#~ msgid "Currently inactive on this output"
+#~ msgstr "Inactiva ahora en esta salida"
+
+#~ msgid "Adaptive Sync stays on, including the desktop"
+#~ msgstr ""
+#~ "La sincronización adaptativa permanece activa, también en el escritorio"
+
+#~ msgid "Adaptive Sync only while a window is fullscreen"
+#~ msgstr "Sincronización adaptativa solo con una ventana a pantalla completa"
+
+#~ msgid "Session toggle for zero gaps/rounding lives in Panels → Utilities"
+#~ msgstr ""
+#~ "El interruptor de sesión sin gaps/redondeo vive en Paneles → Utilities"
+
+#~ msgid "Welcome guide"
+#~ msgstr "Guía de bienvenida"
+
+#~ msgid "Coming next"
+#~ msgstr "Lo próximo"

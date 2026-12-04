@@ -51,7 +51,7 @@ A side bar with your desktops and the icons of their apps, the system tray, the 
 
 - **Dashboard** with the weather, media, how the computer is doing and a carousel of widgets (a calendar, plus whatever extensions add).
 - **Side panel** with notifications and quick toggles (wifi, bluetooth, microphone, dark mode, screen recording…).
-- **App launcher** with search, a calculator and wallpapers.
+- **App launcher** with search, a calculator and quick commands.
 - **Show desktop**: click the desktop you are already on and the windows slide away; click it again and they come back.
 
 <!-- screenshot: docs/media/dashboard.webp — the dashboard open -->

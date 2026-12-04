@@ -68,8 +68,11 @@ PageBase {
                 verticalPadding: Tokens.padding.medium
                 type: IconTextButton.Tonal
                 onClicked: {
-                    Wallpapers.setRandom();
-                    root.nState.closeSubPage();
+                    const path = Wallpapers.randomPath();
+                    if (path)
+                        root.pickWallpaper(path);
+                    else
+                        root.nState.closeSubPage();
                 }
             }
         }

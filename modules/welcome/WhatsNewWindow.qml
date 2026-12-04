@@ -93,6 +93,11 @@ FloatingWindow {
         onActivated: win.dismiss()
     }
 
+    // The content pane and the close button's tab, as in the Settings window
+    WindowFrame {
+        onCloseRequested: win.dismiss()
+    }
+
     // The whole window takes the mouse wheel: it goes through the pages (over the list of changes it scrolls the list)
     Item {
         anchors.fill: parent
@@ -182,16 +187,7 @@ FloatingWindow {
                     anchors.right: parent.right
                     spacing: Tokens.spacing.medium
 
-                    TextButton {
-                        visible: win.step < win.stepCount - 1
-                        text: Tr.tr("Close")
-                        type: TextButton.Text
-                        isRound: true
-                        horizontalPadding: Tokens.padding.large
-                        verticalPadding: Tokens.padding.small
-                        onClicked: win.dismiss()
-                    }
-
+                    // Closing is the X in the corner
                     Item {
                         Layout.fillWidth: true
                     }

@@ -169,10 +169,5 @@ Searcher {
         function apply(): void {
             root.setScheme(name, flavour);
         }
-
-        function onClicked(list: AppList): void {
-            list.screenState.launcher = false;
-            apply();
-        }
     }
 }

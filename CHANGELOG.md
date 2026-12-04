@@ -2,6 +2,24 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
+## 0.12.0 (2026-12-04)
+
+- **Lanzador más fluido:** la lista se ha rehecho. La rueda avanza dos filas por muesca con un deslizamiento corto, reacciona al momento al girar al revés y se acelera al girar rápido; el panel táctil va 1:1. Mientras se desplaza, la selección se queda en su fila y, al parar, pasa a la que está bajo el puntero. Pulsar una app deja una onda y la fila cede un poco.
+- **La búsqueda del lanzador no distingue mayúsculas:** «Fire» encuentra Firefox.
+- **Calculadora en la búsqueda:** escribir una operación (`3*3`, `10/3`, `2^10`, `200*15%`, con `x`, `×`, `÷` o coma decimal) enseña el resultado en una tarjeta en lugar de la lista; Intro o un clic lo copia y cierra. Sustituye al comando Calculadora y al modo `>calc`, cuyo botón «Abrir en la calculadora» metía lo escrito dentro de una orden de shell.
+- **Niebla más real:** bancos de niebla con forma en el horizonte y a ras de suelo, más densos y visibles, sobre una bruma ligera, sin perder nitidez en el fondo.
+- **HDR automático, apagado:** al maximizar una app Electron o un navegador, la pantalla parpadeaba en negro y el monitor entraba en HDR sin motivo (Hyprland lo activa solo cuando una ventana a pantalla completa lo pide, y Chromium siempre lo pide). Ahora viene apagado, con un interruptor en Ajustes → Pantalla para quien juegue o vea vídeo en HDR.
+- **Historial de versiones:** en Ajustes → Acerca de, un solo botón (que sustituye a los de novedades y guía de bienvenida) abre todas las versiones de Sylenara para recorrerlas cuando quieras: las novedades destacadas de cada una, su presentación y la lista completa de cambios. La guía de bienvenida queda escondida: cinco clics seguidos en el orbe o en el nombre la abren.
+- **Vista previa en el portapapeles:** la de las imágenes ya no se cierra al llevar el puntero encima, y los textos largos, el JSON y el código tienen la suya: el texto entero en letra pequeña, con scroll.
+- **Portapapeles con pestañas:** Historial y Favoritos van separados. Se abre siempre en el historial y los favoritos (contraseñas incluidas) solo aparecen al cambiar a su pestaña (clic o `Tab`); al buscar, la pestaña de favoritos indica cuántos coinciden sin mostrarlos. Cada texto lleva un icono según lo que parece (enlace, correo, color, JSON, ruta, teléfono, número, orden o código).
+- **Comandos nuevos en el lanzador:** **Reiniciar la shell** (como `syl shell -r`) y las cuatro **capturas** (normal, con la pantalla congelada, al portapapeles y congelada al portapapeles): «captu» las enseña todas, «rein» el reinicio.
+- **Comandos al buscar:** escribir «bloq» ofrece Bloquear, «oscu» Modo oscuro, etc., debajo de las apps, sin tener que poner `>`; sin búsqueda no aparecen, y con `>` siguen saliendo solo los comandos.
+- **Comandos del lanzador (`>`) al día:** quedan Modo oscuro (como la luna de los ajustes rápidos), Bloquear, Suspender y Ajustes, y Apagar, Reiniciar y Cerrar sesión con las acciones peligrosas activadas. Esquema, variante, fondo y fondo aleatorio se van: cambiaban el aspecto saltándose la actividad y se perdían al siguiente cambio. Ajustes ya abre la ventana (antes no hacía nada) y Suspender ya no habla de hibernar.
+- **Fondo aleatorio y fondo del escritorio vacío:** el botón «Aleatorio» de Ajustes → Fondos y el selector que sale sin fondo lo guardan en la actividad, como el resto del aspecto.
+- **Sin el «fondo destacado»** en Ajustes → Fondos: era una imagen fija heredada.
+- **Notificaciones:** cada grupo se ve en su tarjeta, destacada del panel.
+- **Interruptor del fondo animado** con icono del tiempo, y la página de Pantalla más ordenada (la sincronización adaptativa explica en su fila lo que hace).
+
 ## 0.11.0 (2026-12-01)
 
 - **Difuminar en las capturas:** la previsualización de una captura tiene un pincel que emborrona lo que hay debajo (datos que ocultar), con un desenfoque suave y el borde redondo; cada herramienta tiene su tamaño en un deslizador, y la línea libre, el difuminado y la goma enseñan un círculo de su tamaño en lugar del puntero.

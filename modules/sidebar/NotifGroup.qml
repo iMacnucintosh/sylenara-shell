@@ -60,7 +60,8 @@ StyledRect {
 
     clip: true
     radius: Tokens.rounding.large
-    color: Colours.layer(Colours.palette.m3surfaceContainer, 2)
+    // The same card as the rows of Settings and the clipboard, so each group stands out from the panel
+    color: Colours.layer(Colours.palette.m3surfaceContainerHigh, 2)
 
     Behavior on implicitHeight {
         Anim {}

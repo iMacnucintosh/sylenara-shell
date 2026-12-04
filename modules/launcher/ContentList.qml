@@ -19,68 +19,30 @@ Item {
     required property int padding
     required property int rounding
 
-    readonly property bool showWallpapers: search.text.startsWith(`${GlobalConfig.launcher.actionPrefix}wallpaper `)
-    readonly property var currentList: showWallpapers ? wallpaperList.item : appList.item // Can be either ListView or PathView, so can't type properly
-    property string animState: showWallpapers ? "wallpapers" : "apps"
+    readonly property var currentList: appList.item
+    // A sum in the search shows its result in place of the list
+    readonly property alias math: mathCard
 
-    anchors.horizontalCenter: parent.horizontalCenter
     anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
 
+    implicitWidth: Tokens.sizes.launcher.itemWidth
+    implicitHeight: Math.min(maxHeight, mathCard.active ? mathCard.implicitHeight : appList.implicitHeight > 0 ? appList.implicitHeight : empty.implicitHeight)
     clip: true
-    state: animState
-
-    states: [
-        State {
-            name: "apps"
-
-            PropertyChanges {
-                root.implicitWidth: root.Tokens.sizes.launcher.itemWidth
-                root.implicitHeight: Math.min(root.maxHeight, appList.implicitHeight > 0 ? appList.implicitHeight : empty.implicitHeight)
-                appList.active: true
-            }
-
-            AnchorChanges {
-                anchors.left: root.parent.left
-                anchors.right: root.parent.right
-            }
-        },
-        State {
-            name: "wallpapers"
-
-            PropertyChanges {
-                root.implicitWidth: Math.max(root.Tokens.sizes.launcher.itemWidth * 1.2, wallpaperList.implicitWidth)
-                root.implicitHeight: root.Tokens.sizes.launcher.wallpaperHeight
-                wallpaperList.active: true
-            }
-        }
-    ]
-
-    Behavior on animState {
-        SequentialAnimation {
-            Anim {
-                target: root
-                property: "opacity"
-                from: 1
-                to: 0
-                type: Anim.DefaultEffects
-            }
-            PropertyAction {}
-            Anim {
-                target: root
-                property: "opacity"
-                from: 0
-                to: 1
-                type: Anim.DefaultEffects
-            }
-        }
-    }
 
     Loader {
         id: appList
 
-        active: false
-
         anchors.fill: parent
+        opacity: mathCard.active ? 0 : 1
+        enabled: !mathCard.active
+
+        Behavior on opacity {
+            Anim {
+                type: Anim.DefaultEffects
+            }
+        }
 
         sourceComponent: AppList {
             objectName: "launcherAppList"
@@ -90,31 +52,23 @@ Item {
         }
     }
 
-    Loader {
-        id: wallpaperList
+    MathCard {
+        id: mathCard
 
-        asynchronous: true
-        active: false
-
-        anchors.top: parent.top
+        anchors.left: parent.left
+        anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.horizontalCenter: parent.horizontalCenter
-
-        sourceComponent: WallpaperList {
-            objectName: "launcherWallpaperList"
-
-            search: root.search
-            screenState: root.screenState
-            panels: root.panels
-            content: root.content
-        }
+        text: root.search.text
+        screenState: root.screenState
     }
 
     Row {
         id: empty
 
-        opacity: root.currentList?.count === 0 ? 1 : 0
-        scale: root.currentList?.count === 0 ? 1 : 0.5
+        readonly property bool shown: root.currentList?.count === 0 && !mathCard.active
+
+        opacity: shown ? 1 : 0
+        scale: shown ? 1 : 0.5
 
         spacing: Tokens.spacing.medium
         padding: Tokens.padding.large
@@ -123,7 +77,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
 
         MaterialIcon {
-            text: root.state === "wallpapers" ? "wallpaper_slideshow" : "manage_search"
+            text: "manage_search"
             color: Colours.palette.m3onSurfaceVariant
             fontStyle: Tokens.font.icon.extraLarge
 
@@ -134,13 +88,13 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
 
             StyledText {
-                text: root.state === "wallpapers" ? Tr.tr("No wallpapers found") : Tr.tr("No results")
+                text: Tr.tr("No results")
                 color: Colours.palette.m3onSurfaceVariant
                 font: Tokens.font.body.builders.large.weight(Font.Medium).build()
             }
 
             StyledText {
-                text: root.state === "wallpapers" && Wallpapers.list.length === 0 ? Tr.tr("Try putting some wallpapers in %1").arg(Paths.shortenHome(Paths.wallsdir)) : Tr.tr("Try searching for something else")
+                text: Tr.tr("Try searching for something else")
                 color: Colours.palette.m3onSurfaceVariant
                 font: Tokens.font.body.medium
             }

@@ -3,14 +3,17 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Sylenara.Config
+import Sylenara.I18n
 import qs.components
-import qs.components.containers
 import qs.components.controls
 import qs.services
 import qs.modules.launcher.items
 import qs.modules.launcher.services
 
-StyledListView {
+// The launcher's results: apps (and, for a search, the commands whose name matches it, after them), or with the
+// action prefix only the commands. A sum shows its result in MathCard instead. Scrolling,
+// the selection and the pointer live in ScrollingList; this adds the modes, their rows and what a click does.
+ScrollingList {
     id: root
 
     required property SearchBar search
@@ -21,6 +24,10 @@ StyledListView {
     readonly property string requestedState: stateForText(search.text)
     readonly property string displayState: stateForText(displayText)
 
+    // One menu for every app row
+    property DesktopEntry menuEntry
+    property Item menuRow
+
     function syncDisplayText(): void {
         if (screenState.launcher && requestedState === displayState)
             displayText = search.text;
@@ -29,10 +36,6 @@ StyledListView {
     function stateForText(text: string): string {
         const prefix = GlobalConfig.launcher.actionPrefix;
         if (text.startsWith(prefix)) {
-            for (const action of ["calc", "scheme", "variant"])
-                if (text.startsWith(`${prefix}${action} `))
-                    return action;
-
             return "actions";
         }
 
@@ -43,81 +46,103 @@ StyledListView {
         switch (stateForText(text)) {
         case "actions":
             return Actions.query(text);
-        case "calc":
-            return [0];
-        case "scheme":
-            return Schemes.query(text);
-        case "variant":
-            return M3Variants.query(text);
         default:
-            return Apps.search(text);
+            {
+                const apps = Apps.search(text);
+                // Commands only for a plain search, not with nothing typed or with the special prefix (@)
+                if (!text.trim() || text.startsWith(GlobalConfig.launcher.specialPrefix))
+                    return apps;
+                return [...apps, ...Actions.matchingWords(text)];
+            }
         }
     }
+
+    // What a click or Enter does with a row: open the app or run the command (right button: the app's menu). Enter
+    // comes with no button.
+    function activate(index: int, button: int): void {
+        const row = itemAtIndex(index);
+        const data = row?.modelData;
+        if (!data)
+            return;
+        if (data.isLauncherAction) {
+            if (button !== Qt.RightButton)
+                data.onClicked(root);
+        } else if (button === Qt.RightButton) {
+            openAppMenu(row, data);
+        } else {
+            Apps.launch(data);
+            // After a click, a moment for the press to show before the launcher closes
+            if (button === Qt.NoButton)
+                screenState.launcher = false;
+            else
+                closeDelay.restart();
+        }
+    }
+
+    function openAppMenu(row: Item, entry: DesktopEntry): void {
+        menuRow = row;
+        menuEntry = entry;
+        appMenu.expanded = true;
+    }
+
+    rowHeight: Tokens.sizes.launcher.itemHeight
+    implicitHeight: rowHeight * Math.min(Config.launcher.maxShown, count)
 
     model: ScriptModel {
         values: root.resultsForText(root.displayText)
-        onValuesChanged: root.currentIndex = 0
+        onValuesChanged: root.reset()
     }
 
-    // No gap between rows: the pointer always sits on one (in a gap the wheel reached nothing and did not scroll)
-    spacing: 0
-    orientation: Qt.Vertical
-    implicitHeight: (Tokens.sizes.launcher.itemHeight + spacing) * Math.min(Config.launcher.maxShown, count) - spacing
+    onRowClicked: (index, button) => activate(index, button)
 
-    // The keyboard brings its choice into view; the pointer does not (it is already over it, and pulling the view
-    // towards a row half out of sight fought the wheel and stuck the scrolling)
-    property bool pointerSelect
-    // The row under a pointer that stayed still while the list scrolled: it is chosen once the list stops, so the
-    // highlight does not chase every row that goes by
-    property int pointerPending: -1
-
-    function selectFromPointer(index: int): void {
-        if (moving) {
-            pointerPending = index;
-            return;
-        }
-        pointerPending = -1;
-        if (currentIndex === index)
-            return;
-        pointerSelect = true;
-        currentIndex = index;
-        pointerSelect = false;
+    onRowPressed: (index, x, y) => {
+        ripple.y = originY + index * rowHeight;
+        ripple.press(x, y);
     }
 
-    // Stops at the ends instead of overshooting and bouncing back (the bounce, mid-scroll, made the wheel jerky)
-    boundsBehavior: Flickable.StopAtBounds
+    Timer {
+        id: closeDelay
 
-    onMovingChanged: {
-        if (!moving && pointerPending >= 0)
-            selectFromPointer(pointerPending);
+        interval: 140
+        onTriggered: root.screenState.launcher = false
     }
 
-    onCurrentIndexChanged: {
-        if (!pointerSelect && currentIndex >= 0)
-            positionViewAtIndex(currentIndex, ListView.Contain);
+    // The press ripple, painted by the list over the pressed row (the rows take no pointer of their own)
+    StateLayer {
+        id: ripple
+
+        parent: root.contentItem
+        anchors.fill: undefined
+        z: 1
+        width: root.width
+        height: root.rowHeight
+        disabled: true
+        stateOpacity: 0
+        radius: Tokens.rounding.large
+        manualPressOverride: root.pressedIndex >= 0
     }
 
-    highlightFollowsCurrentItem: false
+    // Placed by index, not by the current row's item: rows are recycled, and all have the same height
     highlight: StyledRect {
         radius: Tokens.rounding.large
         color: Colours.palette.m3onSurface
-        opacity: 0.08
+        opacity: root.pressedIndex >= 0 && root.pressedIndex === root.currentIndex ? 0.12 : 0.08
 
-        y: root.currentItem?.y ?? 0
+        y: root.originY + Math.max(0, root.currentIndex) * root.rowHeight
         implicitWidth: root.width
-        implicitHeight: root.currentItem?.implicitHeight ?? 0
+        implicitHeight: root.rowHeight
+        visible: root.currentIndex >= 0
 
         Behavior on y {
-            Anim {}
+            enabled: !root.pointerActive
+
+            Anim {
+                type: Anim.StandardSmall
+            }
         }
     }
 
     state: screenState.launcher ? requestedState : displayState
-
-    onStateChanged: {
-        if (state === "scheme" || state === "variant")
-            Schemes.reload();
-    }
 
     Component.onCompleted: displayText = search.text
 
@@ -126,39 +151,19 @@ StyledListView {
             name: "apps"
 
             PropertyChanges {
-                root.delegate: appItem
+                root.delegate: resultItem
             }
         },
         State {
             name: "actions"
 
             PropertyChanges {
-                root.delegate: actionItem
-            }
-        },
-        State {
-            name: "calc"
-
-            PropertyChanges {
-                root.delegate: calcItem
-            }
-        },
-        State {
-            name: "scheme"
-
-            PropertyChanges {
-                root.delegate: schemeItem
-            }
-        },
-        State {
-            name: "variant"
-
-            PropertyChanges {
-                root.delegate: variantItem
+                root.delegate: resultItem
             }
         }
     ]
 
+    // Between modes the list fades out, swaps its rows and fades back in
     transitions: Transition {
         SequentialAnimation {
             ParallelAnimation {
@@ -209,112 +214,54 @@ StyledListView {
                     easing: Tokens.anim.standardDecel
                 }
             }
-            PropertyAction {
-                targets: [root.add, root.remove]
-                property: "enabled"
-                value: true
-            }
         }
     }
 
     StyledScrollBar.vertical: StyledScrollBar {
         flickable: root
+        // Flickable's own moving flag never turns on with the list's own scrolling
+        shouldBeActive: root.scrolling || hovered
     }
 
-    add: Transition {
-        enabled: !root.state
+    Menu {
+        id: appMenu
 
-        Anim {
-            type: Anim.DefaultEffects
-            property: "opacity"
-            from: 0
-            to: 1
-        }
-    }
+        attachTo: root.menuRow ?? root
+        attachSideX: Menu.Left
+        attachSideY: Menu.Bottom
+        thisSideX: Menu.Left
+        thisSideY: Menu.Top
+        marginX: Tokens.padding.medium
+        marginY: Tokens.padding.extraSmall
 
-    remove: Transition {
-        enabled: !root.state
-
-        Anim {
-            type: Anim.DefaultEffects
-            property: "opacity"
-            from: 1
-            to: 0
-        }
-    }
-
-    move: Transition {
-        Anim {
-            property: "y"
-        }
-        Anim {
-            type: Anim.DefaultEffects
-            property: "opacity"
-            to: 1
-        }
-    }
-
-    addDisplaced: Transition {
-        Anim {
-            property: "y"
-            type: Anim.StandardSmall
-        }
-        Anim {
-            type: Anim.DefaultEffects
-            property: "opacity"
-            to: 1
-        }
-    }
-
-    displaced: Transition {
-        Anim {
-            property: "y"
-        }
-        Anim {
-            type: Anim.DefaultEffects
-            property: "opacity"
-            to: 1
-        }
+        items: [
+            MenuItem {
+                icon: "edit"
+                text: Tr.tr("Edit application…")
+                onClicked: Apps.requestEdit(root.menuEntry)
+            },
+            MenuItem {
+                icon: Apps.isFavourite(root.menuEntry?.id ?? "") ? "star" : "star_outline"
+                text: Apps.isFavourite(root.menuEntry?.id ?? "") ? Tr.tr("Remove from favourites") : Tr.tr("Add to favourites")
+                onClicked: Apps.toggleFavourite(root.menuEntry.id)
+            },
+            MenuItem {
+                icon: "visibility_off"
+                text: Tr.tr("Hide from launcher")
+                onClicked: Apps.hideFromLauncher(root.menuEntry.id)
+            },
+            MenuItem {
+                icon: "restart_alt"
+                text: Tr.tr("Reset customization")
+                onClicked: Apps.resetDesktopOverride(root.menuEntry.id)
+            }
+        ]
     }
 
     Component {
-        id: appItem
+        id: resultItem
 
-        AppItem {
-            screenState: root.screenState
-        }
-    }
-
-    Component {
-        id: actionItem
-
-        ActionItem {
-            list: root
-        }
-    }
-
-    Component {
-        id: calcItem
-
-        CalcItem {
-            list: root
-        }
-    }
-
-    Component {
-        id: schemeItem
-
-        SchemeItem {
-            list: root
-        }
-    }
-
-    Component {
-        id: variantItem
-
-        VariantItem {
-            list: root
-        }
+        ResultItem {}
     }
 
     Connections {

@@ -51,7 +51,7 @@ Una barra lateral con tus escritorios y los iconos de sus apps, la bandeja del s
 
 - **Dashboard** con el tiempo, multimedia, rendimiento del equipo y un carrusel de widgets (calendario y los que añadas con extensiones).
 - **Panel lateral** con notificaciones e interruptores rápidos (wifi, bluetooth, micrófono, modo oscuro, grabar pantalla…).
-- **Lanzador** de aplicaciones con búsqueda, calculadora y fondos de pantalla.
+- **Lanzador** de aplicaciones con búsqueda, calculadora y comandos rápidos.
 - **Mostrar escritorio**: pulsa el escritorio en el que ya estás y las ventanas se apartan; púlsalo otra vez y vuelven a su sitio.
 
 <!-- captura: docs/media/dashboard.webp — el dashboard abierto -->

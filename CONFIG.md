@@ -500,7 +500,6 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
         "enabled": true,
         "showOnHover": false,
         "maxShown": 7,
-        "maxWallpapers": 9,
         "specialPrefix": "@",
         "actionPrefix": ">",
         "enableDangerousActions": false,
@@ -510,65 +509,54 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
         "hiddenApps": [],
         "useFuzzy": {
             "apps": false,
-            "actions": false,
-            "schemes": false,
-            "variants": false,
-            "wallpapers": false
+            "actions": false
         },
         "actions": [
             {
-                "name": "Calculator",
-                "icon": "calculate",
-                "description": "Do simple math equations (powered by Qalc)",
-                "command": ["autocomplete", "calc"],
-                "enabled": true,
-                "dangerous": false
-            },
-            {
-                "name": "Scheme",
-                "icon": "palette",
-                "description": "Change the current colour scheme",
-                "command": ["autocomplete", "scheme"],
-                "enabled": true,
-                "dangerous": false
-            },
-            {
-                "name": "Wallpaper",
-                "icon": "image",
-                "description": "Change the current wallpaper",
-                "command": ["autocomplete", "wallpaper"],
-                "enabled": true,
-                "dangerous": false
-            },
-            {
-                "name": "Variant",
-                "icon": "colors",
-                "description": "Change the current scheme variant",
-                "command": ["autocomplete", "variant"],
-                "enabled": true,
-                "dangerous": false
-            },
-            {
-                "name": "Random",
-                "icon": "casino",
-                "description": "Switch to a random wallpaper",
-                "command": ["syl", "wallpaper", "-r"],
-                "enabled": true,
-                "dangerous": false
-            },
-            {
-                "name": "Light",
-                "icon": "light_mode",
-                "description": "Change the scheme to light mode",
-                "command": ["setMode", "light"],
-                "enabled": true,
-                "dangerous": false
-            },
-            {
-                "name": "Dark",
+                "name": "Dark mode",
                 "icon": "dark_mode",
-                "description": "Change the scheme to dark mode",
-                "command": ["setMode", "dark"],
+                "description": "Turn dark mode on or off in every activity",
+                "command": ["toggleDarkMode"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Restart the shell",
+                "icon": "restart_alt",
+                "description": "Start the shell again, like syl shell -r",
+                "command": ["restartShell"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Screenshot",
+                "icon": "screenshot_region",
+                "description": "Choose an area or a window, then mark it up",
+                "command": ["screenshot", "open"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Screenshot of a frozen screen",
+                "icon": "ac_unit",
+                "description": "Freeze the screen first, to catch menus and tooltips",
+                "command": ["screenshot", "openFreeze"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Screenshot to clipboard",
+                "icon": "content_paste",
+                "description": "Choose an area or a window and copy it, without the preview",
+                "command": ["screenshot", "openClip"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Screenshot of a frozen screen to clipboard",
+                "icon": "content_paste_go",
+                "description": "Freeze the screen, choose and copy it",
+                "command": ["screenshot", "openFreezeClip"],
                 "enabled": true,
                 "dangerous": false
             },
@@ -607,16 +595,16 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
             {
                 "name": "Sleep",
                 "icon": "bedtime",
-                "description": "Suspend then hibernate",
-                "command": ["suspendThenHibernate"],
+                "description": "Suspend the computer",
+                "command": ["suspend"],
                 "enabled": true,
                 "dangerous": false
             },
             {
                 "name": "Settings",
                 "icon": "settings",
-                "description": "Configure the shell",
-                "command": ["syl", "shell", "nexus", "open"],
+                "description": "Open the settings",
+                "command": ["openSettings"],
                 "enabled": true,
                 "dangerous": false
             }
