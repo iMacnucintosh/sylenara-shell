@@ -59,7 +59,7 @@ class Hyprland(unittest.TestCase):
             home = Path(d)
             conf(home).parent.mkdir(parents=True)
             text = ('hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")\nhl.exec_cmd("qs -c sylenara")\n'
-                    'hl.config({ misc = { disable_hyprland_logo = true } })\n'
+                    'hl.config({ misc = { disable_hyprland_logo = true }, general = { border_size = 0 } })\n'
                     + "".join(f'require("{n}")\n' for n in ("sylenara-monitors", "sylenara-input", "sylenara-binds", "sylenara-activity-rules", "sylenara-animation")))
             conf(home).write_text(text)
             self.assertEqual(run(home)["status"], "already")
@@ -135,3 +135,76 @@ class Wallpaper(unittest.TestCase):
             conf(home).write_text('hl.config({ misc = { disable_hyprland_logo = true } })\n')
             run(home)
             self.assertNotIn("disable_splash_rendering", conf(home).read_text())
+
+
+class Borders(unittest.TestCase):
+    def write(self, home: Path, text: str) -> str:
+        conf(home).parent.mkdir(parents=True)
+        conf(home).write_text(text)
+        run(home)
+        return conf(home).read_text()
+
+    def test_hyprlands_default_border_goes(self):
+        with tmpdir() as d:
+            text = self.write(Path(d), 'hl.config({ general = { gaps_in = 5, border_size = 2 } })\n')
+            self.assertIn("border_size = 0", text.split(">>> sylenara")[1])
+
+    def test_no_border_setting_means_hyprlands_default(self):
+        with tmpdir() as d:
+            self.assertIn("border_size = 0", self.write(Path(d), "-- empty\n").split(">>> sylenara")[1])
+
+    def test_a_width_of_your_own_is_left_alone(self):
+        with tmpdir() as d:
+            text = self.write(Path(d), 'hl.config({ general = { border_size = 3 } })\n')
+            self.assertNotIn("border_size = 0", text)
+
+    def test_already_without_borders_adds_nothing(self):
+        with tmpdir() as d:
+            text = self.write(Path(d), 'hl.config({ general = { border_size = 0 } })\n')
+            self.assertEqual(text.count("border_size"), 1)
+
+    def test_commented_settings_do_not_count(self):
+        with tmpdir() as d:
+            text = self.write(Path(d), 'hl.config({ general = { border_size = 2 } })\n-- border_size = 4,\n')
+            self.assertIn("border_size = 0", text.split(">>> sylenara")[1])
+
+    def test_a_new_configuration_from_hyprlands_default_has_no_borders(self):
+        with tmpdir() as d:
+            home = Path(d)
+            run(home)
+            self.assertIn("border_size = 0", conf(home).read_text().split(">>> sylenara")[1])
+
+
+class Refresh(unittest.TestCase):
+    """What the shell runs after an update: once per version, only on a configuration that has the block."""
+
+    def test_brings_an_old_block_up_to_date_once(self):
+        with tmpdir() as d:
+            home = Path(d)
+            conf(home).parent.mkdir(parents=True)
+            conf(home).write_text('hl.config({ general = { border_size = 2 } })\n'
+                                  '-- >>> sylenara (added by Sylenara: remove this block to disconnect it) >>>\n'
+                                  'hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")\n-- <<< sylenara <<<\n')
+            self.assertEqual(run(home, "--refresh", "0.14.0")["status"], "done")
+            text = conf(home).read_text()
+            self.assertEqual(text.count(">>> sylenara"), 1)
+            self.assertIn("border_size = 0", text.split(">>> sylenara")[1])
+            # Removed by hand inside the block: the same version does not put it back
+            conf(home).write_text(text.replace("hl.config({ general = { border_size = 0 } })\n", ""))
+            self.assertEqual(run(home, "--refresh", "0.14.0")["status"], "already")
+            self.assertNotIn("border_size = 0", conf(home).read_text())
+
+    def test_a_configuration_without_the_block_is_left_alone(self):
+        with tmpdir() as d:
+            home = Path(d)
+            conf(home).parent.mkdir(parents=True)
+            text = 'hl.config({ general = { border_size = 2 } })\nhl.exec_cmd("syl shell -d")\n'
+            conf(home).write_text(text)
+            self.assertEqual(run(home, "--refresh", "0.14.0")["status"], "skipped")
+            self.assertEqual(conf(home).read_text(), text)
+
+    def test_no_configuration_is_not_created(self):
+        with tmpdir() as d:
+            home = Path(d)
+            self.assertEqual(run(home, "--refresh", "0.14.0")["status"], "skipped")
+            self.assertFalse(conf(home).exists())
