@@ -3,8 +3,6 @@ pragma Singleton
 import Quickshell
 import Quickshell.Io
 import Sylenara.I18n
-import qs.services
-
 // Connects kitty to the shell's colours the first time the shell runs with kitty installed
 // (scripts/setup-kitty.py: the template, and a marked block in kitty.conf; idempotent, once). Tells the
 // user when it changed something.

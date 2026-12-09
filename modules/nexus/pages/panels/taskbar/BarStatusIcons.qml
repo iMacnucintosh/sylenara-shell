@@ -5,7 +5,6 @@ import QtQuick.Layouts
 import Sylenara.Config
 import Sylenara.I18n
 import qs.services
-import qs.modules.nexus
 import qs.modules.nexus.common
 
 PageBase {

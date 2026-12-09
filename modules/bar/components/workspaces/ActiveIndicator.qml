@@ -12,7 +12,6 @@ StyledRect {
 
     required property Workspace activeWs
     required property Item mask
-    property alias contentColour: colouriser.colorizationColor
 
     property real start
     property real end

@@ -19,7 +19,7 @@ Singleton {
 
     // The palette of an activity: { light, colour(name) → color }; null while it is being worked out
     function paletteFor(id: string): var {
-        if (id === (Activities.currentActivity?.id ?? "") && !Colours.showPreview)
+        if (id === (Activities.currentActivity?.id ?? ""))
             return { light: Colours.light, colour: name => Colours.palette[`m3${name}`] };
         const look = root.looks[id];
         if (!look)

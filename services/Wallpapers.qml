@@ -15,12 +15,8 @@ Searcher {
     readonly property list<string> smartArg: GlobalConfig.services.smartScheme ? [] : ["--no-smart"]
     readonly property string fallback: Quickshell.shellPath("assets/wallpapers/trail-of-footprints.jpg")
 
-    property bool showPreview: false
-    readonly property string current: showPreview ? previewPath : actualCurrent
-    property string previewPath
+    readonly property string current: actualCurrent
     property string actualCurrent
-    property bool previewColourLock
-    property bool pendingPreviewClear
 
     function getCategoryFor(w: FileSystemEntry): string {
         let category = w.parentDir.slice(Paths.wallsdir.length + 1);
@@ -44,32 +40,6 @@ Searcher {
         return others.length > 0 ? others[Math.floor(Math.random() * others.length)] : "";
     }
 
-    function setWallpaper(path: string, noSmart = false): void {
-        actualCurrent = path;
-        const smart = noSmart || !GlobalConfig.services.smartScheme ? ["--no-smart"] : [];
-        root.runWallpaper(["wallpaper", "-f", path, ...smart]);
-    }
-
-    function preview(path: string): void {
-        previewPath = path;
-        showPreview = true;
-
-        if (Colours.scheme === "dynamic")
-            getPreviewColoursProc.running = true;
-    }
-
-    function stopPreview(): void {
-        showPreview = false;
-        if (previewColourLock)
-            pendingPreviewClear = true;
-        else
-            Colours.showPreview = false;
-    }
-
-    onPreviewColourLockChanged: {
-        if (!previewColourLock && pendingPreviewClear)
-            Colours.showPreview = false;
-    }
 
     list: wallpapers.entries
     key: "relativePath"
@@ -107,11 +77,9 @@ Searcher {
                 root.runWallpaper(["wallpaper", "-f", root.fallback, ...root.smartArg]);
             }
             root.actualCurrent = wall;
-            root.previewColourLock = false;
         }
         onLoadFailed: {
             root.actualCurrent = root.fallback;
-            root.previewColourLock = false;
             root.runWallpaper(["wallpaper", "-f", root.fallback, ...root.smartArg]);
         }
     }
@@ -122,17 +90,5 @@ Searcher {
         recursive: true
         path: Paths.wallsdir
         filter: FileSystemModel.Images | FileSystemModel.Videos
-    }
-
-    Process {
-        id: getPreviewColoursProc
-
-        command: ["syl", "wallpaper", "-p", root.previewPath, ...root.smartArg]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                Colours.load(text, true);
-                Colours.showPreview = true;
-            }
-        }
     }
 }

@@ -110,9 +110,7 @@ Singleton {
     }
 
     // Kept as thin readouts for the UI.
-    readonly property string providerName: active.name
     readonly property string interfaceName: active.interface
-    readonly property var currentConfig: active
 
     readonly property var adapters: [wireguardAdapter, warpAdapter, netbirdAdapter, tailscaleAdapter]
 
@@ -188,12 +186,6 @@ Singleton {
     // the first remaining provider if the deleted one was selected.
     function deleteProvider(index: int): void {
         GlobalConfig.utilities.vpn.provider.remove(index);
-    }
-
-    // Make the provider at `index` the selected one. If a VPN is currently
-    // connected, disconnect first, switch, then reconnect.
-    function setActiveProvider(index: int): void {
-        root.setActiveProviderById(root.providerIdAt(index));
     }
 
     // Same, by provider id (works for the providers of extensions too).

@@ -9,7 +9,6 @@ import Quickshell.Wayland
 import Sylenara.Config
 import Sylenara.I18n
 import qs.components
-import qs.components.controls
 import qs.services
 
 // What one monitor shows on one desktop, drawn to scale: its windows where they are on the screen. A card of the

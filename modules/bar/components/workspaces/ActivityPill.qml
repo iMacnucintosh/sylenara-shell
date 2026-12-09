@@ -23,7 +23,6 @@ ClipRect {
     required property Item barItem
 
     readonly property HyprlandMonitor monitor: Hypr.monitorFor(screen)
-    readonly property bool onSpecial: monitor?.lastIpcObject.specialWorkspace?.name !== ""
     // The desktop this monitor shows (its workspace, whichever monitor it is on)
     readonly property int activeWsId: Activities.desktopOf(monitor.activeWorkspace?.id ?? 1)
     readonly property var wsIds: root.activity?.workspaceIds ?? []

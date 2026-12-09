@@ -8,8 +8,6 @@ import Sylenara
 import Sylenara.Config
 import Sylenara.I18n
 import Sylenara.Services
-import qs.utils
-
 Singleton {
     id: root
 
