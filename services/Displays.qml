@@ -7,7 +7,6 @@ import Quickshell.Io
 import Quickshell.Hyprland
 import Sylenara
 import Sylenara.I18n
-import qs.utils
 import "../utils/scripts/displaylayout.js" as Layout
 import "../utils/scripts/displaylua.js" as Lua
 
@@ -293,12 +292,6 @@ Singleton {
             mirror: mon.mirror || null,
             disabled: !!mon.disabled
         };
-    }
-
-    function applyLive(mon: var): void {
-        if (!mon?.name)
-            return;
-        Quickshell.execDetached(["hyprctl", "eval", Lua.inline(root.ruleOf(mon))]);
     }
 
     // Every monitor again (after a change that moves several, or an undo)

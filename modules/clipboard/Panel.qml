@@ -86,28 +86,6 @@ StyledWindow {
         }
     }
 
-    Keys.onEscapePressed: Clipboard.close()
-    Keys.onUpPressed: {
-        keyboardNav = true;
-        Clipboard.moveSelection(-1);
-    }
-    Keys.onDownPressed: {
-        keyboardNav = true;
-        Clipboard.moveSelection(1);
-    }
-    Keys.onTabPressed: Clipboard.nextTab()
-    Keys.onBacktabPressed: Clipboard.nextTab()
-    Keys.onReturnPressed: Clipboard.activateCurrent()
-    Keys.onEnterPressed: Clipboard.activateCurrent()
-    Keys.onPressed: event => {
-        if (event.key === Qt.Key_Delete || (event.modifiers & Qt.ControlModifier && event.key === Qt.Key_D)) {
-            const item = Clipboard.flatItems[Clipboard.currentIndex];
-            if (item)
-                Clipboard.deleteEntry(item);
-            event.accepted = true;
-        }
-    }
-
     // Click outside to dismiss
     MouseArea {
         anchors.fill: parent
@@ -221,11 +199,28 @@ StyledWindow {
                     }
                     onAccepted: Clipboard.activateCurrent()
 
-                    Keys.onUpPressed: Clipboard.moveSelection(-1)
-                    Keys.onDownPressed: Clipboard.moveSelection(1)
+                    // The search field keeps the focus, so the list's keys live here (a window takes no Keys)
+                    Keys.onUpPressed: {
+                        win.keyboardNav = true;
+                        Clipboard.moveSelection(-1);
+                    }
+                    Keys.onDownPressed: {
+                        win.keyboardNav = true;
+                        Clipboard.moveSelection(1);
+                    }
                     Keys.onEscapePressed: Clipboard.close()
                     Keys.onTabPressed: Clipboard.nextTab()
                     Keys.onBacktabPressed: Clipboard.nextTab()
+                    // Ctrl+D deletes the selected entry; Delete too, when it has nothing left to delete in the text
+                    Keys.onPressed: event => {
+                        const ctrlD = (event.modifiers & Qt.ControlModifier) && event.key === Qt.Key_D;
+                        if (!ctrlD && !(event.key === Qt.Key_Delete && search.cursorPosition >= search.length))
+                            return;
+                        const item = Clipboard.flatItems[Clipboard.currentIndex];
+                        if (item)
+                            Clipboard.deleteEntry(item);
+                        event.accepted = true;
+                    }
                 }
 
                 // History and favourites, apart, as a segmented control: a favourite (a password, say) only shows once

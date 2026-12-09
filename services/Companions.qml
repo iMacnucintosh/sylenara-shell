@@ -5,8 +5,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Sylenara.I18n
-import qs.utils
-
 // The apps that come with Sylenara (Seeker, Things, Veo, and kitty, which it themes live): are they
 // installed, open them. The welcome assistant presents them; the base package is what installs them.
 Singleton {

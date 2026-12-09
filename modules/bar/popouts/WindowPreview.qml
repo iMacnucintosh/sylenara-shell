@@ -5,8 +5,6 @@ import Quickshell.Widgets
 import Sylenara.Config
 import qs.components
 import qs.services
-import qs.utils
-
 // Live thumbnails of the windows whose app icon is hovered in the bar (an icon stands for every window of its app
 // on that monitor and desktop); a click goes to that window
 Item {

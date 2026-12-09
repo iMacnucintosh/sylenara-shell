@@ -91,14 +91,6 @@ Singleton {
         }
     }
 
-    function getStreamVolume(stream: PwNode): real {
-        return stream?.audio?.volume ?? 0;
-    }
-
-    function getStreamMuted(stream: PwNode): bool {
-        return !!stream?.audio?.muted;
-    }
-
     function getStreamName(stream: PwNode): string {
         if (!stream)
             return Tr.trCtx("Unknown", "unknown audio stream");
@@ -136,10 +128,6 @@ Singleton {
                 out.push(stream);
         }
         return out;
-    }
-
-    function clientHasAudio(pid: int, className: string): bool {
-        return root.streamsForClient(pid, className).length > 0;
     }
 
     function clientAudioMuted(pid: int, className: string): bool {

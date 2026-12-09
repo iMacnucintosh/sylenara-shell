@@ -41,13 +41,6 @@ Searcher {
         runSet(["python3", root.quietCli, "scheme", "set", "-n", name, "-f", flavour]);
     }
 
-    function setVariant(variant: string): void {
-        root.currentVariant = variant;
-        // Only regenerates colours when the active scheme is "dynamic".
-        // On static schemes this just stores the preference for later.
-        runSet(["python3", root.quietCli, "scheme", "set", "-v", variant]);
-    }
-
     function runSet(command: list<string>): void {
         setSchemeProc.command = command;
         if (setSchemeProc.running)

@@ -5,8 +5,6 @@ import Quickshell.Widgets
 import Sylenara.Config
 import qs.components
 import qs.services
-import qs.utils
-
 Item {
     id: root
 

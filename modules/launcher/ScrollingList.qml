@@ -29,7 +29,6 @@ ListView {
     // Off, the rows take the pointer themselves (a row with buttons of its own)
     property bool pointerEnabled: true
     readonly property bool scrolling: follower.running || settle.running
-    readonly property alias pointerInside: pointer.containsMouse
     // The row a button is held on, and where in it (for a press effect)
     property int pressedIndex: -1
     property real scrollTarget

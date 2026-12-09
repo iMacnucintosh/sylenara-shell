@@ -6,7 +6,6 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Sylenara.Config
 import qs.components.containers
-import qs.components.misc
 import qs.services
 
 Scope {

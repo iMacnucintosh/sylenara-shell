@@ -4,7 +4,6 @@ import QtQuick
 import Sylenara.Config
 import Sylenara.I18n
 import qs.components
-import qs.components.controls
 import qs.services
 import qs.modules.nexus
 

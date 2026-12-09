@@ -12,19 +12,16 @@ import qs.utils
 Singleton {
     id: root
 
-    property bool showPreview
     property string scheme
     property string flavour
     property string variant
-    readonly property bool light: showPreview ? previewLight : currentLight
+    readonly property bool light: currentLight
     property bool currentLight
-    property bool previewLight
     // Apps can stay light while the shell uses a dark scheme
     property bool lightApps
-    readonly property M3Palette palette: showPreview ? preview : current
+    readonly property M3Palette palette: current
     readonly property M3TPalette tPalette: M3TPalette {}
     readonly property M3Palette current: M3Palette {}
-    readonly property M3Palette preview: M3Palette {}
     readonly property Transparency transparency: Transparency {}
     readonly property alias wallLuminance: analyser.luminance
 
@@ -63,18 +60,14 @@ Singleton {
         return Qt.hsla(c.hslHue, c.hslSaturation, 0.1, 1);
     }
 
-    function load(data: string, isPreview: bool): void {
-        const colours = isPreview ? preview : current;
+    function load(data: string): void {
+        const colours = current;
         const scheme = JSON.parse(data);
 
-        if (!isPreview) {
-            root.scheme = scheme.name;
-            flavour = scheme.flavour;
-            root.variant = scheme.variant ?? "";
-            currentLight = scheme.mode === "light";
-        } else {
-            previewLight = scheme.mode === "light";
-        }
+        root.scheme = scheme.name;
+        flavour = scheme.flavour;
+        root.variant = scheme.variant ?? "";
+        currentLight = scheme.mode === "light";
 
         for (const [name, colour] of Object.entries(scheme.colours)) {
             const propName = name.startsWith("term") ? name : `m3${name}`;
@@ -82,8 +75,7 @@ Singleton {
                 colours[propName] = `#${colour}`;
         }
 
-        if (!isPreview)
-            root.scheduleAppThemeApply();
+        root.scheduleAppThemeApply();
     }
 
     readonly property string quietCli: Quickshell.shellPath("scripts/sylenara-quiet.py")
@@ -234,7 +226,7 @@ Singleton {
         path: `${Paths.state}/scheme.json`
         watchChanges: true
         onFileChanged: reload()
-        onLoaded: root.load(text(), false)
+        onLoaded: root.load(text())
     }
 
     FileView {

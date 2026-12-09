@@ -6,7 +6,6 @@ import QtQuick.Shapes
 import Sylenara.Config
 import Sylenara.I18n
 import qs.components
-import qs.components.controls
 import qs.services
 
 // Left bud, right bud and case on one rounded strip (same look as the mode selector),
