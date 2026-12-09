@@ -2,6 +2,22 @@
     "_comment": "What's new after an update (services/Welcome.qml, modules/welcome/WhatsNewWindow.qml): per version, the highlights worth a card, in every language, with an optional screenshot (whatsnew/<version>/<file>.webp, about 1280x800, 100-200 KB). The full list of changes is CHANGELOG.md. A version is shown once, to whoever updates to it or past it.",
     "versions": [
         {
+            "version": "0.15.0",
+            "highlights": [
+                {
+                    "icon": "lightbulb",
+                    "title": {
+                        "en": "Tips, once each",
+                        "es": "Consejos, una vez cada uno"
+                    },
+                    "text": {
+                        "en": "Now and then, right after you use something, a short hint about what does not show by itself: dragging windows between desktops, sums in the launcher, peeking at your desktop. Turn them off whenever you like.",
+                        "es": "De vez en cuando, justo después de usar algo, una pista corta sobre lo que no se ve a simple vista: arrastrar ventanas entre escritorios, cuentas en el lanzador, asomarte a tu escritorio. Los apagas cuando quieras."
+                    }
+                }
+            ]
+        },
+        {
             "version": "0.14.0",
             "highlights": [
                 {
