@@ -4,6 +4,7 @@ Cambios relevantes de este fork respecto a releases internas. El detalle de uso 
 
 ## Sin publicar
 
+- **Instalador más robusto:** en un sistema con el llavero de pacman sin inicializar (un contenedor, algunas instalaciones mínimas), añadir el repositorio de Sylenara fallaba; ahora lo inicializa antes.
 - **Consejos:** de vez en cuando, justo después de usar algo, un aviso con una pista sobre lo que no se ve a simple vista (arrastrar ventanas en la vista de actividades, las cuentas del lanzador, ver el escritorio desde la barra, los atajos del portapapeles…). Cada uno sale una sola vez, como mucho uno cada 15 minutos; «No mostrar más consejos» o el interruptor de Ajustes → Notificaciones los apaga.
 
 ## 0.14.0 (2026-12-09)
