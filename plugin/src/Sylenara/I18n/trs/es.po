@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 17:19+0100\n"
+"POT-Creation-Date: 2026-12-09 18:24+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -3802,7 +3802,9 @@ msgstr "Consejos"
 #: modules/nexus/pages/services/NotificationsPage.qml
 msgid ""
 "Now and then, once each, a hint about something that does not show by itself"
-msgstr "De vez en cuando, una sola vez cada uno, una pista sobre algo que no se ve a simple vista"
+msgstr ""
+"De vez en cuando, una sola vez cada uno, una pista sobre algo que no se ve a "
+"simple vista"
 
 #: modules/nexus/pages/ShellPage.qml
 #: plugin/src/Sylenara/Config/activitiesconfig.hpp
@@ -6062,7 +6064,9 @@ msgstr "Mueve ventanas arrastrándolas"
 msgid ""
 "In the activities view you can drag a window onto another desktop, also one "
 "of another activity."
-msgstr "En la vista de actividades puedes arrastrar una ventana a otro escritorio, también de otra actividad."
+msgstr ""
+"En la vista de actividades puedes arrastrar una ventana a otro escritorio, "
+"también de otra actividad."
 
 #: services/Tips.qml
 msgid "The launcher does sums and commands"
@@ -6072,7 +6076,9 @@ msgstr "El lanzador hace cuentas y comandos"
 msgid ""
 "Type 3*3 to see the result, or a word such as «lock» or «dark» to find its "
 "command."
-msgstr "Escribe 3*3 para ver el resultado, o una palabra como «bloq» u «oscu» para encontrar su comando."
+msgstr ""
+"Escribe 3*3 para ver el resultado, o una palabra como «bloq» u «oscu» para "
+"encontrar su comando."
 
 #: services/Tips.qml
 msgid "The launcher, from the bottom edge"
@@ -6082,7 +6088,9 @@ msgstr "El lanzador, desde el borde inferior"
 msgid ""
 "Rest the pointer on the bottom edge of the screen and the launcher comes up; "
 "it goes away when the pointer leaves."
-msgstr "Deja el puntero en el borde inferior de la pantalla y sube el lanzador; se va cuando el puntero sale."
+msgstr ""
+"Deja el puntero en el borde inferior de la pantalla y sube el lanzador; se "
+"va cuando el puntero sale."
 
 #: services/Tips.qml
 msgid "See your desktop"
@@ -6092,7 +6100,9 @@ msgstr "Mira tu escritorio"
 msgid ""
 "Click the desktop you are on in the bar and its windows slide away; click "
 "again and they come back."
-msgstr "Pulsa en la barra el escritorio en el que estás y sus ventanas se apartan; pulsa otra vez y vuelven."
+msgstr ""
+"Pulsa en la barra el escritorio en el que estás y sus ventanas se apartan; "
+"pulsa otra vez y vuelven."
 
 #: services/Tips.qml
 msgid "Window previews"
@@ -6100,7 +6110,30 @@ msgstr "Vista previa de ventanas"
 
 #: services/Tips.qml
 msgid "Rest the pointer on an app's icon in the bar to see its window."
-msgstr "Deja el puntero sobre el icono de una app en la barra para ver su ventana."
+msgstr ""
+"Deja el puntero sobre el icono de una app en la barra para ver su ventana."
+
+#: services/Tips.qml
+msgid "More than one widget"
+msgstr "Más de un widget"
+
+#: services/Tips.qml
+msgid ""
+"The centre of the panel shows one widget at a time: scroll or drag over it "
+"to move to the next one."
+msgstr "El centro del panel enseña un widget cada vez: usa la rueda o arrastra encima para pasar al siguiente."
+
+#: services/Tips.qml
+msgid "Extensions in the terminal"
+msgstr "Extensiones en la terminal"
+
+#. TRANSLATORS: %1 = the command, such as "syl ext hydration"
+#: services/Tips.qml
+#, qt-format
+msgid ""
+"Some extensions also take orders from a terminal: %1 lists what this one can "
+"do."
+msgstr "Algunas extensiones también reciben órdenes desde una terminal: %1 enseña lo que puede hacer esta."
 
 #: services/Tips.qml
 msgid "Clipboard shortcuts"
@@ -6110,7 +6143,9 @@ msgstr "Atajos del portapapeles"
 msgid ""
 "Tab switches between history and favourites, and Ctrl+D deletes the chosen "
 "entry."
-msgstr "Tab cambia entre el historial y los favoritos, y Ctrl+D borra la entrada elegida."
+msgstr ""
+"Tab cambia entre el historial y los favoritos, y Ctrl+D borra la entrada "
+"elegida."
 
 #: services/Tips.qml
 msgid "No more tips"

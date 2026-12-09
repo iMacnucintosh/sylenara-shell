@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 17:19+0100\n"
+"POT-Creation-Date: 2026-12-09 18:24+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5914,6 +5914,24 @@ msgstr ""
 
 #: services/Tips.qml
 msgid "Rest the pointer on an app's icon in the bar to see its window."
+msgstr ""
+
+#: services/Tips.qml
+msgid "More than one widget"
+msgstr ""
+
+#: services/Tips.qml
+msgid "The centre of the panel shows one widget at a time: scroll or drag over it to move to the next one."
+msgstr ""
+
+#: services/Tips.qml
+msgid "Extensions in the terminal"
+msgstr ""
+
+#. TRANSLATORS: %1 = the command, such as "syl ext hydration"
+#: services/Tips.qml
+#, qt-format
+msgid "Some extensions also take orders from a terminal: %1 lists what this one can do."
 msgstr ""
 
 #: services/Tips.qml

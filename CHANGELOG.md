@@ -2,6 +2,10 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
+## Sin publicar
+
+- **Más consejos:** cambiar de widget en el panel con la rueda o arrastrando (si tienes más de uno), y las órdenes de terminal de una extensión (`syl ext <id>`) al activar una que las tenga.
+
 ## 0.15.0 (2026-12-09)
 
 - **Consejos:** de vez en cuando, justo después de usar algo, un aviso con una pista sobre lo que no se ve a simple vista (arrastrar ventanas en la vista de actividades, las cuentas del lanzador, ver el escritorio desde la barra, los atajos del portapapeles…). Cada uno sale una sola vez, como mucho uno cada 15 minutos; «No más consejos» o el interruptor de Ajustes → Notificaciones los apaga.
