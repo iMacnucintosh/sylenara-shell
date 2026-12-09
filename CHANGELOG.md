@@ -2,6 +2,11 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
+## Sin publicar
+
+- **Portapapeles:** con las flechas vuelve a salir la vista previa de la entrada elegida, y `Ctrl+D` (o `Supr` al final de la búsqueda) la borra. Esos atajos no llegaban a funcionar.
+- **Menos trabajo en segundo plano:** el orbe de Sylenara (Acerca de, pantalla de bloqueo) ya no se anima mientras está oculto, y se ha quitado código que no se usaba.
+
 ## 0.13.0 (2026-12-04)
 
 - **Guía de bienvenida nueva:** seis pasos más visuales. Una portada con tu fondo, **Hazla tuya** (fondo, efecto de escritorio y tema cambiados en vivo, con la miniatura del escritorio al lado), lo que hay dentro en formas de Material 3, las apps con su icono real, seis atajos con teclas en relieve (y la lista entera con «Ver todos») y un final con accesos a Ajustes, el Hub y el historial de versiones. Ventana algo más grande, páginas que se deslizan y puntos que llevan a cada paso. Quien ya tenga Sylenara la encuentra en las novedades de esta versión, con un botón para abrirla.
