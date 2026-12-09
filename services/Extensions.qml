@@ -219,6 +219,8 @@ Singleton {
         if (on)
             ids.push(id);
         GlobalConfig.extensions.enabled = ids;
+        if (on)
+            Tips.offerFor("extensionEnabled", root.discovered.find(e => e.manifest.id === id) ?? null);
     }
 
     // The settings component of an enabled extension, as an entry for ExtensionSlot (or null)

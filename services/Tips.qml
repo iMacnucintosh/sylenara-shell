@@ -55,6 +55,26 @@ Singleton {
                     when: () => GlobalConfig.activities.windowPreview
                 }
             ],
+            dashboardOpened: [
+                {
+                    id: "dashboard-carousel",
+                    icon: "view_carousel",
+                    title: Tr.tr("More than one widget"),
+                    text: Tr.tr("The centre of the panel shows one widget at a time: scroll or drag over it to move to the next one."),
+                    when: () => DashWidgets.active.length > 1
+                }
+            ],
+            // arg: the extension just turned on ({ dir, manifest })
+            extensionEnabled: [
+                {
+                    id: "extension-commands",
+                    icon: "terminal",
+                    title: Tr.tr("Extensions in the terminal"),
+                    // TRANSLATORS: %1 = the command, such as "syl ext hydration"
+                    text: ext => Tr.tr("Some extensions also take orders from a terminal: %1 lists what this one can do.").arg(`syl ext ${ext?.manifest?.id ?? ""}`),
+                    when: ext => (ext?.manifest?.contributes?.commands ?? []).length > 0
+                }
+            ],
             clipboardClosed: [
                 {
                     id: "clipboard-keys",
@@ -77,11 +97,16 @@ Singleton {
 
     // Something a tip is about just happened: offer its tip, if there is one to give now
     function offer(context: string): void {
-        root.show(context, false);
+        root.show(context, false, null);
+    }
+
+    // Same, with something the tip is about (the extension just turned on…): its text and `when` receive it
+    function offerFor(context: string, arg: var): void {
+        root.show(context, false, arg);
     }
 
     // `force` skips the waits (the IPC, to try a tip out); the switch and what was seen still count
-    function show(context: string, force: bool): bool {
+    function show(context: string, force: bool, arg: var): bool {
         if (!root.loaded || !GlobalConfig.utilities.toasts.tips)
             return false;
         const now = Date.now();
@@ -90,12 +115,13 @@ Singleton {
         // The welcome guide comes first; while it or the news are open, nothing else
         if (!Welcome.state?.seen || Welcome.open || Welcome.newsWindow)
             return false;
-        const tip = (root.tips[context] ?? []).find(t => !root.seen.includes(t.id) && (!t.when || t.when()));
+        const tip = (root.tips[context] ?? []).find(t => !root.seen.includes(t.id) && (!t.when || t.when(arg)));
         if (!tip)
             return false;
         root.lastShown = now;
         root.markSeen(tip.id);
-        const toast = Toaster.toast(tip.title, tip.text, tip.icon, Toast.Info, 0, "", [Tr.tr("No more tips"), Tr.tr("Got it")]);
+        const text = typeof tip.text === "function" ? tip.text(arg) : tip.text;
+        const toast = Toaster.toast(tip.title, text, tip.icon, Toast.Info, 0, "", [Tr.tr("No more tips"), Tr.tr("Got it")]);
         toast.actionTriggered.connect(index => {
             if (index === 0)
                 GlobalConfig.utilities.toasts.tips = false;
@@ -143,7 +169,7 @@ Singleton {
     IpcHandler {
         // Offers a context's tip now, without the waits (to try one out)
         function offer(context: string): string {
-            return root.show(context, true) ? "shown" : "nothing to show";
+            return root.show(context, true, null) ? "shown" : "nothing to show";
         }
 
         function reset(): void {
