@@ -174,7 +174,7 @@ Things (gestor de paquetes) instala, actualiza y elimina extensiones; la shell l
 - [x] **Caché de logros de Steam en disco** (TTL ~1 día, `steam-achievements-cache.json`) detrás del façade de la extensión `games`.
 - [x] **Partir el servicio de Steam** por capas (`steam/*`, hoy en la extensión `games` del hub) (Format → Activity(+stdin) → Local → Achievements → Api/Library); façade público estable para Complements + Games.
 - [x] `steam-activity.py`: snapshot por **stdin** (argv opcional para debug); baseline heal de timestamps `0`/escalares legacy (sin residual desde epoch).
-- [ ] Tests pytest ligeros: parser VDF, merge de sesiones Millennium, residual delta/sesión.
+- [x] Tests de los scripts de Juegos (en el hub, `tests/`, `unittest`): parser VDF de `shortcuts.vdf`, juegos ocultos, importación de Millennium y sesiones (`test_games_scripts.py`), y `steam-activity.py`: sesiones, tiempo con la shell apagada, bases antiguas y poda (`test_steam_activity.py`).
 - [x] Keep-awake: ya no se fuerza a ON al arrancar; respeta `RuntimeState.inhibitIdle` persistido en `/run/user/.../sylenara/state.json` (default ON; tras reboot de sesión el runtime se pierde y vuelve el default).
 - [ ] Heatmap de Steam vacío: pie explicativo ya existe; considerar rellenar cifras del mes con logros cuando no hay tiempo.
 - [ ] A futuro: si upstream monta plugins de verdad, mover la VPN FortiClient y Timers como plugins (ver `docs/PLAN-MODULAR.md`). (API multi-singleton pública de Steam: **no**; se mantiene un solo façade.)
