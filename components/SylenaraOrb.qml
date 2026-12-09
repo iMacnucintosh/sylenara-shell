@@ -123,7 +123,8 @@ Item {
         interval: root.morphIntervalMs
         repeat: true
         triggeredOnStart: true
-        running: true
+        // Only while it is on screen: a hidden orb kept the window redrawing for nothing
+        running: root.visible
         onTriggered: root.advanceMorph()
     }
 
@@ -147,7 +148,7 @@ Item {
             scale: 1
 
             SequentialAnimation {
-                running: true
+                running: root.visible
                 loops: Animation.Infinite
 
                 PauseAnimation {
@@ -313,7 +314,7 @@ Item {
     }
 
     SequentialAnimation {
-        running: !root.listening
+        running: root.visible && !root.listening
         loops: Animation.Infinite
 
         NumberAnimation {
@@ -335,7 +336,7 @@ Item {
     }
 
     SequentialAnimation {
-        running: root.listening
+        running: root.visible && root.listening
         loops: Animation.Infinite
 
         NumberAnimation {
@@ -357,7 +358,7 @@ Item {
     }
 
     SequentialAnimation {
-        running: true
+        running: root.visible
         loops: Animation.Infinite
 
         NumberAnimation {
@@ -379,7 +380,7 @@ Item {
     }
 
     RotationAnimation on morphCRotation {
-        running: true
+        running: root.visible
         from: 0
         to: 360
         easing.type: Easing.Linear
@@ -392,7 +393,7 @@ Item {
         to: 360
         duration: root.orbitMs
         loops: Animation.Infinite
-        running: true
+        running: root.visible
         easing.type: Easing.Linear
     }
 }
