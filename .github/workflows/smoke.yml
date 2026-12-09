@@ -50,12 +50,14 @@ jobs:
         # the shell's windows use. What talks to Hyprland fails there; QML that does not load fails the same anywhere.
         run: |
           pacman -S --noconfirm --needed sway
+          # Its binary carries file capabilities the container does not allow: a copy has none
+          install -m755 /usr/bin/sway /usr/local/bin/sway-plain
           useradd -m tester
           mkdir -p /tmp/run && chown tester: /tmp/run && chmod 700 /tmp/run
           printf 'exec qs -p %s/shell.qml > /tmp/run/shell.log 2>&1\n' "$GITHUB_WORKSPACE" > /tmp/run/sway.conf
           chmod -R a+rX "$GITHUB_WORKSPACE"
           sudo -u tester env HOME=/home/tester XDG_RUNTIME_DIR=/tmp/run WLR_BACKENDS=headless WLR_RENDERER=pixman \
-            WLR_LIBINPUT_NO_DEVICES=1 timeout 45 sway -c /tmp/run/sway.conf > /tmp/run/sway.log 2>&1 || true
+            WLR_LIBINPUT_NO_DEVICES=1 timeout 45 sway-plain -c /tmp/run/sway.conf > /tmp/run/sway.log 2>&1 || true
           echo "::group::sway"; tail -30 /tmp/run/sway.log; echo "::endgroup::"
           echo "::group::Shell"; cat /tmp/run/shell.log || true; echo "::endgroup::"
           grep -q "Configuration Loaded" /tmp/run/shell.log
