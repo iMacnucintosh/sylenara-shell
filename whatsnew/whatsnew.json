@@ -2,6 +2,33 @@
     "_comment": "What's new after an update (services/Welcome.qml, modules/welcome/WhatsNewWindow.qml): per version, the highlights worth a card, in every language, with an optional screenshot (whatsnew/<version>/<file>.webp, about 1280x800, 100-200 KB). The full list of changes is CHANGELOG.md. A version is shown once, to whoever updates to it or past it.",
     "versions": [
         {
+            "version": "0.16.0",
+            "highlights": [
+                {
+                    "icon": "lan",
+                    "title": {
+                        "en": "Servers you come back to",
+                        "es": "Servidores a los que vuelves"
+                    },
+                    "text": {
+                        "en": "In Seeker, a network server you connected to stays in Devices after you disconnect: one click connects again. And one that stops answering is disconnected on its own instead of freezing what opens it.",
+                        "es": "En Seeker, un servidor de red al que te conectaste se queda en Dispositivos al desconectar: un clic y vuelves a entrar. Y si deja de responder, se desconecta solo en vez de dejar colgado lo que lo abra."
+                    }
+                },
+                {
+                    "icon": "lightbulb",
+                    "title": {
+                        "en": "Two more tips",
+                        "es": "Dos consejos más"
+                    },
+                    "text": {
+                        "en": "How to move between the widgets of the panel, and that some extensions also take orders from a terminal.",
+                        "es": "Cómo pasar de un widget a otro en el panel, y que algunas extensiones también reciben órdenes desde una terminal."
+                    }
+                }
+            ]
+        },
+        {
             "version": "0.15.0",
             "highlights": [
                 {
