@@ -2,8 +2,9 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
-## Sin publicar
+## 0.16.0 (2026-12-09)
 
+- **Seeker 0.7.0:** los servidores de red a los que te conectas se quedan en Dispositivos como recientes (un clic vuelve a conectar, la × los olvida), y uno que deja de responder se desconecta solo en vez de colgar lo que lo abra. Además, Seeker ya arranca aunque no tenga la shell instalada.
 - **Más consejos:** cambiar de widget en el panel con la rueda o arrastrando (si tienes más de uno), y las órdenes de terminal de una extensión (`syl ext <id>`) al activar una que las tenga.
 
 ## 0.15.0 (2026-12-09)
