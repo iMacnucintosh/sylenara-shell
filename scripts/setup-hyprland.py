@@ -2,16 +2,20 @@
 """Hook Sylenara into the user's Hyprland configuration (once, safely).
 
   setup-hyprland.py [--check] [--shell-dir DIR]
+  setup-hyprland.py --refresh VERSION
 
 Adds to ~/.config/hypr/hyprland.lua a block between markers that
   - starts the shell with the session (unless the file already starts it),
   - sets QT_QPA_PLATFORMTHEME=qt6ct (unless the file sets it),
+  - removes the window borders (unless the file chose a width of its own; Hyprland's default 2 does not count),
   - loads the files Sylenara writes from its Settings (sylenara-monitors, -input, -binds, -activity-rules, -animation), each
     through pcall because they do not exist until the shell has run once.
 If there is no hyprland.lua yet it starts from Hyprland's own default (/usr/share/hypr/hyprland.lua). An existing
 file keeps everything it has: the block goes at the end, a copy is left in hyprland.lua.sylenara-backup (once), and
 if the result does not pass `Hyprland --verify-config` (or luac) the original is put back. Running it again changes
-nothing. Remove the block to disconnect. Prints {"status": "done"|"already"|"needed"|"failed", "changed": [...],
+nothing. Remove the block to disconnect. --refresh is what the shell runs when it starts: once per VERSION (remembered
+in ~/.local/state/sylenara/hyprland.json), it brings an existing block up to date with what this version adds, and does
+nothing to a configuration without the block (hooked up by hand, or disconnected). Prints {"status": "done"|"already"|"needed"|"failed", "changed": [...],
 "notes": [...]}. --check changes nothing.
 """
 import json
@@ -80,6 +84,15 @@ def keyboard_line(rest: str) -> str | None:
     return f'hl.config({{ input = {{ kb_layout = "{layout}", kb_variant = "{variant}" }} }})'
 
 
+def borders_line(rest: str) -> str | None:
+    """No window borders: the shell draws its own frame. A width of the user's own (not Hyprland's default 2) stays."""
+    code = "\n".join(re.sub(r"--.*", "", l) for l in rest.splitlines())  # comments do not count
+    widths = set(re.findall(r"\bborder_size\s*=\s*(\d+)", code))
+    if widths and widths != {"2"}:
+        return None
+    return "hl.config({ general = { border_size = 0 } })"
+
+
 def render(shell_dir: Path, rest: str) -> str:
     """The block, leaving out what the rest of the file already does."""
     lines = [BEGIN, "-- Sylenara writes the files below from its Settings; they do not exist until the shell has run once (pcall)."]
@@ -94,6 +107,9 @@ def render(shell_dir: Path, rest: str) -> str:
         lines += ["-- No Hyprland wallpaper while the shell starts (it draws its own)",
                   "hl.config({ misc = { disable_hyprland_logo = true, disable_splash_rendering = true, "
                   "force_default_wallpaper = 0, background_color = 0xff000000 } })"]
+    borders = borders_line(rest)
+    if borders:
+        lines += ["-- No window borders (the shell frames the screen itself)", borders]
     kb = keyboard_line(rest)
     if kb:
         lines += ["-- The keyboard layout of the system (Hyprland's default is \"us\")", kb]
@@ -134,11 +150,50 @@ def verify(path: Path) -> str:
     return ""
 
 
+def state_path() -> Path:
+    return Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local" / "state") / "sylenara" / "hyprland.json"
+
+
+def refreshed(version: str) -> bool:
+    try:
+        return json.loads(state_path().read_text()).get("version") == version
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def remember(version: str) -> None:
+    try:
+        state_path().parent.mkdir(parents=True, exist_ok=True)
+        state_path().write_text(json.dumps({"version": version}) + "\n")
+    except OSError:
+        pass
+
+
 def main() -> int:
-    check = "--check" in sys.argv
+    if "--refresh" in sys.argv:
+        version = sys.argv[sys.argv.index("--refresh") + 1] if sys.argv.index("--refresh") + 1 < len(sys.argv) else ""
+        if not version or refreshed(version):
+            print(json.dumps({"status": "already", "changed": [], "notes": []}))
+            return 0
+        try:
+            hooked = BEGIN in config_path().read_text()
+        except OSError:
+            hooked = False
+        if not hooked:
+            remember(version)
+            print(json.dumps({"status": "skipped", "changed": [], "notes": ["no Sylenara block to bring up to date"]}))
+            return 0
+        rc = setup(check=False, shell_dir=HERE.parent)
+        if rc == 0:
+            remember(version)
+        return rc
     shell_dir = HERE.parent
     if "--shell-dir" in sys.argv:
         shell_dir = Path(sys.argv[sys.argv.index("--shell-dir") + 1])
+    return setup("--check" in sys.argv, shell_dir)
+
+
+def setup(check: bool, shell_dir: Path) -> int:
     path = config_path()
     existed = path.is_file()
     if existed:
