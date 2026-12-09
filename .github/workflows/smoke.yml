@@ -1,6 +1,6 @@
 name: Starts
 
-# The shell starts inside a headless Hyprland on a current Arch, with the packages it depends on, and its log has no
+# The shell starts inside a headless compositor on a current Arch, with the packages it depends on, and its log has no
 # QML errors. A broken import, a typo in a binding or a missing file fails here instead of on someone's desktop.
 on:
   pull_request:
@@ -45,25 +45,22 @@ jobs:
           cmake --build build
           cmake --install build
 
-      - name: Start it in a headless Hyprland
+      - name: Start it in a headless compositor
+        # Hyprland needs a GPU even headless (the runners have none): sway with the pixman renderer has the layer-shell
+        # the shell's windows use. What talks to Hyprland fails there; QML that does not load fails the same anywhere.
         run: |
+          pacman -S --noconfirm --needed sway
           useradd -m tester
-          home=/home/tester
-          mkdir -p "$home/.config/hypr" /tmp/run && chown -R tester: "$home" /tmp/run && chmod 700 /tmp/run
-          cat > "$home/.config/hypr/hyprland.lua" <<LUA
-          hl.config({ misc = { disable_hyprland_logo = true } })
-          hl.on("hyprland.start", function()
-            hl.exec_cmd("qs -p $GITHUB_WORKSPACE/shell.qml > /tmp/run/shell.log 2>&1")
-          end)
-          LUA
-          chown tester: "$home/.config/hypr/hyprland.lua"
+          mkdir -p /tmp/run && chown tester: /tmp/run && chmod 700 /tmp/run
+          printf 'exec qs -p %s/shell.qml > /tmp/run/shell.log 2>&1\n' "$GITHUB_WORKSPACE" > /tmp/run/sway.conf
           chmod -R a+rX "$GITHUB_WORKSPACE"
-          sudo -u tester env HOME="$home" XDG_RUNTIME_DIR=/tmp/run HYPRLAND_HEADLESS_ONLY=1 LIBGL_ALWAYS_SOFTWARE=1 \
-            timeout 60 Hyprland > /tmp/run/hyprland.log 2>&1 || true
-          echo "::group::Hyprland"; tail -50 /tmp/run/hyprland.log; echo "::endgroup::"
+          sudo -u tester env HOME=/home/tester XDG_RUNTIME_DIR=/tmp/run WLR_BACKENDS=headless WLR_RENDERER=pixman \
+            WLR_LIBINPUT_NO_DEVICES=1 timeout 45 sway -c /tmp/run/sway.conf > /tmp/run/sway.log 2>&1 || true
+          echo "::group::sway"; tail -30 /tmp/run/sway.log; echo "::endgroup::"
           echo "::group::Shell"; cat /tmp/run/shell.log || true; echo "::endgroup::"
-          test -s /tmp/run/shell.log
           grep -q "Configuration Loaded" /tmp/run/shell.log
-          if grep -E "ERROR|ReferenceError|TypeError|is not a type|is not installed|Cannot assign|Unable to assign" /tmp/run/shell.log; then
+          # Errors in the shell's own QML (a file of this checkout in the message)
+          if grep -E "(ERROR|WARN).*@?(shell\.qml|modules/|services/|components/|utils/|config/)" /tmp/run/shell.log \
+              | grep -E "is not a type|is not installed|unavailable|ReferenceError|TypeError|Cannot assign|Unable to assign|Failed to load|SyntaxError|Expected token"; then
             echo "::error::QML errors while the shell started"; exit 1
           fi
