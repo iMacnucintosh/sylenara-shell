@@ -45,6 +45,11 @@ CustomMouseArea {
         return x > Math.min(width - Config.border.minThickness, bar.implicitWidth + panel.x) && withinPanelHeight(panel, x, y);
     }
 
+    // Over a toast, the corners that open the side panel do not: reaching for its buttons opened the panel on top
+    function overToast(x: real, y: real): bool {
+        return panels.toasts.height > 0 && inRightPanel(panels.toasts, x, y);
+    }
+
     function inTopPanel(panel: Item, x: real, y: real, isCorner = false): bool {
         const panelHeight = panel.height * (1 - (panel.offsetScale ?? 0)); // qmllint disable missing-property
         return y < Math.max(Config.border.minThickness, Config.border.thickness + panelHeight) + (isCorner ? Config.border.rounding : 0) && withinPanelWidth(panel, x, y);
@@ -147,7 +152,7 @@ CustomMouseArea {
             // Show sidebar on hover (top-right corner, bounded by notification panel height)
             if (Config.sidebar.showOnHover && Config.sidebar.enabled) {
                 const sidebarTriggerY = Math.max(Config.sidebar.minHoverThreshold, panels.notifications.y + panels.notifications.height + borderThickness);
-                const showSidebarHover = x > Math.min(width - Config.border.minThickness, bar.implicitWidth + panels.sidebar.x) && y <= sidebarTriggerY;
+                const showSidebarHover = !overToast(x, y) && x > Math.min(width - Config.border.minThickness, bar.implicitWidth + panels.sidebar.x) && y <= sidebarTriggerY;
                 if (showSidebarHover && !screenState.sidebar)
                     screenState.sidebar = true;
             }
@@ -192,7 +197,7 @@ CustomMouseArea {
             // Show/hide sidebar on hover
             if (Config.sidebar.showOnHover && Config.sidebar.enabled && !pressed) {
                 const sidebarTriggerY = Math.max(Config.sidebar.minHoverThreshold, panels.notifications.y + panels.notifications.height + borderThickness);
-                const showSidebarHover = x > Math.min(width - Config.border.minThickness, bar.implicitWidth + panels.sidebar.x) && y <= sidebarTriggerY;
+                const showSidebarHover = !overToast(x, y) && x > Math.min(width - Config.border.minThickness, bar.implicitWidth + panels.sidebar.x) && y <= sidebarTriggerY;
                 if (showSidebarHover && !screenState.sidebar) {
                     screenState.sidebar = true;
                 } else if (!sidebarShortcutActive) {
@@ -250,7 +255,7 @@ CustomMouseArea {
 
         // Top-right and bottom-right corners open the notifications sidebar (not utilities-only).
         // Utilities remain available via Super+U.
-        const showNotifsCorner = inBottomPanel(panels.utilities, x, y, true) || inTopPanel(panels.utilities, x, y, true);
+        const showNotifsCorner = !overToast(x, y) && (inBottomPanel(panels.utilities, x, y, true) || inTopPanel(panels.utilities, x, y, true));
         // OSD / notifications dock beside the sidebar — count them as still "over" the panel
         // (notifications matter when entering from the top-right corner)
         const overNotifsPanel = inRightPanel(panels.sidebar, x, y) || inRightPanel(panels.utilities, x, y) || inRightPanel(panels.osdWrapper, x, y) || inRightPanel(panels.notifications, x, y);

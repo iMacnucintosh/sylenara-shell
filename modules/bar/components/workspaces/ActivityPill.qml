@@ -200,9 +200,10 @@ ClipRect {
                     const ws = (wsList.itemAt(event.x, event.y) as Workspace)?.ws;
                     if (!ws)
                         return;
-                    if (Activities.activeDesktop !== ws)
+                    if (Activities.activeDesktop !== ws) {
                         Activities.focusWorkspace(ws);
-                    else
+                        Tips.offer("barDesktop");
+                    } else
                         Hypr.toggleShowDesktop();
                 }
             }

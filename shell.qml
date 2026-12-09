@@ -42,6 +42,7 @@ ShellRoot {
         Welcome;
         KittySetup;
         HyprlandSetup;
+        Tips; // its IPC, and it watches the clipboard closing
         BluetoothConnect; // watches for devices connecting (its toast)
         // Weather: first Dash/Weather UI calls Weather.reload() — skip boot network hit
 

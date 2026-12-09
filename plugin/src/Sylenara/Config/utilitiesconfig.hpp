@@ -30,6 +30,8 @@ class UtilitiesToasts : public settings::ObjectNode {
     CONFIG_PROPERTY(bool, vpnChanged, true)
     CONFIG_PROPERTY(bool, updatesAvailable, true)
     CONFIG_PROPERTY(bool, nowPlaying, false)
+    // Tips about what does not show by itself, once each (services/Tips.qml)
+    CONFIG_PROPERTY(bool, tips, true)
 };
 
 class UtilitiesVpnProvider : public settings::ObjectNode {

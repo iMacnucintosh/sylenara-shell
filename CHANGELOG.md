@@ -2,6 +2,10 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
+## Sin publicar
+
+- **Consejos:** de vez en cuando, justo después de usar algo, un aviso con una pista sobre lo que no se ve a simple vista (arrastrar ventanas en la vista de actividades, las cuentas del lanzador, ver el escritorio desde la barra, los atajos del portapapeles…). Cada uno sale una sola vez, como mucho uno cada 15 minutos; «No mostrar más consejos» o el interruptor de Ajustes → Notificaciones los apaga.
+
 ## 0.14.0 (2026-12-09)
 
 - **Sin bordes de ventana:** Sylenara quita el borde que Hyprland pone por defecto a las ventanas, al instalar y también al actualizar (la shell pone al día su bloque de `hyprland.lua` la primera vez que arranca con la versión nueva). Un grosor elegido por ti se respeta, y una configuración conectada a mano, sin el bloque de Sylenara, no se toca.
