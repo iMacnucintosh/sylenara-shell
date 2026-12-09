@@ -1,0 +1,68 @@
+name: Starts
+
+# The shell starts inside a headless compositor on a current Arch, with the packages it depends on, and its log has no
+# QML errors. A broken import, a typo in a binding or a missing file fails here instead of on someone's desktop.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    timeout-minutes: 60
+    steps:
+      - name: Tools and Sylenara's repository
+        run: |
+          pacman -Syu --noconfirm --needed git python
+          pacman-key --init
+          curl -fsSL https://raw.githubusercontent.com/iMacnucintosh/sylenara-packages/main/sylenara.gpg -o /tmp/sylenara.gpg
+          pacman-key --add /tmp/sylenara.gpg
+          pacman-key --lsign-key D99127AC7375512EF97E86982CBF92E205BD0DC9
+          printf '\n[sylenara]\nSigLevel = Required\nServer = https://github.com/iMacnucintosh/sylenara-packages/releases/download/x86_64\n' >> /etc/pacman.conf
+          pacman -Sy
+
+      - uses: actions/checkout@v7
+        with:
+          # The version comes from the last v0.* tag (git describe)
+          fetch-depth: 0
+
+      - name: Dependencies (from the PKGBUILD, without the apps)
+        run: |
+          source packaging/PKGBUILD
+          deps=()
+          for d in "${depends[@]}"; do
+            case "$d" in sylenara-cli-git|things-git|seeker-git|kitty) ;; *) deps+=("$d") ;; esac
+          done
+          pacman -S --noconfirm --needed "${deps[@]}" "${makedepends[@]}" mesa
+
+      - name: Build and install the plugin
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DENABLE_MODULES=plugin
+          cmake --build build
+          cmake --install build
+
+      - name: Start it in a headless compositor
+        # Hyprland needs a GPU even headless (the runners have none): sway with the pixman renderer has the layer-shell
+        # the shell's windows use. What talks to Hyprland fails there; QML that does not load fails the same anywhere.
+        run: |
+          pacman -S --noconfirm --needed sway
+          # Its binary carries file capabilities the container does not allow: a copy has none
+          install -m755 /usr/bin/sway /usr/local/bin/sway-plain
+          useradd -m tester
+          mkdir -p /tmp/run && chown tester: /tmp/run && chmod 700 /tmp/run
+          printf 'exec qs -p %s/shell.qml > /tmp/run/shell.log 2>&1\n' "$GITHUB_WORKSPACE" > /tmp/run/sway.conf
+          chmod -R a+rX "$GITHUB_WORKSPACE"
+          sudo -u tester env HOME=/home/tester XDG_RUNTIME_DIR=/tmp/run WLR_BACKENDS=headless WLR_RENDERER=pixman \
+            WLR_LIBINPUT_NO_DEVICES=1 timeout 45 sway-plain -c /tmp/run/sway.conf > /tmp/run/sway.log 2>&1 || true
+          echo "::group::sway"; tail -30 /tmp/run/sway.log; echo "::endgroup::"
+          echo "::group::Shell"; cat /tmp/run/shell.log || true; echo "::endgroup::"
+          grep -q "Configuration Loaded" /tmp/run/shell.log
+          # Errors in the shell's own QML (a file of this checkout in the message)
+          if grep -E "(ERROR|WARN).*@?(shell\.qml|modules/|services/|components/|utils/|config/)" /tmp/run/shell.log \
+              | grep -E "is not a type|is not installed|unavailable|ReferenceError|TypeError|Cannot assign|Unable to assign|Failed to load|SyntaxError|Expected token"; then
+            echo "::error::QML errors while the shell started"; exit 1
+          fi
