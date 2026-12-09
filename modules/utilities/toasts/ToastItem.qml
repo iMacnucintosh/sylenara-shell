@@ -63,141 +63,151 @@ StyledRect {
         return Colours.tPalette.m3surfaceContainer;
     }
 
-    RowLayout {
+    ColumnLayout {
         id: layout
 
         anchors.fill: parent
         anchors.margins: Tokens.padding.small
         anchors.leftMargin: Tokens.padding.medium
         anchors.rightMargin: Tokens.padding.medium
-        spacing: Tokens.spacing.medium
+        spacing: Tokens.spacing.small
 
-        // Now playing: same rotating cookie CoverArt as dashboard media (no progress arc —
-        // the toast only appears at track start).
-        CoverArt {
-            visible: root.hasImage
-            implicitWidth: visible ? 88 : 0
-            implicitHeight: visible ? 88 : 0
-            Layout.preferredWidth: implicitWidth
-            Layout.preferredHeight: implicitHeight
-            Layout.alignment: Qt.AlignVCenter
-            source: root.modelData?.image ?? ""
-            shapeType: root.coverShape
-        }
-
-        StyledRect {
-            id: glyph
-
-            // icon "sylenara": the animated Sylenara orb instead of a symbol (news of Sylenara itself)
-            readonly property bool orb: root.modelData?.icon === "sylenara"
-
-            visible: !root.hasImage
-            radius: Tokens.rounding.large
-            color: {
-                if (orb)
-                    return "transparent";
-                if (root.modelData?.type === Toast.Success)
-                    return Colours.palette.m3success;
-                if (root.modelData?.type === Toast.Warning)
-                    return Colours.palette.m3secondaryContainer;
-                if (root.modelData?.type === Toast.Error)
-                    return Colours.palette.m3error;
-                return Colours.palette.m3surfaceContainerHigh;
-            }
-
-            implicitWidth: visible ? implicitHeight : 0
-            implicitHeight: visible ? icon.implicitHeight + Tokens.padding.large : 0
-            Layout.preferredWidth: implicitWidth
-            Layout.preferredHeight: implicitHeight
-            Layout.alignment: Qt.AlignVCenter
-
-            Loader {
-                anchors.centerIn: parent
-                active: glyph.orb
-
-                sourceComponent: SylenaraOrb {
-                    orbSize: Math.round(glyph.implicitHeight / 1.55)
-                }
-            }
-
-            MaterialIcon {
-                id: icon
-
-                anchors.centerIn: parent
-                opacity: glyph.orb ? 0 : 1
-                text: glyph.orb ? "circle" : (root.modelData?.icon ?? "")
-                color: {
-                    if (root.modelData?.type === Toast.Success)
-                        return Colours.palette.m3onSuccess;
-                    if (root.modelData?.type === Toast.Warning)
-                        return Colours.palette.m3onSecondaryContainer;
-                    if (root.modelData?.type === Toast.Error)
-                        return Colours.palette.m3onError;
-                    return Colours.palette.m3onSurfaceVariant;
-                }
-                fontStyle: Tokens.font.icon.builders.large.scale(1.2).build()
-            }
-        }
-
-        ColumnLayout {
+        RowLayout {
             Layout.fillWidth: true
-            spacing: 0
+            spacing: Tokens.spacing.medium
 
-            StyledText {
-                Layout.fillWidth: true
-                text: Tr.trMarked(root.modelData?.title ?? "")
-                color: {
-                    if (root.modelData?.type === Toast.Success)
-                        return Colours.palette.m3onSuccessContainer;
-                    if (root.modelData?.type === Toast.Warning)
-                        return Colours.palette.m3onSecondary;
-                    if (root.modelData?.type === Toast.Error)
-                        return Colours.palette.m3onErrorContainer;
-                    return Colours.palette.m3onSurface;
-                }
-                font: Tokens.font.title.small
-                elide: Text.ElideRight
+            // Now playing: same rotating cookie CoverArt as dashboard media (no progress arc —
+            // the toast only appears at track start).
+            CoverArt {
+                visible: root.hasImage
+                implicitWidth: visible ? 88 : 0
+                implicitHeight: visible ? 88 : 0
+                Layout.preferredWidth: implicitWidth
+                Layout.preferredHeight: implicitHeight
+                Layout.alignment: Qt.AlignVCenter
+                source: root.modelData?.image ?? ""
+                shapeType: root.coverShape
             }
 
-            StyledText {
-                Layout.fillWidth: true
-                textFormat: Text.StyledText
-                text: Tr.trMarked(root.modelData?.message ?? "")
+            StyledRect {
+                id: glyph
+
+                // icon "sylenara": the animated Sylenara orb instead of a symbol (news of Sylenara itself)
+                readonly property bool orb: root.modelData?.icon === "sylenara"
+
+                visible: !root.hasImage
+                radius: Tokens.rounding.large
                 color: {
+                    if (orb)
+                        return "transparent";
                     if (root.modelData?.type === Toast.Success)
-                        return Colours.palette.m3onSuccessContainer;
+                        return Colours.palette.m3success;
                     if (root.modelData?.type === Toast.Warning)
-                        return Colours.palette.m3onSecondary;
+                        return Colours.palette.m3secondaryContainer;
                     if (root.modelData?.type === Toast.Error)
-                        return Colours.palette.m3onErrorContainer;
-                    return Colours.palette.m3onSurface;
-                }
-                opacity: 0.8
-                wrapMode: Text.WordWrap
-            }
-
-            // Actions ("Restart now", "Later"…): the last one is the main one
-            RowLayout {
-                Layout.fillWidth: true
-                Layout.topMargin: Tokens.spacing.small
-                visible: (root.modelData?.actions.length ?? 0) > 0
-                spacing: Tokens.spacing.small
-
-                Item {
-                    Layout.fillWidth: true
+                        return Colours.palette.m3error;
+                    return Colours.palette.m3surfaceContainerHigh;
                 }
 
-                Repeater {
-                    model: root.modelData?.actions ?? []
+                implicitWidth: visible ? implicitHeight : 0
+                implicitHeight: visible ? icon.implicitHeight + Tokens.padding.large : 0
+                Layout.preferredWidth: implicitWidth
+                Layout.preferredHeight: implicitHeight
+                Layout.alignment: Qt.AlignVCenter
 
-                    TextButton {
-                        required property string modelData
-                        required property int index
+                Loader {
+                    anchors.centerIn: parent
+                    active: glyph.orb
 
-                        text: Tr.trMarked(modelData)
-                        type: index === (root.modelData?.actions.length ?? 0) - 1 ? ButtonBase.Filled : ButtonBase.Text
-                        onClicked: root.modelData?.trigger(index)
+                    sourceComponent: SylenaraOrb {
+                        orbSize: Math.round(glyph.implicitHeight / 1.55)
                     }
+                }
+
+                MaterialIcon {
+                    id: icon
+
+                    anchors.centerIn: parent
+                    opacity: glyph.orb ? 0 : 1
+                    text: glyph.orb ? "circle" : (root.modelData?.icon ?? "")
+                    color: {
+                        if (root.modelData?.type === Toast.Success)
+                            return Colours.palette.m3onSuccess;
+                        if (root.modelData?.type === Toast.Warning)
+                            return Colours.palette.m3onSecondaryContainer;
+                        if (root.modelData?.type === Toast.Error)
+                            return Colours.palette.m3onError;
+                        return Colours.palette.m3onSurfaceVariant;
+                    }
+                    fontStyle: Tokens.font.icon.builders.large.scale(1.2).build()
+                }
+            }
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 0
+
+                StyledText {
+                    Layout.fillWidth: true
+                    text: Tr.trMarked(root.modelData?.title ?? "")
+                    color: {
+                        if (root.modelData?.type === Toast.Success)
+                            return Colours.palette.m3onSuccessContainer;
+                        if (root.modelData?.type === Toast.Warning)
+                            return Colours.palette.m3onSecondary;
+                        if (root.modelData?.type === Toast.Error)
+                            return Colours.palette.m3onErrorContainer;
+                        return Colours.palette.m3onSurface;
+                    }
+                    font: Tokens.font.title.small
+                    // A long title (a tip's) goes on to a second line rather than being cut
+                    wrapMode: Text.WordWrap
+                    maximumLineCount: 2
+                    elide: Text.ElideRight
+                }
+
+                StyledText {
+                    Layout.fillWidth: true
+                    textFormat: Text.StyledText
+                    text: Tr.trMarked(root.modelData?.message ?? "")
+                    color: {
+                        if (root.modelData?.type === Toast.Success)
+                            return Colours.palette.m3onSuccessContainer;
+                        if (root.modelData?.type === Toast.Warning)
+                            return Colours.palette.m3onSecondary;
+                        if (root.modelData?.type === Toast.Error)
+                            return Colours.palette.m3onErrorContainer;
+                        return Colours.palette.m3onSurface;
+                    }
+                    opacity: 0.8
+                    wrapMode: Text.WordWrap
+                }
+            }
+        }
+
+        // Actions ("Restart now", "Later"…): the last one is the main one, on the right. Under the whole toast (the
+        // icon's column too), so two fit in one line; a Flow, so more than fit go on to a second line instead of
+        // pushing the toast out of its panel
+        Flow {
+            Layout.fillWidth: true
+            Layout.minimumWidth: 0
+            visible: (root.modelData?.actions.length ?? 0) > 0
+            spacing: Tokens.spacing.small
+            layoutDirection: Qt.RightToLeft
+
+            Repeater {
+                // Right to left: the main (last) action first
+                model: (root.modelData?.actions ?? []).slice().reverse()
+
+                TextButton {
+                    required property string modelData
+                    required property int index
+
+                    readonly property int action: (root.modelData?.actions.length ?? 0) - 1 - index
+
+                    text: Tr.trMarked(modelData)
+                    type: index === 0 ? ButtonBase.Filled : ButtonBase.Text
+                    onClicked: root.modelData?.trigger(action)
                 }
             }
         }
