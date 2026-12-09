@@ -429,12 +429,13 @@ class Repository(unittest.TestCase):
         import tempfile
 
         steps = inst.repo_steps()
-        self.assertEqual(steps[2].args, ["pacman-key", "--lsign-key", inst.REPO_KEY])
+        self.assertEqual(steps[1].args, ["pacman-key", "--init"])  # a keyring never set up cannot sign the key
+        self.assertEqual(steps[3].args, ["pacman-key", "--lsign-key", inst.REPO_KEY])
         self.assertIn("BEGIN PGP PUBLIC KEY BLOCK", steps[0].args[1])
         with tempfile.TemporaryDirectory() as d:
             conf = Path(d) / "pacman.conf"
             conf.write_text("[core]\nInclude = /etc/pacman.d/mirrorlist\n")
-            cmd = [*steps[3].args[:4], str(conf), steps[3].args[5]]
+            cmd = [*steps[4].args[:4], str(conf), steps[4].args[5]]
             for _ in range(2):
                 subprocess.run(cmd, check=True)
             text = conf.read_text()

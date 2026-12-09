@@ -362,7 +362,10 @@ def installed_shell_dir() -> Path:
 def repo_steps() -> list[Step]:
     """Trust the repository's key (only for it: a local signature) and add it at the end of pacman.conf."""
     section = f"\n[{REPO_NAME}]\nSigLevel = Required\nServer = {REPO_SERVER}\n"
+    # --init first: signing our key locally needs pacman's own key, which a system whose keyring was never set up
+    # (a container, some minimal installs) lacks; where it exists, --init changes nothing
     return [Step("write-root", [REPO_KEY_FILE, REPO_KEY_ARMOR]),
+            Step("root", ["pacman-key", "--init"]),
             Step("root", ["pacman-key", "--add", REPO_KEY_FILE]),
             Step("root", ["pacman-key", "--lsign-key", REPO_KEY]),
             Step("root", ["sh", "-c", f'grep -q "^\\[{REPO_NAME}\\]" "$1" || printf "%s" "$2" >> "$1"', "_",
