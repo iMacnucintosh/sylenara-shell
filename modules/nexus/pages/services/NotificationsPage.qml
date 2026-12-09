@@ -215,10 +215,17 @@ PageBase {
         }
 
         ToggleRow {
-            last: true
             text: Tr.tr("Now playing")
             checked: GlobalConfig.utilities.toasts.nowPlaying
             onToggled: GlobalConfig.utilities.toasts.nowPlaying = checked
+        }
+
+        ToggleRow {
+            last: true
+            text: Tr.tr("Tips")
+            subtext: Tr.tr("Now and then, once each, a hint about something that does not show by itself")
+            checked: GlobalConfig.utilities.toasts.tips
+            onToggled: GlobalConfig.utilities.toasts.tips = checked
         }
     }
 }

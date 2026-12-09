@@ -52,8 +52,10 @@ Scope {
         target: Activities
 
         function onOverviewOpenChanged(): void {
-            if (!Activities.overviewOpen)
+            if (!Activities.overviewOpen) {
+                Tips.offer("overviewClosed");
                 return;
+            }
             root.focusedName = Hypr.focusedMonitor?.name ?? Screens.screens[0]?.name ?? "";
             // Close competing drawers on the active screen
             const st = ShellState.forActive();

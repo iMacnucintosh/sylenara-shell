@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 14:46+0100\n"
+"POT-Creation-Date: 2026-12-09 17:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3716,6 +3716,14 @@ msgstr ""
 msgid "Now playing"
 msgstr ""
 
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Tips"
+msgstr ""
+
+#: modules/nexus/pages/services/NotificationsPage.qml
+msgid "Now and then, once each, a hint about something that does not show by itself"
+msgstr ""
+
 #: modules/nexus/pages/ShellPage.qml
 #: plugin/src/Sylenara/Config/activitiesconfig.hpp
 msgid "Home"
@@ -5866,6 +5874,62 @@ msgstr ""
 
 #: services/Timers.qml
 msgid "Time's up"
+msgstr ""
+
+#: services/Tips.qml
+msgid "Move windows by dragging them"
+msgstr ""
+
+#: services/Tips.qml
+msgid "In the activities view you can drag a window onto another desktop, also one of another activity."
+msgstr ""
+
+#: services/Tips.qml
+msgid "The launcher does sums and commands"
+msgstr ""
+
+#: services/Tips.qml
+msgid "Type 3*3 to see the result, or a word such as «lock» or «dark» to find its command."
+msgstr ""
+
+#: services/Tips.qml
+msgid "The launcher, from the bottom edge"
+msgstr ""
+
+#: services/Tips.qml
+msgid "Rest the pointer on the bottom edge of the screen and the launcher comes up; it goes away when the pointer leaves."
+msgstr ""
+
+#: services/Tips.qml
+msgid "See your desktop"
+msgstr ""
+
+#: services/Tips.qml
+msgid "Click the desktop you are on in the bar and its windows slide away; click again and they come back."
+msgstr ""
+
+#: services/Tips.qml
+msgid "Window previews"
+msgstr ""
+
+#: services/Tips.qml
+msgid "Rest the pointer on an app's icon in the bar to see its window."
+msgstr ""
+
+#: services/Tips.qml
+msgid "Clipboard shortcuts"
+msgstr ""
+
+#: services/Tips.qml
+msgid "Tab switches between history and favourites, and Ctrl+D deletes the chosen entry."
+msgstr ""
+
+#: services/Tips.qml
+msgid "No more tips"
+msgstr ""
+
+#: services/Tips.qml
+msgid "Got it"
 msgstr ""
 
 #: services/Updates.qml

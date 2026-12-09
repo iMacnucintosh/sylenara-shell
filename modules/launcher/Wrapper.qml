@@ -5,6 +5,7 @@ import Quickshell
 import Sylenara.Config
 import qs.components
 import qs.modules.launcher.services
+import qs.services
 
 Item {
     id: root
@@ -25,9 +26,10 @@ Item {
     property real offsetScale: shouldBeActive ? 0 : 1
 
     onShouldBeActiveChanged: {
-        if (shouldBeActive)
+        if (shouldBeActive) {
             implicitHeight = Qt.binding(() => content.implicitHeight);
-        else
+            Tips.offer("launcherOpened");
+        } else
             implicitHeight = implicitHeight; // Break binding during close anim
     }
 

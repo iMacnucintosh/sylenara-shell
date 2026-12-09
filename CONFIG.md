@@ -705,6 +705,7 @@ For example, to automatically hide the bar on the monitor named `DP-1`:
             "kbLayoutChanged": true,
             "vpnChanged": true,
             "nowPlaying": false,
+            "tips": true,
             "position": "top",
             "updatesAvailable": true
         },
