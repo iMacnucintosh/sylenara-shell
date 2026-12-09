@@ -2,7 +2,7 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
-## Sin publicar
+## 0.14.0 (2026-12-09)
 
 - **Sin bordes de ventana:** Sylenara quita el borde que Hyprland pone por defecto a las ventanas, al instalar y también al actualizar (la shell pone al día su bloque de `hyprland.lua` la primera vez que arranca con la versión nueva). Un grosor elegido por ti se respeta, y una configuración conectada a mano, sin el bloque de Sylenara, no se toca.
 - **Portapapeles:** con las flechas vuelve a salir la vista previa de la entrada elegida, y `Ctrl+D` (o `Supr` al final de la búsqueda) la borra. Esos atajos no llegaban a funcionar.
