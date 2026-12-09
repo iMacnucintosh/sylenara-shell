@@ -25,6 +25,9 @@ jobs:
           pacman -Sy
 
       - uses: actions/checkout@v7
+        with:
+          # The version comes from the last v0.* tag (git describe)
+          fetch-depth: 0
 
       - name: Dependencies (from the PKGBUILD, without the apps)
         run: |
@@ -37,6 +40,7 @@ jobs:
 
       - name: Build and install the plugin
         run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -DENABLE_MODULES=plugin
           cmake --build build
           cmake --install build
