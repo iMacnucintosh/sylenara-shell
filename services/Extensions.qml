@@ -8,6 +8,7 @@ import Sylenara
 import Sylenara.Config
 import Sylenara.I18n
 import qs.components
+import qs.components.misc
 import qs.utils
 
 // Extension loader (docs/PLAN-MODULAR.md §5). Finds the extension folders, knows which are enabled
@@ -145,6 +146,67 @@ Singleton {
                 });
         }
         return out;
+    }
+
+    // Actions of the loaded extensions (manifest `contributes.actions`: [{ id, name, description, icon,
+    // launcher, defaultBind }]): each one can be a launcher command (unless `launcher` is false) and gets a
+    // shortcut in Settings → Shortcuts (`defaultBind` only when nothing else uses those keys). Both run the
+    // service's action(id). [{ key, extId, extName, id, name, description, icon, launcher, defaultBind, shortcut }]
+    readonly property var actions: {
+        const out = [];
+        for (const e of loaded) {
+            if (!e.service || e.error || !root.validId(e.id))
+                continue;
+            for (const a of (e.manifest.contributes?.actions ?? [])) {
+                if (!a || !root.validId(a.id) || !a.name)
+                    continue;
+                out.push({
+                    key: `${e.id}/${a.id}`,
+                    extId: e.id,
+                    extName: e.manifest.name ?? e.id,
+                    id: a.id,
+                    name: a.name,
+                    description: a.description ?? "",
+                    icon: a.icon ?? e.manifest.icon ?? "extension",
+                    launcher: a.launcher !== false,
+                    defaultBind: typeof a.defaultBind === "string" ? a.defaultBind : "",
+                    // The name of its global shortcut (Hyprland: sylenara:<shortcut>)
+                    shortcut: `ext-${e.id}-${a.id}`
+                });
+            }
+        }
+        return out;
+    }
+
+    // Ids that go into shortcut names and keybinds.json: letters, digits, "-" and "_"
+    function validId(id: var): bool {
+        return typeof id === "string" && /^[A-Za-z0-9_-]+$/.test(id);
+    }
+
+    // Run an action of an extension (launcher, shortcut, IPC): false when it is not there
+    function runAction(extId: string, id: string): bool {
+        if (!root.actions.some(a => a.extId === extId && a.id === id))
+            return false;
+        const svc = root.service(extId);
+        if (typeof svc?.action !== "function") {
+            console.warn(`Extensions: ${extId} declares actions but its service has no action(id)`);
+            return false;
+        }
+        try {
+            svc.action(id);
+        } catch (e) {
+            console.warn(`Extensions: ${extId}/${id}: ${e}`);
+            return false;
+        }
+        return true;
+    }
+
+    // The same after `delay` ms: from the launcher, which has to be gone first (an action that captures the
+    // screen would catch it)
+    function runActionLater(extId: string, id: string, delay: int): void {
+        actionTimer.pending = [extId, id];
+        actionTimer.interval = Math.max(1, delay);
+        actionTimer.restart();
     }
 
     // Widgets of the loaded extensions, ready to place: [{ id, ext, component }]
@@ -392,6 +454,29 @@ Singleton {
     }
     onEnabledIdsChanged: sync()
 
+    Timer {
+        id: actionTimer
+
+        property var pending: []
+
+        onTriggered: root.runAction(pending[0], pending[1])
+    }
+
+    // One global shortcut per action; the keys are bound in sylenara-binds.lua (services/Keybinds.qml)
+    Instantiator {
+        model: root.actions
+
+        // qmllint disable unresolved-type
+        CustomShortcut {
+            // qmllint enable unresolved-type
+            required property var modelData
+
+            name: modelData.shortcut
+            description: modelData.name
+            onPressed: root.runAction(modelData.extId, modelData.id)
+        }
+    }
+
     Component {
         id: configComp
 
@@ -540,6 +625,11 @@ Singleton {
             } catch (e) {
                 return `error: ${e}`;
             }
+        }
+
+        // Run an action an extension declares (contributes.actions), as its shortcut would
+        function action(id: string, action: string): string {
+            return root.runAction(id, action) ? "ok" : "error: no such action";
         }
 
         function status(): string {

@@ -2,7 +2,8 @@
 """Writes the translatable strings of every extension manifest as Tr.tr() calls, for xgettext.
 
 Manifests are JSON, which xgettext cannot read. The base translates these fields at runtime with
-Tr.tr(<manifest value>) (ExtensionCard, DashWidgets, the dashboard tabs, the VPN provider types), so
+Tr.tr(<manifest value>) (ExtensionCard, DashWidgets, the dashboard tabs, the VPN provider types, the
+actions in the launcher and the shortcuts page), so
 they must reach raw.pot like any literal. Usage: manifest-strings.py <out_dir> <extensions_dir>...
 One file per manifest, at <out_dir>/<id>/manifest.json.js (that path is the location in the .pot).
 """
@@ -11,7 +12,12 @@ import pathlib
 import sys
 
 TOP = ("name", "description", "offNote")
-LISTS = {"widgets": ("title", "subtext", "offNote"), "dashboardTabs": ("text",), "statusIcons": ("title",)}
+LISTS = {
+    "widgets": ("title", "subtext", "offNote"),
+    "dashboardTabs": ("text",),
+    "statusIcons": ("title",),
+    "actions": ("name", "description"),
+}
 
 
 def strings(m: dict) -> list[str]:

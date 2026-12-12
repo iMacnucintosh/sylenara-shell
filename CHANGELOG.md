@@ -2,6 +2,10 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
+## Sin publicar
+
+- **Extensiones con comandos y atajos:** una extensión puede añadir comandos al lanzador y atajos de teclado propios, que salen en Ajustes → Atajos con su nombre y se cambian como los demás. Un atajo que sugiere la extensión solo se pone si esas teclas están libres. También puede pedir una zona de la pantalla con el mismo selector de las capturas, o la pantalla entera, sin que se abra la vista previa. Es lo que necesitará la extensión de traducir lo que hay en pantalla.
+
 ## 0.16.0 (2026-12-09)
 
 - **Seeker 0.7.0:** los servidores de red a los que te conectas se quedan en Dispositivos como recientes (un clic vuelve a conectar, la × los olvida), y uno que deja de responder se desconecta solo en vez de colgar lo que lo abra. Además, Seeker ya arranca aunque no tenga la shell instalada.
