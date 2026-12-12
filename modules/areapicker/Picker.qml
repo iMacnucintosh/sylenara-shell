@@ -84,7 +84,17 @@ MouseArea {
     function save(): void {
         const tmpfile = Qt.resolvedUrl(`/tmp/sylenara-picker-${Quickshell.processId}-${Date.now()}.png`);
         CUtils.saveItem(screencopy, tmpfile, Qt.rect(Math.ceil(rsx), Math.ceil(rsy), Math.floor(sw), Math.floor(sh)), path => {
-            if (root.loader.clipboardOnly) {
+            if (root.loader.forCapture) {
+                // Asked by ScreenCapture.pickRegion (an extension): the file and where it was taken, no preview
+                ScreenCapture._deliver({
+                    path: path,
+                    screen: root.screen,
+                    x: Math.ceil(root.rsx),
+                    y: Math.ceil(root.rsy),
+                    width: Math.floor(root.sw),
+                    height: Math.floor(root.sh)
+                });
+            } else if (root.loader.clipboardOnly) {
                 // Clipboard only — no notification (user preference).
                 // Path via argv ($1), never interpolated into the shell string.
                 Quickshell.execDetached(["sh", "-c", `wl-copy --type image/png < \"$1\"`, "_", path]);

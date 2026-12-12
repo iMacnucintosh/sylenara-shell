@@ -234,7 +234,7 @@ PageBase {
             }
 
             Repeater {
-                model: ["windows", "workspaces", "activities", "apps", "shell", "notifications", "media", "system", "capture"]
+                model: Keybinds.categories
 
                 ColumnLayout {
                     id: section
@@ -249,7 +249,7 @@ PageBase {
 
                     SectionHeader {
                         first: false
-                        text: Keybinds.categoryLabels[section.modelData]()
+                        text: Keybinds.categoryLabel(section.modelData)
                     }
 
                     Repeater {

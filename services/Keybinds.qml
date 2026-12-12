@@ -15,7 +15,8 @@ Singleton {
     property var overrides: ({})
     property string conflictWarning
 
-    readonly property list<var> catalog: [
+    // The shell's own actions; `catalog` adds those of the loaded extensions
+    readonly property list<var> builtinCatalog: [
         // --- Window manager: windows ---
         {
             id: "closeWindow",
@@ -731,6 +732,57 @@ Singleton {
         }
     ]
 
+    // Actions of the loaded extensions (Extensions.actions), as catalog entries: id "ext.<extension>.<action>", one
+    // category per extension. Their suggested keys only when no shortcut of the shell nor an earlier extension
+    // action has them (a new extension never takes keys away).
+    readonly property var extensionCatalog: {
+        const used = new Set();
+        for (const a of root.builtinCatalog)
+            used.add(root.normalizeBind(a.id in root.overrides ? root.overrides[a.id] : a.defaultBind));
+        const out = [];
+        for (const a of Extensions.actions) {
+            const id = `ext.${a.extId}.${a.id}`;
+            const suggested = root.normalizeBind(a.defaultBind);
+            const free = suggested && !used.has(suggested);
+            const bind = id in root.overrides ? root.overrides[id] : (free ? a.defaultBind : "");
+            used.add(root.normalizeBind(bind));
+            out.push({
+                id: id,
+                label: () => Tr.tr(a.name),
+                description: () => a.description ? Tr.tr(a.description) : "",
+                defaultBind: free ? a.defaultBind : "",
+                global: `sylenara:${a.shortcut}`,
+                category: `ext:${a.extId}`,
+                categoryName: a.extName
+            });
+        }
+        return out;
+    }
+
+    readonly property var catalog: [...root.builtinCatalog, ...root.extensionCatalog]
+
+    // Sections of the shortcuts page, in order: the shell's, then one per extension with actions
+    readonly property var categories: {
+        const out = ["windows", "workspaces", "activities", "apps", "shell", "notifications", "media", "system", "capture"];
+        for (const a of root.extensionCatalog)
+            if (!out.includes(a.category))
+                out.push(a.category);
+        return out;
+    }
+
+    function categoryLabel(category: string): string {
+        if (root.categoryLabels[category])
+            return root.categoryLabels[category]();
+        const ext = root.extensionCatalog.find(a => a.category === category);
+        return ext ? Tr.tr(ext.categoryName) : category;
+    }
+
+    // An extension came or went: its shortcuts are bound or dropped (only when the file changes)
+    onCatalogChanged: {
+        if (root.loaded)
+            root.apply();
+    }
+
     readonly property var categoryLabels: ({
             windows: () => Tr.tr("Windows"),
             workspaces: () => Tr.tr("Workspaces"),
@@ -968,8 +1020,14 @@ Singleton {
         return out;
     }
 
+    // What apply() last wrote: the same file again would only cost a reload of Hyprland
+    property string _appliedLua
+
     function apply(): void {
         const lua = root.generateLua();
+        if (lua === root._appliedLua)
+            return;
+        root._appliedLua = lua;
         luaFile.setText(lua);
         Quickshell.execDetached(["hyprctl", "reload"]);
     }
