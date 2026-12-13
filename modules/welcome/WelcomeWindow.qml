@@ -1401,12 +1401,12 @@ FloatingWindow {
                     }
                 ];
                 const isNumbered = id => families.some(f => id.startsWith(f.prefix) && /^\d+$/.test(id.slice(f.prefix.length)));
-                for (const cat of ["windows", "workspaces", "activities", "apps", "shell", "notifications", "media", "system", "capture"]) {
+                for (const cat of Keybinds.categories) {
                     const acts = Keybinds.catalog.filter(a => a.category === cat);
                     if (!acts.length)
                         continue;
                     out.push({
-                        header: Keybinds.categoryLabels[cat]()
+                        header: Keybinds.categoryLabel(cat)
                     });
                     for (const f of families) {
                         const first = acts.find(a => a.id === f.prefix + "1");

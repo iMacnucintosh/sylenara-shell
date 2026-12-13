@@ -39,7 +39,15 @@ Searcher {
 
         model: {
             const enableDangerous = GlobalConfig.launcher.enableDangerousActions;
-            return GlobalConfig.launcher.actions.values.filter(a => a.enabled && (enableDangerous || !a.dangerous));
+            const own = GlobalConfig.launcher.actions.values.filter(a => a.enabled && (enableDangerous || !a.dangerous));
+            // Then the actions of the loaded extensions that want to be here (contributes.actions)
+            const ext = Extensions.actions.filter(a => a.launcher).map(a => ({
+                        name: a.name,
+                        description: a.description,
+                        icon: a.icon,
+                        command: ["extensionAction", a.extId, a.id]
+                    }));
+            return own.concat(ext);
         }
 
         Action {}
@@ -75,6 +83,10 @@ Searcher {
                 // The picker's own modes; it waits for the launcher to be gone, so a frozen screen does not catch it
                 list.screenState.launcher = false;
                 Quickshell.execDetached(["sh", "-c", 'sleep 0.35; exec qs -c sylenara ipc call picker "$1"', "_", command[1]]);
+            } else if (command[0] === "extensionAction" && command.length > 2) {
+                // Once the launcher is gone, like the picker above: the action may capture the screen
+                list.screenState.launcher = false;
+                Extensions.runActionLater(command[1], command[2], 350);
             } else if (command[0] === "openSettings") {
                 // From the shell itself: the CLI is not always on the shell's PATH (~/.local/bin)
                 list.screenState.launcher = false;

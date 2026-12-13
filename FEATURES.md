@@ -175,6 +175,8 @@ Página **Ajustes → Extensiones** (sustituye el placeholder de Plugins):
 
 Sin Things, lo mismo desde una terminal con `scripts/ext.py` (`list`, `install <zip>`, `install-hub`, `remove`, `enable`, `disable`, `rescan`). Una extensión instalada a mano en `~/.local/share/sylenara/extensions/` se muestra en Things como «local» y no se toca.
 
+**Comandos y atajos de una extensión:** una extensión puede añadir comandos al lanzador (se buscan por su nombre, como los de la shell) y atajos de teclado, que salen en **Ajustes → Atajos** en una sección con su nombre y se cambian como cualquier otro. Si sugiere unas teclas, solo se ponen cuando no las usa nada más; si no, el atajo queda sin asignar hasta que le pongas uno. Al desactivar la extensión, sus comandos y atajos desaparecen.
+
 Una extensión de fuera trae sus **traducciones** en `i18n/<idioma>.json` (msgid, o `contexto\u0004msgid`, → traducción); `Tr` las usa cuando la shell no tiene la cadena. Para generarlas desde un `.po`: `scripts/extension-catalog.py <carpeta de la extensión> plugin/src/Sylenara/I18n/trs/es.po`.
 
 ### VPN FortiClient

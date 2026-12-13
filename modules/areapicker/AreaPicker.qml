@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
@@ -14,6 +15,25 @@ Scope {
         property bool freeze
         property bool closing
         property bool clipboardOnly
+        // For ScreenCapture.pickRegion: the region goes to its callback, not to the preview
+        property bool forCapture
+
+        // The picker in one of its modes; a capture an extension was waiting for is cancelled by a normal one
+        function open(freeze: bool, clipboardOnly: bool, forCapture: bool): void {
+            if (!forCapture && ScreenCapture.picking)
+                ScreenCapture._deliver(null);
+            root.freeze = freeze;
+            root.closing = false;
+            root.clipboardOnly = clipboardOnly;
+            root.forCapture = forCapture;
+            root.activeAsync = true;
+        }
+
+        // Closed (Esc) without a region: whoever asked for one is told
+        onActiveChanged: {
+            if (!active && forCapture && ScreenCapture.picking)
+                ScreenCapture._deliver(null);
+        }
 
         // The capture goes to the preview window, which outlives the picker
         function preview(path: string, screen: ShellScreen): void {
@@ -73,33 +93,29 @@ Scope {
         }
     }
 
+    Connections {
+        function onRegionRequested(): void {
+            root.open(true, false, true);
+        }
+
+        target: ScreenCapture
+    }
+
     IpcHandler {
         function open(): void {
-            root.freeze = false;
-            root.closing = false;
-            root.clipboardOnly = false;
-            root.activeAsync = true;
+            root.open(false, false, false);
         }
 
         function openFreeze(): void {
-            root.freeze = true;
-            root.closing = false;
-            root.clipboardOnly = false;
-            root.activeAsync = true;
+            root.open(true, false, false);
         }
 
         function openClip(): void {
-            root.freeze = false;
-            root.closing = false;
-            root.clipboardOnly = true;
-            root.activeAsync = true;
+            root.open(false, true, false);
         }
 
         function openFreezeClip(): void {
-            root.freeze = true;
-            root.closing = false;
-            root.clipboardOnly = true;
-            root.activeAsync = true;
+            root.open(true, true, false);
         }
 
         target: "picker"
@@ -110,12 +126,7 @@ Scope {
         // qmllint enable unresolved-type
         name: "screenshot"
         description: "Open screenshot tool"
-        onPressed: {
-            root.freeze = false;
-            root.closing = false;
-            root.clipboardOnly = false;
-            root.activeAsync = true;
-        }
+        onPressed: root.open(false, false, false)
     }
 
     // qmllint disable unresolved-type
@@ -123,12 +134,7 @@ Scope {
         // qmllint enable unresolved-type
         name: "screenshotFreeze"
         description: "Open screenshot tool (freeze mode)"
-        onPressed: {
-            root.freeze = true;
-            root.closing = false;
-            root.clipboardOnly = false;
-            root.activeAsync = true;
-        }
+        onPressed: root.open(true, false, false)
     }
 
     // qmllint disable unresolved-type
@@ -136,12 +142,7 @@ Scope {
         // qmllint enable unresolved-type
         name: "screenshotClip"
         description: "Open screenshot tool (clipboard)"
-        onPressed: {
-            root.freeze = false;
-            root.closing = false;
-            root.clipboardOnly = true;
-            root.activeAsync = true;
-        }
+        onPressed: root.open(false, true, false)
     }
 
     // qmllint disable unresolved-type
@@ -149,11 +150,6 @@ Scope {
         // qmllint enable unresolved-type
         name: "screenshotFreezeClip"
         description: "Open screenshot tool (freeze mode, clipboard)"
-        onPressed: {
-            root.freeze = true;
-            root.closing = false;
-            root.clipboardOnly = true;
-            root.activeAsync = true;
-        }
+        onPressed: root.open(true, true, false)
     }
 }
