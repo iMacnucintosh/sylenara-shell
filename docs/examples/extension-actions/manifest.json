@@ -1,0 +1,17 @@
+{
+    "id": "actions-example",
+    "type": "addon",
+    "name": "Actions example",
+    "description": "Shows how an extension adds launcher commands and shortcuts, and asks for a capture",
+    "icon": "bolt",
+    "version": "0.0.1",
+    "apiVersion": 2,
+    "requires": { "sylenara": ">=0.17.0" },
+    "contributes": {
+        "service": "Service.qml",
+        "actions": [
+            { "id": "region", "name": "Capture a region (example)", "description": "Choose a region and log where it is", "icon": "crop", "defaultBind": "SUPER + SHIFT + F12" },
+            { "id": "screen", "name": "Capture the screen (example)", "description": "Capture the focused screen and log its size", "icon": "fullscreen", "launcher": false }
+        ]
+    }
+}
