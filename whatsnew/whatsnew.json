@@ -2,6 +2,22 @@
     "_comment": "What's new after an update (services/Welcome.qml, modules/welcome/WhatsNewWindow.qml): per version, the highlights worth a card, in every language, with an optional screenshot (whatsnew/<version>/<file>.webp, about 1280x800, 100-200 KB). The full list of changes is CHANGELOG.md. A version is shown once, to whoever updates to it or past it.",
     "versions": [
         {
+            "version": "0.17.0",
+            "highlights": [
+                {
+                    "icon": "sports_esports",
+                    "title": {
+                        "en": "No more dimmed game by accident",
+                        "es": "Sin juego apagado por accidente"
+                    },
+                    "text": {
+                        "en": "Super+S opened a hidden workspace on top of everything: playing with WASD, a game could go dim, lose the focus and get the bar over it. Those keys now do nothing; the action is still in Settings → Shortcuts if you want it.",
+                        "es": "Super+S abría un escritorio oculto encima de todo: jugando con WASD, el juego podía quedarse oscurecido, sin foco y con la barra encima. Esas teclas ya no hacen nada; la acción sigue en Ajustes → Atajos si la quieres."
+                    }
+                }
+            ]
+        },
+        {
             "version": "0.16.0",
             "highlights": [
                 {

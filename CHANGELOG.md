@@ -2,7 +2,7 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
-## Sin publicar
+## 0.17.0 (2026-12-13)
 
 - **Extensiones con comandos y atajos:** una extensión puede añadir comandos al lanzador y atajos de teclado propios, que salen en Ajustes → Atajos con su nombre y se cambian como los demás. Un atajo que sugiere la extensión solo se pone si esas teclas están libres. También puede pedir una zona de la pantalla con el mismo selector de las capturas, o la pantalla entera, sin que se abra la vista previa.
 - **Sin el escritorio especial por accidente:** `Super+S` y `Super+Shift+S` ya no abren ni llenan el escritorio especial (el «cajón» oculto que se pone encima de los demás). Con la S de WASD era fácil abrirlo jugando: el juego se quedaba oscurecido, sin foco y con la barra encima. Las dos acciones siguen en Ajustes → Atajos, ahora sin teclas, para quien las quiera; también se quitan las que pone la configuración por defecto de Hyprland.
