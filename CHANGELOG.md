@@ -2,6 +2,10 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
+## Sin publicar
+
+- **Sin el escritorio especial por accidente:** `Super+S` y `Super+Shift+S` ya no abren ni llenan el escritorio especial (el «cajón» oculto que se pone encima de los demás). Con la S de WASD era fácil abrirlo jugando: el juego se quedaba oscurecido, sin foco y con la barra encima. Las dos acciones siguen en Ajustes → Atajos, ahora sin teclas, para quien las quiera; también se quitan las que pone la configuración por defecto de Hyprland.
+
 ## 0.16.0 (2026-12-09)
 
 - **Seeker 0.7.0:** los servidores de red a los que te conectas se quedan en Dispositivos como recientes (un clic vuelve a conectar, la × los olvida), y uno que deja de responder se desconecta solo en vez de colgar lo que lo abra. Además, Seeker ya arranca aunque no tenga la shell instalada.

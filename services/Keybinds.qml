@@ -308,7 +308,10 @@ Singleton {
             id: "toggleSpecial",
             label: () => Tr.tr("Toggle scratchpad"),
             description: () => Tr.tr("Show or hide the special workspace"),
-            defaultBind: "SUPER + S",
+            // Unbound by default: right next to WASD, a game lost the focus to an empty dimmed workspace
+            defaultBind: "",
+            // Hyprland's default configuration gives it these keys; freed while the action has no keys of its own
+            hyprlandDefault: "SUPER + S",
             dispatch: "hl.dsp.workspace.toggle_special(\"magic\")",
             category: "workspaces"
         },
@@ -316,7 +319,10 @@ Singleton {
             id: "moveToSpecial",
             label: () => Tr.tr("Move to scratchpad"),
             description: () => Tr.tr("Move the active window to the special workspace"),
-            defaultBind: "SUPER + SHIFT + S",
+            // Unbound by default: right next to WASD, a game lost the focus to an empty dimmed workspace
+            defaultBind: "",
+            // Hyprland's default configuration gives it these keys; freed while the action has no keys of its own
+            hyprlandDefault: "SUPER + SHIFT + S",
             dispatch: "hl.dsp.window.move({ workspace = \"special:magic\" })",
             category: "workspaces"
         },
@@ -947,6 +953,17 @@ Singleton {
         out += `hl.define_submap("${root.grabSubmap}", function()\n`;
         out += `    hl.bind("Escape", hl.dsp.submap("reset"), { non_consuming = true })\n`;
         out += `end)\n\n`;
+
+        // Keys Hyprland's default configuration (where a hyprland.lua starts from) gives an action that Sylenara leaves
+        // without keys: freed, so that they do not keep doing it behind the shell's back. Not when one of the
+        // shell's actions uses them, which binds them below.
+        const used = new Set(root.catalog.map(a => root.normalizeBind(root.bindFor(a.id))));
+        for (const action of root.catalog) {
+            const keys = action.hyprlandDefault ?? "";
+            if (keys && !root.bindFor(action.id) && !used.has(root.normalizeBind(keys)))
+                out += `hl.unbind("${Strings.luaString(keys)}") -- ${action.id}: unbound in Sylenara\n`;
+        }
+        out += "\n";
 
         for (const action of root.catalog) {
             const bind = root.bindFor(action.id);

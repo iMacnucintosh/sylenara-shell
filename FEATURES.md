@@ -425,6 +425,7 @@ Popout flotante junto al cursor (estilo Sylenara), respaldado por **cliphist** +
 | Mover la ventana con el teclado | Super + Shift + flechas |
 | Fijar ventana (solo flotantes) | Super + Shift + P |
 | Volumen +/−, silencio, silenciar micro | teclas XF86 (antes fijas en `hyprland.lua`; ahora remapeables) |
+| Escritorio especial: mostrar / mandar la ventana | **sin asignar** (Hyprland trae Super + S y Super + Shift + S; Sylenara las quita para no abrirlo sin querer jugando con WASD) |
 
 El resto de atajos de base son los de serie (cerrar Super + C, terminal Super + Q, launcher Super + Espacio, escritorios Super + 1…0, mover a escritorio Super + Shift + 1…0…). La lista completa y los que tengas cambiados salen en el paso de atajos del asistente de bienvenida («Ver todos»), con un botón para editarlos en Ajustes.
 
