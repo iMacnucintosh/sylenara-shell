@@ -1049,6 +1049,25 @@ Singleton {
         Quickshell.execDetached(["hyprctl", "reload"]);
     }
 
+    // Point the keys of an action somewhere else until restoreBind() (the overview takes the close-window keys):
+    // live, with hyprctl eval, so the file keeps the real binding and any reload puts it back
+    function bindTemporarily(actionId: string, dispatcher: string): void {
+        const bind = root.bindFor(actionId);
+        if (!bind || root.isBareClick(bind))
+            return;
+        const key = Strings.luaString(bind);
+        Quickshell.execDetached(["hyprctl", "eval", `hl.unbind("${key}"); hl.bind("${key}", ${dispatcher})`]);
+    }
+
+    function restoreBind(actionId: string): void {
+        const action = root.catalog.find(a => a.id === actionId);
+        const bind = root.bindFor(actionId);
+        if (!action || !bind || root.isBareClick(bind))
+            return;
+        const key = Strings.luaString(bind);
+        Quickshell.execDetached(["hyprctl", "eval", `hl.unbind("${key}"); hl.bind("${key}", ${root.dispatcherLua(action)}${root.flagsLua(action.flags)})`]);
+    }
+
     function setGrabActive(active: bool): void {
         const target = active ? root.grabSubmap : "reset";
         Quickshell.execDetached(["hyprctl", "dispatch", `hl.dsp.submap("${target}")`]);

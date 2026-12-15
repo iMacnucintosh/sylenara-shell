@@ -76,6 +76,33 @@ Item {
                             elide: Text.ElideRight
                         }
                     }
+
+                    // The same arrow as the active window's popout: details of this window (kill it, move it…)
+                    Item {
+                        implicitWidth: expandIcon.implicitHeight + Tokens.padding.small
+                        implicitHeight: expandIcon.implicitHeight + Tokens.padding.small
+
+                        Layout.alignment: Qt.AlignVCenter
+
+                        StateLayer {
+                            radius: Tokens.rounding.large
+                            onClicked: {
+                                root.popouts.detailsAddress = entry.modelData?.address ?? "";
+                                root.popouts.detachRequested("winfo");
+                            }
+                        }
+
+                        MaterialIcon {
+                            id: expandIcon
+
+                            anchors.centerIn: parent
+                            anchors.horizontalCenterOffset: font.pointSize * 0.05
+
+                            text: "chevron_right"
+
+                            fontStyle: Tokens.font.icon.large
+                        }
+                    }
                 }
 
                 ClippingWrapperRectangle {
