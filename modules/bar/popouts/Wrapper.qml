@@ -30,6 +30,13 @@ Item {
     property alias activityMenuId: popoutState.activityMenuId
     property alias previewToplevel: popoutState.previewToplevel
     property alias previewToplevels: popoutState.previewToplevels
+    property alias detailsAddress: popoutState.detailsAddress
+    // That window while it exists (a closed one, killed from its details, closes them)
+    readonly property var detailsToplevel: detailsAddress ? Hypr.toplevels.values.find(t => t.address === detailsAddress) ?? null : null
+    onDetailsToplevelChanged: {
+        if (detailsAddress && !detailsToplevel && detachedMode === "winfo")
+            close();
+    }
     readonly property alias sticky: popoutState.sticky
     property real currentCenter
 
@@ -63,6 +70,7 @@ Item {
     function close(): void {
         hasCurrent = false;
         detachedMode = "";
+        detailsAddress = "";
     }
 
     implicitWidth: nonAnimWidth
@@ -149,7 +157,8 @@ Item {
 
         sourceComponent: WindowInfo {
             screen: root.screen
-            client: Hypr.activeToplevel
+            // The window picked in a preview, otherwise the active one
+            client: root.detailsAddress ? root.detailsToplevel : Hypr.activeToplevel
         }
     }
 

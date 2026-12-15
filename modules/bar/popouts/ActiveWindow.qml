@@ -67,7 +67,10 @@ Item {
 
                 StateLayer {
                     radius: Tokens.rounding.large
-                    onClicked: root.popouts.detachRequested("winfo")
+                    onClicked: {
+                        root.popouts.detailsAddress = "";
+                        root.popouts.detachRequested("winfo");
+                    }
                 }
 
                 MaterialIcon {

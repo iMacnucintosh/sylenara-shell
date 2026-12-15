@@ -2,6 +2,10 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
+## Sin publicar
+
+- **Detalles desde la vista previa:** la miniatura de una ventana (al pasar por el icono de su app en la barra) lleva la misma flecha que la ventana activa: abre sus detalles, desde donde puedes moverla de escritorio, hacerla flotante, fijarla o cerrarla a la fuerza, sin tener que enfocarla antes. Si la cierras desde ahí, los detalles se cierran también.
+
 ## 0.17.0 (2026-12-13)
 
 - **Extensiones con comandos y atajos:** una extensión puede añadir comandos al lanzador y atajos de teclado propios, que salen en Ajustes → Atajos con su nombre y se cambian como los demás. Un atajo que sugiere la extensión solo se pone si esas teclas están libres. También puede pedir una zona de la pantalla con el mismo selector de las capturas, o la pantalla entera, sin que se abra la vista previa.
