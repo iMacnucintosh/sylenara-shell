@@ -238,6 +238,14 @@ Item {
 
                     anchors.fill: parent
                     hoverEnabled: true
+                    // The close-window shortcut closes this one while the pointer is over it
+                    onContainsMouseChanged: {
+                        const address = winItem.toplevel?.address ?? "";
+                        if (containsMouse)
+                            Activities.overviewHoveredAddress = address;
+                        else if (Activities.overviewHoveredAddress === address)
+                            Activities.overviewHoveredAddress = "";
+                    }
                     cursorShape: winItem.pinned || winItem.overForbidden ? Qt.ForbiddenCursor : (pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor)
                     preventStealing: true
 

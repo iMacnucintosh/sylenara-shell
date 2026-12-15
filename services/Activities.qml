@@ -17,6 +17,17 @@ Singleton {
     // config toggle is ignored and forced true on startup for migration.
     readonly property bool enabled: true
     property bool overviewOpen: false
+    // The window under the pointer in the overview (its Hyprland address, without 0x): the close-window shortcut
+    // closes it while the overview is open
+    property string overviewHoveredAddress
+
+
+    function closeHoveredWindow(): void {
+        const address = root.overviewHoveredAddress;
+        if (!root.overviewOpen || !/^[0-9a-fA-F]+$/.test(address))
+            return;
+        Hypr.dispatch(Hypr.usingLua ? `hl.dsp.window.close({ window = "address:0x${address}" })` : `closewindow address:0x${address}`);
+    }
     property Item overviewDragLayer: null
     property int overviewDropTargetWs: -1
     // The window being dragged in the overview (null when none): the cards it cannot go to are dimmed
@@ -1092,10 +1103,15 @@ Singleton {
     }
 
     onOverviewOpenChanged: {
+        // While it is open, the close-window keys close the hovered thumbnail instead of the hidden active window
+        // (Keybinds points them at sylenara:overviewCloseWindow and puts them back on close)
+        root.overviewHoveredAddress = "";
         if (root.overviewOpen) {
+            Keybinds.bindTemporarily("closeWindow", 'hl.dsp.global("sylenara:overviewCloseWindow")');
             root.suspendFullscreenForOverview();
             return;
         }
+        Keybinds.restoreBind("closeWindow");
         root.overviewDropTargetWs = -1;
         root.overviewDragToplevel = null;
         root.overviewCards = [];

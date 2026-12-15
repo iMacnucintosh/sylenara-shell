@@ -214,6 +214,13 @@ Scope {
     }
 
     CustomShortcut {
+        // The close-window keys while the overview is open (services/Activities.qml): the hovered thumbnail
+        name: "overviewCloseWindow"
+        description: "Close the window under the pointer in the overview"
+        onPressed: Activities.closeHoveredWindow()
+    }
+
+    CustomShortcut {
         name: "activityOverview"
         description: "Toggle activities overview"
         // Allowed over fullscreen so Super+Tab can escape a game into the overview
