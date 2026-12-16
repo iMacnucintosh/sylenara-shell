@@ -24,7 +24,11 @@ Item {
     readonly property var target: Activities.currentDesktopEffect
     // None while the live wallpaper is off (quick settings): it fades out, and back in when turned on
     readonly property bool live: PersistentState.wallpaperPlaying
-    readonly property int targetMode: live ? (Activities.desktopEffects[target.effect] ?? 0) : 0
+    // The mode of weather.frag the target asks for. A function, not a binding: in onTargetChanged a binding on target
+    // still has the old value, and the effect that came with the weather at boot (rain) was never drawn
+    function targetMode(): int {
+        return root.live ? (Activities.desktopEffects[root.target.effect] ?? 0) : 0;
+    }
     readonly property string activityId: Activities.currentActivity?.id ?? ""
 
     // What is drawn now (set by hand, never bound to the target): it follows the target at once for a
@@ -36,7 +40,7 @@ Item {
 
     Component.onCompleted: {
         root.lastActivity = root.activityId;
-        root.mode = root.targetMode;
+        root.mode = root.targetMode();
         root.intensity = root.target.intensity;
         root.lightning = root.target.lightning;
         root.fade = root.mode > 0 ? 1 : 0;
@@ -62,8 +66,7 @@ Item {
     // activity that is not the last one seen starts a switch, and nothing of the new effect is drawn yet
     onTargetChanged: sync()
     onActivityIdChanged: sync()
-    // Later: when this runs, targetMode still has the old value
-    onLiveChanged: Qt.callLater(sync)
+    onLiveChanged: sync()
 
     function sync(): void {
         const id = Activities.currentActivity?.id ?? "";
@@ -73,7 +76,7 @@ Item {
         }
         if (root.switching)
             return; // it settles to whatever is the target then
-        if (root.target.auto && root.mode > 0 && root.targetMode > 0 && root.targetMode !== root.mode && root.fade >= 1) {
+        if (root.target.auto && root.mode > 0 && root.targetMode() > 0 && root.targetMode() !== root.mode && root.fade >= 1) {
             // The weather changed (rain to snow…): the old effect fades out with its settings, the new one in
             root.switching = true;
             root.waitWall = "";
@@ -85,12 +88,12 @@ Item {
         // Picked in Settings, same activity: change at once, fading only from or to nothing
         root.intensity = root.target.intensity;
         root.lightning = root.target.lightning;
-        if (root.targetMode === 0) {
+        if (root.targetMode() === 0) {
             if (root.mode > 0 && !fadeOut.running)
                 fadeOut.restart();
         } else {
             const appearing = root.mode === 0 || fadeOut.running || root.fade < 1;
-            root.mode = root.targetMode;
+            root.mode = root.targetMode();
             if (appearing) {
                 fadeOut.stop();
                 fadeIn.restart();
@@ -115,7 +118,7 @@ Item {
 
     function settle(): void {
         root.switching = false;
-        root.mode = root.targetMode;
+        root.mode = root.targetMode();
         root.intensity = root.target.intensity;
         root.lightning = root.target.lightning;
         if (root.mode > 0)
@@ -146,7 +149,7 @@ Item {
         duration: 200
         easing.type: Easing.OutQuad
         onFinished: {
-            if (!root.switching && root.targetMode === 0)
+            if (!root.switching && root.targetMode() === 0)
                 root.mode = 0;
         }
     }
