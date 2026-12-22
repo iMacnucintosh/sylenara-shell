@@ -37,6 +37,8 @@ Singleton {
     property var pendingPaste: null
     // Window that had focus before the Exclusive overlay stole it
     property string pasteTargetAddress: ""
+    // cursor:no_warps as the user has it (read when the clipboard opens), to put it back after giving the focus back
+    property bool userNoWarps: false
 
     property list<var> history: []
     property list<var> favorites: []
@@ -95,7 +97,17 @@ Singleton {
         const addr = root.pasteTargetAddress;
         if (!addr)
             return;
-        Hypr.dispatch(Hypr.usingLua ? `hl.dsp.focus({ window = "address:${addr}" })` : `focuswindow address:${addr}`);
+        if (!Hypr.usingLua) {
+            Hypr.dispatch(`focuswindow address:${addr}`);
+            return;
+        }
+        // Giving the focus back must not move the pointer: Hyprland centres it on the focused window unless
+        // cursor:no_warps is on, so it is turned on for that one dispatch and then put back as it was
+        const focus = `dispatch hl.dsp.focus({ window = "address:${addr}" })`;
+        if (root.userNoWarps)
+            Quickshell.execDetached(["hyprctl", "dispatch", `hl.dsp.focus({ window = "address:${addr}" })`]);
+        else
+            Quickshell.execDetached(["hyprctl", "--batch", `eval hl.config({ cursor = { no_warps = true } }) ; ${focus} ; eval hl.config({ cursor = { no_warps = false } })`]);
     }
 
     function pasteKeyCommand(): string {
@@ -115,6 +127,7 @@ Singleton {
         root.currentIndex = 0;
         root.reloadHistory();
         cursorProc.running = true;
+        noWarpsProc.running = true;
     }
 
     function close(): void {
@@ -435,6 +448,22 @@ Singleton {
         onTriggered: {
             root.pasteItem(root.pendingPaste);
             root.pendingPaste = null;
+        }
+    }
+
+    Process {
+        id: noWarpsProc
+
+        command: ["hyprctl", "getoption", "cursor:no_warps", "-j"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const o = JSON.parse(text);
+                    root.userNoWarps = !!(o.bool ?? o.int);
+                } catch (e) {
+                    root.userNoWarps = false;
+                }
+            }
         }
     }
 
