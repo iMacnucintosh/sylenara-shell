@@ -13,13 +13,17 @@ import qs.utils
 // cannot just connect: it is paired first, then trusted (so it reconnects by itself next time) and connected.
 // scripts/bluetooth-pair.py does it: BlueZ only pairs with an agent that answers its questions, and the helper is
 // that agent for the length of the pairing (for that device only), with the adapter pairable meanwhile.
-// Devices that ask to type a code (some keyboards) still pair from Settings → Bluetooth.
+// A keyboard is given a code to type on it: the helper prints it and it is shown here (pairingCode, and a toast
+// that stays until the pairing ends).
 Singleton {
     id: root
 
     // The device being paired, by its D-Bus path ("" = none)
     property string pairingPath: ""
     property string pairingName: ""
+    // The code to type on the keyboard being paired ("" = none asked)
+    property string pairingCode: ""
+    property Toast codeToast: null
 
     function toggle(device: BluetoothDevice): void {
         if (!device)
@@ -72,13 +76,27 @@ Singleton {
     Process {
         id: pairProc
 
-        stdout: StdioCollector {}
+        stdout: SplitParser {
+            onRead: line => {
+                const m = line.match(/^code (\d+)$/);
+                if (!m || m[1] === root.pairingCode)
+                    return;
+                root.pairingCode = m[1];
+                root.codeToast?.close();
+                root.codeToast = Toaster.toast(Tr.tr("Type %1 on %2").arg(m[1]).arg(root.pairingName), Tr.tr("Then press Enter on that keyboard."), "keyboard", Toast.Info, 60000);
+                root.codeToast.lock(root);
+            }
+        }
         stderr: StdioCollector {
             id: pairErr
         }
         onExited: code => {
+            root.codeToast?.unlock(root);
+            root.codeToast?.close();
+            root.codeToast = null;
+            root.pairingCode = "";
             if (code !== 0)
-                Toaster.toast(Tr.tr("Could not connect %1").arg(root.pairingName), Tr.tr("Put it in pairing mode and try again. Devices that ask for a code pair from Settings → Bluetooth."), "bluetooth_disabled", Toast.Warning);
+                Toaster.toast(Tr.tr("Could not connect %1").arg(root.pairingName), Tr.tr("Put it in pairing mode and try again. A keyboard asks you to type a code on it: type it and press Enter."), "bluetooth_disabled", Toast.Warning);
             if (code !== 0 && pairErr.text.trim() !== "")
                 console.warn(`BluetoothConnect: ${root.pairingName}: ${pairErr.text.trim()}`);
             root.pairingPath = "";
