@@ -4,9 +4,12 @@
     bluetooth-pair.py /org/bluez/hci0/dev_XX_XX_XX_XX_XX_XX
 
 BlueZ asks an agent to confirm a pairing; without one it refuses ("No agent available"). For the length of the
-pairing this registers a "no input, no output" agent (what mice, headsets and speakers use: nothing to type) that
-accepts the requests of the device being paired and rejects any other. The adapter must be pairable meanwhile:
-it is turned on and put back as it was. Exit 0 when paired and connected; 1 with the reason on stderr; 2 usage.
+pairing this registers a "keyboard and display" agent that accepts the requests of the device being paired and
+rejects any other. Mice, headsets and speakers have nothing to type and pair as before; a keyboard is given a code
+to type on it, which this prints on stdout as one line, "code <digits>", for the shell to show (the shell's own
+screen is the display). An old device that asks for a PIN without a keyboard gets the usual 0000. The adapter must
+be pairable meanwhile: it is turned on and put back as it was. Exit 0 when paired and connected; 1 with the reason
+on stderr; 2 usage.
 """
 import sys
 
@@ -57,7 +60,14 @@ def main() -> int:
 
     def on_agent_call(_conn, _sender, _path, _iface, method, params, invocation):
         target = params.unpack()[0] if params.n_children() else None
-        if method in ("Release", "Cancel", "DisplayPinCode", "DisplayPasskey"):
+        if method in ("DisplayPinCode", "DisplayPasskey") and target == device:
+            # The code to type on the keyboard: a PIN (legacy pairing) or a six-digit passkey
+            code = params.unpack()[1]
+            print(f"code {code if isinstance(code, str) else f'{code:06d}'}", flush=True)
+            invocation.return_value(None)
+        elif method == "RequestPinCode" and target == device:
+            invocation.return_value(GLib.Variant("(s)", ("0000",)))
+        elif method in ("Release", "Cancel", "DisplayPinCode", "DisplayPasskey"):
             invocation.return_value(None)
         elif method in ("RequestConfirmation", "RequestAuthorization", "AuthorizeService") and target == device:
             invocation.return_value(None)  # the device the user asked to pair: accept
@@ -68,7 +78,7 @@ def main() -> int:
     reg_id = bus.register_object(AGENT_PATH, node.interfaces[0], on_agent_call, None, None)
     restore_pairable = False
     try:
-        call("/org/bluez", "org.bluez.AgentManager1", "RegisterAgent", GLib.Variant("(os)", (AGENT_PATH, "NoInputNoOutput")))
+        call("/org/bluez", "org.bluez.AgentManager1", "RegisterAgent", GLib.Variant("(os)", (AGENT_PATH, "KeyboardDisplay")))
         call("/org/bluez", "org.bluez.AgentManager1", "RequestDefaultAgent", GLib.Variant("(o)", (AGENT_PATH,)))
         if not get(adapter, "org.bluez.Adapter1", "Pairable"):
             set_(adapter, "org.bluez.Adapter1", "Pairable", GLib.Variant("b", True))

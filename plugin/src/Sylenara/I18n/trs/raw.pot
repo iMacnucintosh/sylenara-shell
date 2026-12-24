@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 18:24+0100\n"
+"POT-Creation-Date: 2026-12-24 13:39+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1955,6 +1955,11 @@ msgstr ""
 
 #: modules/nexus/pages/bluetooth/BluetoothPairing.qml
 msgid "Unknown device"
+msgstr ""
+
+#: modules/nexus/pages/bluetooth/BluetoothPairing.qml
+#, qt-format
+msgid "Type %1 on the keyboard, then Enter"
 msgstr ""
 
 #: modules/nexus/pages/bluetooth/BluetoothPairing.qml
@@ -5096,11 +5101,20 @@ msgstr ""
 
 #: services/BluetoothConnect.qml
 #, qt-format
+msgid "Type %1 on %2"
+msgstr ""
+
+#: services/BluetoothConnect.qml
+msgid "Then press Enter on that keyboard."
+msgstr ""
+
+#: services/BluetoothConnect.qml
+#, qt-format
 msgid "Could not connect %1"
 msgstr ""
 
 #: services/BluetoothConnect.qml
-msgid "Put it in pairing mode and try again. Devices that ask for a code pair from Settings → Bluetooth."
+msgid "Put it in pairing mode and try again. A keyboard asks you to type a code on it: type it and press Enter."
 msgstr ""
 
 #: services/Clipboard.qml

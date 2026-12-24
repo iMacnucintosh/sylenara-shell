@@ -148,7 +148,7 @@ PageBase {
 
                         StyledText {
                             Layout.fillWidth: true
-                            text: newDevice.modelData?.pairing ? Tr.tr("Pairing...") : (newDevice.modelData?.address ?? "")
+                            text: BluetoothConnect.pairingCode !== "" && newDevice.modelData?.dbusPath === BluetoothConnect.pairingPath ? Tr.tr("Type %1 on the keyboard, then Enter").arg(BluetoothConnect.pairingCode) : newDevice.modelData?.pairing ? Tr.tr("Pairing...") : (newDevice.modelData?.address ?? "")
                             color: Colours.palette.m3outline
                             font: Tokens.font.label.small
                             elide: Text.ElideRight
