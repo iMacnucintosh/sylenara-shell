@@ -634,6 +634,8 @@ PageBase {
                         // From 1 % (barely there) to 100 %: 0 would be no effect, which is "None"
                         valueLabel: `${Math.max(1, Math.round(value * 100))} %`
                         value: actRow.effect.intensity
+                        // "Same as Home": fixed to the intensity of Principal
+                        enabled: !actRow.effect.inherited
                         onMoved: v => Activities.setDesktopEffectIntensity(actRow.activityId, Math.max(1, Math.round(v * 100)))
                     }
 
@@ -645,6 +647,7 @@ PageBase {
                         label: Tr.tr("Lightning frequency")
                         valueLabel: `${Math.max(1, Math.round(value * 100))} %`
                         value: actRow.effect.lightning
+                        enabled: !actRow.effect.inherited
                         onMoved: v => Activities.setDesktopEffectLightning(actRow.activityId, Math.max(1, Math.round(v * 100)))
                     }
 

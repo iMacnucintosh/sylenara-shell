@@ -32,7 +32,7 @@ ConnectedRect {
         MaterialIcon {
             id: icon
 
-            color: Colours.palette.m3onSurfaceVariant
+            color: root.enabled ? Colours.palette.m3onSurfaceVariant : Qt.alpha(Colours.palette.m3onSurface, 0.38)
             fontStyle: Tokens.font.icon.medium
         }
 
@@ -48,6 +48,7 @@ ConnectedRect {
                     id: label
 
                     Layout.fillWidth: true
+                    color: root.enabled ? Colours.palette.m3onSurface : Qt.alpha(Colours.palette.m3onSurface, 0.38)
                     font: Tokens.font.body.small
                     elide: Text.ElideRight
                 }
@@ -62,6 +63,8 @@ ConnectedRect {
 
             CustomMouseArea {
                 function onWheel(event: WheelEvent): void {
+                    if (!root.enabled)
+                        return;
                     const step = GlobalConfig.services.audioIncrement;
                     if (event.angleDelta.y > 0)
                         root.moved(Math.min(1, root.value + step));
