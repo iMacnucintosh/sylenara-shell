@@ -9,6 +9,7 @@ Cambios relevantes de este fork respecto a releases internas. El detalle de uso 
 - **El tiempo del escritorio, también al arrancar:** con el efecto automático, si el tiempo llegaba después de arrancar la shell (la red tarda en estar lista), la lluvia o la nieve no aparecían hasta cambiar de actividad. Ahora aparecen en cuanto llega el tiempo.
 - **El portapapeles no mueve el ratón:** al elegir una entrada, el puntero saltaba al centro de la ventana donde se pega. Ahora se queda donde estaba.
 - **Teclados Bluetooth que piden un código:** un teclado que se empareja escribiendo un código en él (como los antiguos) no llegaba a conectarse: el intento caducaba sin decir nada. Ahora un aviso te enseña el código que debes teclear en él y pulsar Intro, tanto desde el menú de Bluetooth de la barra como desde Ajustes → Bluetooth, donde además sale en la fila del teclado.
+- **Efecto del escritorio igual que Principal:** en una actividad con el efecto «Igual que Principal», la intensidad (y la frecuencia de rayos de la tormenta) es la de Principal: su barra queda desactivada y la sigue. Antes se podía mover y la actividad acababa con una intensidad distinta aunque el efecto fuera el mismo.
 
 ## 0.17.0 (2026-12-13)
 

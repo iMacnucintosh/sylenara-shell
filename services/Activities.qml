@@ -373,15 +373,19 @@ Singleton {
         const effect = root.pickStr(a.desktopEffect || "", p.desktopEffect || "", "none");
         if (effect === "auto")
             return Object.assign(root.weatherEffect(), { chosen: "auto", auto: true });
-        const intensity = root.pickTri(a.desktopEffectIntensity ?? -1, p.desktopEffectIntensity ?? -1, 20);
-        const lightning = root.pickTri(a.desktopEffectLightning ?? -1, p.desktopEffectLightning ?? -1, 30);
+        // With the effect of Principal ("Same as Home") the intensity and lightning are Principal's too
+        const inherited = a !== p && !a.desktopEffect;
+        const own = inherited ? {} : a;
+        const intensity = root.pickTri(own.desktopEffectIntensity ?? -1, p.desktopEffectIntensity ?? -1, 20);
+        const lightning = root.pickTri(own.desktopEffectLightning ?? -1, p.desktopEffectLightning ?? -1, 30);
         const known = root.desktopEffects[effect] ? effect : "none";
         return {
             effect: known,
             intensity: Math.max(1, Math.min(100, intensity)) / 100,
             lightning: Math.max(1, Math.min(100, lightning)) / 100,
             chosen: known,
-            auto: false
+            auto: false,
+            inherited: inherited
         };
     }
 
@@ -395,6 +399,11 @@ Singleton {
         if (!entry)
             return;
         entry.desktopEffect = effect;
+        // Back to the effect of Principal: its intensity and lightning too, not a leftover of its own
+        if (!effect) {
+            entry.desktopEffectIntensity = -1;
+            entry.desktopEffectLightning = -1;
+        }
         root.styleRevision++;
     }
 
