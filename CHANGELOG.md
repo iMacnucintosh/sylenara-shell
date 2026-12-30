@@ -2,8 +2,9 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
-## Sin publicar
+## 0.18.0 (2026-12-30)
 
+- **Seeker 0.8.0:** los ficheros cortados se ven atenuados hasta que los pegas (Esc cancela el corte), al renombrar se selecciona solo el nombre y no la extensión, la barra de herramientas tiene un fondo sólido, y el selector de ficheros de las apps (WhatsApp Web pidiendo imágenes, por ejemplo) ya no apaga los ficheros del tipo que piden.
 - **Detalles desde la vista previa:** la miniatura de una ventana (al pasar por el icono de su app en la barra) lleva la misma flecha que la ventana activa: abre sus detalles, desde donde puedes moverla de escritorio, hacerla flotante, fijarla o cerrarla a la fuerza, sin tener que enfocarla antes. Si la cierras desde ahí, los detalles se cierran también.
 - **Cerrar ventanas desde la vista de actividades:** con la vista de actividades abierta, el atajo de cerrar ventana cierra la ventana que tienes bajo el puntero, no la ventana activa que queda escondida detrás. Al salir de la vista, el atajo vuelve a ser el de siempre.
 - **El tiempo del escritorio, también al arrancar:** con el efecto automático, si el tiempo llegaba después de arrancar la shell (la red tarda en estar lista), la lluvia o la nieve no aparecían hasta cambiar de actividad. Ahora aparecen en cuanto llega el tiempo.
