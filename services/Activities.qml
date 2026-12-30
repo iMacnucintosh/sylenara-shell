@@ -1107,8 +1107,19 @@ Singleton {
         if (!root.canMoveWindowTo(toplevel, target))
             return;
         root.moveWindowToWorkspace(toplevel, target, false, false, true);
+        // A game the overview took out of fullscreen gets it back where it is dropped, not on the desktop it left
+        // (it stayed tiled and resized there, and WoW drew black), and keeps the focus instead of the window
+        // already on that desktop
+        const addr = root.normalizeAddress(toplevel.address);
+        const wasFullscreen = addr !== "" && addr === root.normalizeAddress(root.overviewFsAddr);
+        if (wasFullscreen)
+            root.overviewFsWs = target;
         // Defer focus so Hyprland can apply the move first
-        Qt.callLater(() => root.selectWorkspace(root.desktopOf(target)));
+        Qt.callLater(() => {
+            root.selectWorkspace(root.desktopOf(target));
+            if (wasFullscreen)
+                Hyprland.dispatch(`hl.dsp.focus({ window = "address:0x${addr}" })`);
+        });
     }
 
     onOverviewOpenChanged: {
