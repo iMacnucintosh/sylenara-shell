@@ -151,11 +151,6 @@ Singleton {
         return props;
     }
 
-    // Resolve the stable internal id of the provider entry at `index`.
-    function providerIdAt(index: int): string {
-        return GlobalConfig.utilities.vpn.provider.at(index)?.id ?? "";
-    }
-
     // Add a new provider and return its id. data: { name, displayName, interface, connectCmd[],
     // disconnectCmd[] } for a command provider, or { name, displayName, type, options } for a
     // connection of an extension's provider type. Newly added providers are not selected by default.
