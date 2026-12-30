@@ -2,6 +2,44 @@
     "_comment": "What's new after an update (services/Welcome.qml, modules/welcome/WhatsNewWindow.qml): per version, the highlights worth a card, in every language, with an optional screenshot (whatsnew/<version>/<file>.webp, about 1280x800, 100-200 KB). The full list of changes is CHANGELOG.md. A version is shown once, to whoever updates to it or past it.",
     "versions": [
         {
+            "version": "0.18.0",
+            "highlights": [
+                {
+                    "icon": "keyboard",
+                    "title": {
+                        "en": "Keyboards that ask for a code",
+                        "es": "Teclados que piden un código"
+                    },
+                    "text": {
+                        "en": "Some Bluetooth keyboards pair by typing a code on them, and they never got connected. Now a notice shows the code to type on the keyboard, from the bar's Bluetooth menu or from Settings.",
+                        "es": "Algunos teclados Bluetooth se emparejan escribiendo un código en ellos, y no llegaban a conectarse. Ahora un aviso te enseña el código que debes teclear, desde el menú de Bluetooth de la barra o desde Ajustes."
+                    }
+                },
+                {
+                    "icon": "open_in_new",
+                    "title": {
+                        "en": "Window details from the preview",
+                        "es": "Detalles desde la vista previa"
+                    },
+                    "text": {
+                        "en": "The preview of a window in the bar has the same arrow as the active window: move it to another desktop, float it, pin it or close it without focusing it first. In the activities overview, the close-window shortcut closes the window under the pointer.",
+                        "es": "La vista previa de una ventana en la barra lleva la misma flecha que la ventana activa: muévela de escritorio, hazla flotante, fíjala o ciérrala sin enfocarla antes. En la vista de actividades, el atajo de cerrar ventana cierra la que tienes bajo el puntero."
+                    }
+                },
+                {
+                    "icon": "sports_esports",
+                    "title": {
+                        "en": "Games keep their fullscreen",
+                        "es": "Los juegos siguen en pantalla completa"
+                    },
+                    "text": {
+                        "en": "A fullscreen game dragged to another desktop in the activities overview gets its fullscreen back there and keeps the focus, instead of staying in a window (and black, in some games).",
+                        "es": "Un juego en pantalla completa que arrastras a otro escritorio en la vista de actividades vuelve a pantalla completa allí y se queda con el foco, en vez de quedarse en ventana (y en negro, en algunos juegos)."
+                    }
+                }
+            ]
+        },
+        {
             "version": "0.17.0",
             "highlights": [
                 {
