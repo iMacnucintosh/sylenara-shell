@@ -15,6 +15,9 @@ import qs.utils
 // that agent for the length of the pairing (for that device only), with the adapter pairable meanwhile.
 // A keyboard is given a code to type on it: the helper prints it and it is shown here (pairingCode, and a toast
 // that stays until the pairing ends).
+// A paired device in use by another one (AirPods connected to the phone) does not answer the first connection
+// in time ("br-connection-page-timeout") but lets go of the other device meanwhile: a failed connection is retried
+// a couple of times before giving up, with a toast if it still fails.
 Singleton {
     id: root
 
@@ -24,15 +27,22 @@ Singleton {
     // The code to type on the keyboard being paired ("" = none asked)
     property string pairingCode: ""
     property Toast codeToast: null
+    // Devices being connected from here, by D-Bus path → retries left
+    property var connecting: ({})
+    readonly property int connectRetries: 2
 
     function toggle(device: BluetoothDevice): void {
         if (!device)
             return;
         if (device.connected) {
+            root.stopConnecting(device);
             device.connected = false;
             return;
         }
         if (device.paired) {
+            const all = Object.assign({}, root.connecting);
+            all[device.dbusPath] = root.connectRetries;
+            root.connecting = all;
             device.connected = true;
             return;
         }
@@ -54,6 +64,44 @@ Singleton {
         Toaster.toast(Tr.tr("Bluetooth device connected"), body, Icons.getBluetoothIcon(device.icon));
     }
 
+    function stopConnecting(device: BluetoothDevice): void {
+        if (!(device?.dbusPath in root.connecting))
+            return;
+        const all = Object.assign({}, root.connecting);
+        delete all[device.dbusPath];
+        root.connecting = all;
+    }
+
+    // A connection from here ended without connecting: try again, or say it could not
+    function connectFailed(device: BluetoothDevice): void {
+        const left = root.connecting[device.dbusPath];
+        if (left > 0) {
+            const all = Object.assign({}, root.connecting);
+            all[device.dbusPath] = left - 1;
+            root.connecting = all;
+            retryTimer.createObject(root, { device: device });
+            return;
+        }
+        root.stopConnecting(device);
+        Toaster.toast(Tr.tr("Could not connect %1").arg(device.name || device.address), Tr.tr("It may be in use by another device, such as your phone. Try again in a moment."), "bluetooth_disabled", Toast.Warning);
+    }
+
+    Component {
+        id: retryTimer
+
+        Timer {
+            property BluetoothDevice device
+
+            interval: 1000
+            running: true
+            onTriggered: {
+                if (device && device.dbusPath in root.connecting && !device.connected)
+                    device.connected = true;
+                destroy();
+            }
+        }
+    }
+
     Instantiator {
         model: Bluetooth.devices
 
@@ -63,14 +111,21 @@ Singleton {
             target: modelData
 
             function onConnectedChanged(): void {
+                if (modelData.connected)
+                    root.stopConnecting(modelData);
                 root.announce(modelData);
+            }
+
+            function onStateChanged(): void {
+                if (modelData.state === BluetoothDeviceState.Disconnected && modelData.dbusPath in root.connecting)
+                    root.connectFailed(modelData);
             }
         }
     }
 
-    // A device being paired from here (the button shows it as busy)
+    // A device being paired or connected from here (the button shows it as busy, also between retries)
     function isPairing(device: BluetoothDevice): bool {
-        return !!device && (device.pairing || device.dbusPath === root.pairingPath);
+        return !!device && (device.pairing || device.dbusPath === root.pairingPath || device.dbusPath in root.connecting);
     }
 
     Process {

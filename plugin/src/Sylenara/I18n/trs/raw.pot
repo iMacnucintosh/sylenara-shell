@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 13:39+0100\n"
+"POT-Creation-Date: 2026-12-30 23:17+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5101,16 +5101,20 @@ msgstr ""
 
 #: services/BluetoothConnect.qml
 #, qt-format
+msgid "Could not connect %1"
+msgstr ""
+
+#: services/BluetoothConnect.qml
+msgid "It may be in use by another device, such as your phone. Try again in a moment."
+msgstr ""
+
+#: services/BluetoothConnect.qml
+#, qt-format
 msgid "Type %1 on %2"
 msgstr ""
 
 #: services/BluetoothConnect.qml
 msgid "Then press Enter on that keyboard."
-msgstr ""
-
-#: services/BluetoothConnect.qml
-#, qt-format
-msgid "Could not connect %1"
 msgstr ""
 
 #: services/BluetoothConnect.qml
