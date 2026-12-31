@@ -2,7 +2,7 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
-## Sin publicar
+## 0.18.1 (2026-12-31)
 
 - **Auriculares que estaban con el móvil:** al conectar desde el PC unos auriculares ya emparejados que estaban conectados a otro dispositivo (unos AirPods con el móvil), el primer intento fallaba sin decir nada y había que darle dos veces. Ahora Sylenara lo reintenta sola un par de veces, el botón sigue cargando mientras tanto y, si aun así no lo consigue, un aviso lo dice.
 

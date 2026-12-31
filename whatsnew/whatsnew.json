@@ -2,6 +2,22 @@
     "_comment": "What's new after an update (services/Welcome.qml, modules/welcome/WhatsNewWindow.qml): per version, the highlights worth a card, in every language, with an optional screenshot (whatsnew/<version>/<file>.webp, about 1280x800, 100-200 KB). The full list of changes is CHANGELOG.md. A version is shown once, to whoever updates to it or past it.",
     "versions": [
         {
+            "version": "0.18.1",
+            "highlights": [
+                {
+                    "icon": "headphones",
+                    "title": {
+                        "en": "Headphones that were on the phone",
+                        "es": "Auriculares que estaban con el móvil"
+                    },
+                    "text": {
+                        "en": "Connecting paired headphones that were still on another device, like AirPods on your phone, failed the first time. Now Sylenara retries on its own, and a notice tells you if it still can't connect.",
+                        "es": "Al conectar unos auriculares emparejados que seguían con otro dispositivo, como unos AirPods con el móvil, el primer intento fallaba. Ahora Sylenara lo reintenta sola y, si aun así no puede, un aviso te lo dice."
+                    }
+                }
+            ]
+        },
+        {
             "version": "0.18.0",
             "highlights": [
                 {
