@@ -56,6 +56,8 @@ do_arch=0
 do_flatpak=0
 do_sylenara=0
 extensions=()
+packages=()
+aur_packages=()
 wrapper="yay"
 aur_flags=()
 flatpak_flags=()
@@ -91,6 +93,15 @@ while [[ $# -gt 0 ]]; do
             extensions+=("$2")
             shift 2
             ;;
+        --package)
+            packages+=("$2")
+            shift 2
+            ;;
+        --aur-package)
+            wrapper="${2:-yay}"
+            aur_packages+=("$3")
+            shift 3
+            ;;
         *)
             shift
             ;;
@@ -122,6 +133,23 @@ fi
 if [[ "$do_flatpak" -eq 1 ]]; then
     echo "→ flatpak update -y ${flatpak_flags[*]-}"
     flatpak update -y ${flatpak_flags[@]+"${flatpak_flags[@]}"}
+fi
+
+# Single packages (Settings → Updates, a row's Update). With -y: checkupdates reads a fresh copy of the databases,
+# and without refreshing them pacman would reinstall the version it already has. Updating one package alone is a
+# partial upgrade; that is why it stays off until the user allows it (utilities.updates.allowSingleModification).
+if [[ ${#packages[@]} -gt 0 ]]; then
+    echo "→ sudo -A pacman -Sy --needed --noconfirm ${packages[*]}"
+    sudo -A pacman -Sy --needed --noconfirm "${packages[@]}"
+fi
+
+if [[ ${#aur_packages[@]} -gt 0 ]]; then
+    if ! command -v "$wrapper" >/dev/null; then
+        echo "${wrapper} is not installed" >&2
+        exit 1
+    fi
+    echo "→ ${wrapper} -S --noconfirm --sudoflags=-A ${aur_packages[*]}"
+    "$wrapper" -S --noconfirm --sudoflags=-A "${aur_packages[@]}"
 fi
 
 # Sylenara's own packages (built from their release by the installer, with this same askpass), then the extensions

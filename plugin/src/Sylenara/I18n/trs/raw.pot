@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 23:17+0100\n"
+"POT-Creation-Date: 2026-12-31 16:00+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -511,7 +511,7 @@ msgstr ""
 msgid "Update"
 msgstr ""
 
-#: modules/bar/popouts/UpdatesPopout.qml
+#: modules/bar/popouts/UpdatesPopout.qml modules/nexus/pages/UpdatesPage.qml
 msgid "Updating…"
 msgstr ""
 
@@ -1554,6 +1554,42 @@ msgstr ""
 #: modules/nexus/common/PageBase.qml modules/welcome/WelcomeWindow.qml
 #: modules/welcome/WhatsNewWindow.qml
 msgid "Back"
+msgstr ""
+
+#: modules/nexus/common/UpdateDetails.qml
+msgctxt "package detail"
+msgid "Download"
+msgstr ""
+
+#: modules/nexus/common/UpdateDetails.qml
+msgctxt "package detail"
+msgid "Installed"
+msgstr ""
+
+#: modules/nexus/common/UpdateDetails.qml
+msgid "License"
+msgid_plural "Licenses"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/nexus/common/UpdateDetails.qml
+msgctxt "package detail"
+msgid "Packaged by"
+msgstr ""
+
+#: modules/nexus/common/UpdateDetails.qml
+msgctxt "package detail"
+msgid "Architecture"
+msgstr ""
+
+#: modules/nexus/common/UpdateDetails.qml
+msgctxt "package detail"
+msgid "Depends on"
+msgstr ""
+
+#: modules/nexus/common/UpdateDetails.qml
+msgctxt "package detail"
+msgid "Optional"
 msgstr ""
 
 #: modules/nexus/NavPane.qml
@@ -4155,16 +4191,65 @@ msgid "New activity"
 msgstr ""
 
 #: modules/nexus/pages/UpdatesPage.qml
+msgctxt "updates category"
+msgid "System"
+msgstr ""
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgctxt "updates category"
+msgid "Apps"
+msgstr ""
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgctxt "kind of update"
+msgid "Major version"
+msgstr ""
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgctxt "kind of update"
+msgid "New version"
+msgstr ""
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgctxt "kind of update"
+msgid "Fix"
+msgstr ""
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgctxt "kind of update"
+msgid "Rebuild only"
+msgstr ""
+
+#: modules/nexus/pages/UpdatesPage.qml
+#, qt-format
+msgid "Checked at %1"
+msgstr ""
+
+#: modules/nexus/pages/UpdatesPage.qml
 #, qt-format
 msgid "Sylenara %1 is available"
 msgstr ""
 
 #: modules/nexus/pages/UpdatesPage.qml
-msgid "Enter your password to start the system update."
+msgid "Update a single package?"
+msgstr ""
+
+#: modules/nexus/pages/UpdatesPage.qml
+#, qt-format
+msgid "Update %1"
 msgstr ""
 
 #: modules/nexus/pages/UpdatesPage.qml
 msgid "Updating single packages is blocked by default due to high risk of system breakage. Enable it in settings?"
+msgstr ""
+
+#: modules/nexus/pages/UpdatesPage.qml
+#, qt-format
+msgid "Enter your password to update %1."
+msgstr ""
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgid "Enter your password to start the system update."
 msgstr ""
 
 #: modules/nexus/pages/UpdatesPage.qml
@@ -4175,6 +4260,24 @@ msgstr ""
 #: modules/nexus/pages/UpdatesPage.qml
 msgid "Available"
 msgstr ""
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgid "Requires a restart"
+msgstr ""
+
+#: modules/nexus/pages/UpdatesPage.qml
+#, qt-plural-format
+msgid "%n update"
+msgid_plural "%n updates"
+msgstr[0] ""
+msgstr[1] ""
+
+#: modules/nexus/pages/UpdatesPage.qml
+#, qt-plural-format
+msgid "%n package"
+msgid_plural "%n packages"
+msgstr[0] ""
+msgstr[1] ""
 
 #: modules/nexus/pages/UpdatesPage.qml
 msgid "Extension"
@@ -6007,6 +6110,11 @@ msgid "Password required"
 msgstr ""
 
 #: services/Updates.qml
+#, qt-format
+msgid "Updating %1…"
+msgstr ""
+
+#: services/Updates.qml
 msgid "Updating system…"
 msgstr ""
 
@@ -6049,6 +6157,11 @@ msgstr ""
 
 #: services/Updates.qml
 #, qt-format
+msgid "%1 updated"
+msgstr ""
+
+#: services/Updates.qml
+#, qt-format
 msgid "Update failed (exit %1)."
 msgstr ""
 
@@ -6058,11 +6171,6 @@ msgstr ""
 
 #: services/Updates.qml
 msgid "Update failed"
-msgstr ""
-
-#: services/Updates.qml
-#, qt-format
-msgid "Updating %1…"
 msgstr ""
 
 #: services/Updates.qml

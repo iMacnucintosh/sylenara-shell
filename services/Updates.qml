@@ -42,11 +42,15 @@ Singleton {
     property int lastExitCode: 0
     // Ephemeral; cleared after writing to the update script stdin
     property string _authPw: ""
+    // The one entry being updated on its own (null for the whole system), from the password to the end
+    property var singleTarget: null
 
     // Everything that can be updated: the system's packages, then Sylenara's own and its extensions
     readonly property var entries: [...packages, ...SylenaraUpdates.entries]
     readonly property int count: entries.length
     readonly property bool hasUpdates: count > 0
+    // When the last check ended (ms since the epoch; 0 = not checked yet)
+    property real lastChecked: 0
     readonly property bool anyUpdates: hasUpdates
     // Set while an update that includes the shell runs: it restarts the shell when it ends
     property bool _shellUpdating: false
@@ -79,8 +83,7 @@ Singleton {
         root.error = "";
         root.statusMessage = Tr.tr("Checking for updates…");
         root.statusIcon = "refresh";
-        root.downloadSizeMb = 0;
-        root.packages = [];
+        // The list stays until the new one arrives (emptying it here made it vanish for the whole check)
 
         const args = ["python3", root.scriptPath];
         if (root.checkArch)
@@ -180,6 +183,7 @@ Singleton {
             return;
         if (mode !== "background" && mode !== "logged")
             return;
+        root.singleTarget = null;
         root.authError = "";
         root.pendingMode = mode;
     }
@@ -187,6 +191,30 @@ Singleton {
     function cancelPassword(): void {
         root.pendingMode = "";
         root.authError = "";
+        if (!root.installing)
+            root.singleTarget = null;
+    }
+
+    // Whether this entry is being updated now (alone, or with the rest of the system)
+    function isUpdating(entry: var): bool {
+        if (!root.installing || !entry)
+            return false;
+        const t = root.singleTarget;
+        return !t || (t.name === entry.name && t.source === entry.source);
+    }
+
+    // What updates one entry, through run-system-update.sh (the same askpass in memory as the whole system)
+    function _singleArgs(pkg: var): var {
+        const src = pkg.source || "";
+        if (src === "SYLENARA") {
+            root._shellUpdating = !!SylenaraUpdates.shell;
+            return [root.updateScriptPath, "--sylenara"];
+        }
+        if (src === "EXTENSION")
+            return [root.updateScriptPath, "--extension", pkg.id];
+        if (src === "AUR")
+            return [root.updateScriptPath, "--aur-package", root.aurWrapper, pkg.name];
+        return [root.updateScriptPath, "--package", pkg.name];
     }
 
     function confirmPassword(password: string): void {
@@ -206,7 +234,7 @@ Singleton {
         root.logVisible = root.installMode === "logged";
         root.lastExitCode = 0;
         root.error = "";
-        root.statusMessage = Tr.tr("Updating system…");
+        root.statusMessage = root.singleTarget ? Tr.tr("Updating %1…").arg(root.singleTarget.name) : Tr.tr("Updating system…");
         root.statusIcon = "install_desktop";
         root.appendLog(Tr.tr("Authenticating…"));
 
@@ -229,6 +257,7 @@ Singleton {
         root.installing = false;
         root.installMode = "";
         root.pendingMode = "";
+        root.singleTarget = null;
         root.statusMessage = root.hasUpdates ? root.summaryText() : "";
         root.statusIcon = root.hasUpdates ? root.glyph : "check_circle";
         root.appendLog(Tr.tr("Update cancelled."));
@@ -260,11 +289,11 @@ Singleton {
         }
         // Auth OK — hand password to the update script over stdin (in-memory askpass helper)
         root.pendingMode = "";
-        root.appendLog(Tr.tr("Starting system update…"));
+        root.appendLog(root.singleTarget ? Tr.tr("Updating %1…").arg(root.singleTarget.name) : Tr.tr("Starting system update…"));
         if (root.installMode === "background")
             Toaster.toast(Tr.tr("Updating system"), Tr.tr("Running in the background…"), "install_desktop");
         installProc.stdinEnabled = true;
-        installProc.command = root.buildUpdateArgs();
+        installProc.command = root.singleTarget ? root._singleArgs(root.singleTarget) : root.buildUpdateArgs();
         installTimeout.restart();
         installProc.running = true;
     }
@@ -272,11 +301,19 @@ Singleton {
     function onInstallFinished(code: int): void {
         installTimeout.stop();
         const wasBackground = root.installMode === "background";
+        const single = root.singleTarget;
         root._authPw = "";
         root.lastExitCode = code;
         root.installing = false;
         root.installMode = "";
-        if (code === 0) {
+        root.singleTarget = null;
+        if (code === 0 && single) {
+            root.appendLog(Tr.tr("Update finished successfully."));
+            // Out of the list right away; the check that follows confirms it
+            root.packages = root.packages.filter(p => !(p.name === single.name && p.source === single.source));
+            Toaster.toast(Tr.tr("%1 updated").arg(single.name), "", "check_circle");
+            root.checkReboot(true);
+        } else if (code === 0) {
             root.appendLog(Tr.tr("Update finished successfully."));
             // The toast waits for the restart check: one toast, with the restart buttons when it is needed
             root._toastAfterRebootCheck = true;
@@ -301,29 +338,35 @@ Singleton {
         root._shellUpdating = false;
     }
 
+    // One entry on its own, without a terminal: the password dialog, then the row shows it updating and leaves the
+    // list when it is done. A Flatpak needs no password.
     function updatePackage(pkg: var): void {
-        if (!pkg)
+        if (!pkg || root.busy || root.installing || root.awaitingPassword)
             return;
-        const message = Tr.tr("Updating %1…").arg(pkg.name);
-        if (pkg.source === "SYLENARA") {
-            root.runInTerminal(`python3 "$1" --update`, message, [Quickshell.shellPath("scripts/installer.py")]);
-            return;
-        }
-        if (pkg.source === "EXTENSION") {
-            root.runInTerminal(`python3 "$1" update-hub "$2"`, message, [Quickshell.shellPath("scripts/ext.py"), pkg.id]);
-            return;
-        }
         const src = pkg.source || "";
-        if (!root.allowSingleModification && !src.startsWith("FLATPAK")) {
+        if (src !== "SYLENARA" && src !== "EXTENSION" && !src.startsWith("FLATPAK") && !root.allowSingleModification) {
             root.showSingleWarning = true;
             return;
         }
-        if (src.startsWith("FLATPAK"))
-            root.runInTerminal(`flatpak update "$1"`, message, [pkg.from]);
-        else if (src === "AUR")
-            root.runInTerminal(`"$1" -S "$2"`, message, [root.aurWrapper, pkg.name]);
-        else
-            root.runInTerminal(`sudo pacman -S "$1"`, message, [pkg.name]);
+        root.singleTarget = pkg;
+        root.authError = "";
+        if (!src.startsWith("FLATPAK")) {
+            root.pendingMode = "logged";
+            return;
+        }
+        root.installMode = "logged";
+        root.installing = true;
+        root.installStartedAt = Date.now() / 1000 - 5;
+        root.logLines = [];
+        root.logVisible = true;
+        root.error = "";
+        root.statusMessage = Tr.tr("Updating %1…").arg(pkg.name);
+        root.statusIcon = "install_desktop";
+        root._authPw = "";
+        installProc.stdinEnabled = false;
+        installProc.command = ["flatpak", "update", "-y", "--noninteractive", pkg.from || pkg.name];
+        installTimeout.restart();
+        installProc.running = true;
     }
 
     function uninstallPackage(pkg: var): void {
@@ -401,6 +444,7 @@ Singleton {
         }
         root.packages = pkgs;
         root.downloadSizeMb = size;
+        root.lastChecked = Date.now();
         root.busy = false;
         root.statusMessage = root.summaryText();
         root.statusIcon = root.hasUpdates ? root.glyph : "check_circle";
@@ -588,7 +632,9 @@ Singleton {
             }
         }
         onStarted: {
-            installProc.write(root._authPw + "\n");
+            // A Flatpak runs without a password (and without stdin)
+            if (installProc.stdinEnabled)
+                installProc.write(root._authPw + "\n");
             root._authPw = "";
             installProc.stdinEnabled = false;
         }

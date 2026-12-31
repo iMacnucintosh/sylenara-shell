@@ -143,7 +143,7 @@ require("sylenara-activity-rules")  -- reglas de activities / pins (Ajustes → 
 
 Inspirado en [arch-update-checker](https://github.com/iMacnucintosh/arch-update-checker):
 
-- **Ajustes → Actualizaciones**: refrescar, contador, actualizar sistema, lista expandable (info / update / uninstall / URL).
+- **Ajustes → Actualizaciones**: refrescar, contador y hora de la última comprobación, actualizar sistema y la lista en secciones plegables (Sylenara, Sistema, Aplicaciones, AUR, Flatpak) con lo que pesa cada una. Los paquetes de una familia (`linux-firmware-*`, `lib32-*`, `qt6-*`) van en una fila que se despliega; cada fila dice el tipo de cambio (versión mayor, versión nueva, corrección, solo recompilado) y lo que necesita reiniciar sale primero, marcado. Al desplegar un paquete: info / actualizar / desinstalar / URL.
 - **Reinicio recomendado**: si la actualización instala un kernel nuevo o piezas que solo se aplican al reiniciar (firmware, microcódigo, systemd, glibc, mesa, nvidia, dbus…), el aviso de «Sistema actualizado» lo dice y ofrece **Más tarde** o **Reiniciar ahora** (el mismo comando que el menú de apagado). Mientras no reinicies, el botón de apagado de la barra lleva un punto en el color de acento, con el motivo en su tooltip. El kernel se detecta solo (falta `/usr/lib/modules/$(uname -r)`), también si lo actualizaste desde una terminal; el resto sale de `/var/log/pacman.log` y se recuerda hasta el siguiente arranque (`scripts/reboot-advice.py`, estado en `~/.local/state/sylenara/reboot.json`).
 - Engranaje → fuentes (Arch / AUR / Flatpak, todas on por defecto), wrapper AUR (**yay**), intervalo, notificaciones, single-package.
 - Icono en status (junto a la VPN FortiClient) **solo si hay paquetes**; badge con el número; popout rápido.
