@@ -2,6 +2,10 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
+## Sin publicar
+
+- **Auriculares que estaban con el móvil:** al conectar desde el PC unos auriculares ya emparejados que estaban conectados a otro dispositivo (unos AirPods con el móvil), el primer intento fallaba sin decir nada y había que darle dos veces. Ahora Sylenara lo reintenta sola un par de veces, el botón sigue cargando mientras tanto y, si aun así no lo consigue, un aviso lo dice.
+
 ## 0.18.0 (2026-12-30)
 
 - **Seeker 0.8.0:** los ficheros cortados se ven atenuados hasta que los pegas (Esc cancela el corte), al renombrar se selecciona solo el nombre y no la extensión, la barra de herramientas tiene un fondo sólido, y el selector de ficheros de las apps (WhatsApp Web pidiendo imágenes, por ejemplo) ya no apaga los ficheros del tipo que piden.
