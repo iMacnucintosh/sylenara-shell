@@ -2,6 +2,11 @@
 
 Cambios relevantes de este fork respecto a releases internas. El detalle de uso está en [FEATURES.md](./FEATURES.md).
 
+## Sin publicar
+
+- **Actualizaciones por categorías:** en Ajustes → Actualizaciones, la lista va en secciones plegables (Sylenara, Sistema, Aplicaciones, AUR y Flatpak), cada una con cuántas hay y lo que pesan. Los paquetes de una misma familia (los doce `linux-firmware-*`, `glibc` y `lib32-glibc`) salen en una sola fila que se despliega, cada fila dice qué tipo de cambio es (versión mayor, versión nueva, corrección o solo recompilado) y lo que necesita reiniciar lo marca y sale primero. Arriba se ve a qué hora se comprobó.
+- **Actualizar un paquete suelto sin terminal:** el botón Actualizar de una fila ya no abre una terminal: pide la contraseña en un diálogo de Sylenara (como la actualización completa, que también lo usa ahora), la fila enseña que se está actualizando y desaparece de la lista al terminar. Antes, un paquete de los repositorios podía seguir en la lista después de actualizarlo, porque pacman instalaba la versión que ya tenía sin refrescar sus bases de datos. Los Flatpak se actualizan sin contraseña.
+
 ## 0.18.1 (2026-12-31)
 
 - **Auriculares que estaban con el móvil:** al conectar desde el PC unos auriculares ya emparejados que estaban conectados a otro dispositivo (unos AirPods con el móvil), el primer intento fallaba sin decir nada y había que darle dos veces. Ahora Sylenara lo reintenta sola un par de veces, el botón sigue cargando mientras tanto y, si aun así no lo consigue, un aviso lo dice.

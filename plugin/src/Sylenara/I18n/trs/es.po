@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sylenara-shell\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 23:17+0100\n"
+"POT-Creation-Date: 2026-12-31 16:00+0100\n"
 "PO-Revision-Date: 2026-10-26 14:55+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -510,7 +510,7 @@ msgstr "Autenticando…"
 msgid "Update"
 msgstr "Actualizar"
 
-#: modules/bar/popouts/UpdatesPopout.qml
+#: modules/bar/popouts/UpdatesPopout.qml modules/nexus/pages/UpdatesPage.qml
 msgid "Updating…"
 msgstr "Actualizando…"
 
@@ -1574,6 +1574,42 @@ msgstr "La contraseña debe tener al menos 8 caracteres"
 msgid "Back"
 msgstr "Atrás"
 
+#: modules/nexus/common/UpdateDetails.qml
+msgctxt "package detail"
+msgid "Download"
+msgstr "Descarga"
+
+#: modules/nexus/common/UpdateDetails.qml
+msgctxt "package detail"
+msgid "Installed"
+msgstr "Instalado"
+
+#: modules/nexus/common/UpdateDetails.qml
+msgid "License"
+msgid_plural "Licenses"
+msgstr[0] "Licencia"
+msgstr[1] "Licencias"
+
+#: modules/nexus/common/UpdateDetails.qml
+msgctxt "package detail"
+msgid "Packaged by"
+msgstr "Empaquetado por"
+
+#: modules/nexus/common/UpdateDetails.qml
+msgctxt "package detail"
+msgid "Architecture"
+msgstr "Arquitectura"
+
+#: modules/nexus/common/UpdateDetails.qml
+msgctxt "package detail"
+msgid "Depends on"
+msgstr "Depende de"
+
+#: modules/nexus/common/UpdateDetails.qml
+msgctxt "package detail"
+msgid "Optional"
+msgstr "Opcionales"
+
 #: modules/nexus/NavPane.qml
 msgid "Search settings"
 msgstr "Buscar en los ajustes"
@@ -2327,7 +2363,7 @@ msgstr "Things no está instalado"
 
 #: modules/nexus/pages/ExtensionsPage.qml
 msgid "Installed"
-msgstr "Instaladas"
+msgstr "Instalado"
 
 #: modules/nexus/pages/ExtensionsPage.qml
 msgid "No extensions installed yet."
@@ -4263,13 +4299,53 @@ msgid "New activity"
 msgstr "Nueva actividad"
 
 #: modules/nexus/pages/UpdatesPage.qml
+msgctxt "updates category"
+msgid "System"
+msgstr "Sistema"
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgctxt "updates category"
+msgid "Apps"
+msgstr "Aplicaciones"
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgctxt "kind of update"
+msgid "Major version"
+msgstr "Versión mayor"
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgctxt "kind of update"
+msgid "New version"
+msgstr "Versión nueva"
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgctxt "kind of update"
+msgid "Fix"
+msgstr "Corrección"
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgctxt "kind of update"
+msgid "Rebuild only"
+msgstr "Solo recompilado"
+
+#: modules/nexus/pages/UpdatesPage.qml
+#, qt-format
+msgid "Checked at %1"
+msgstr "Comprobado a las %1"
+
+#: modules/nexus/pages/UpdatesPage.qml
 #, qt-format
 msgid "Sylenara %1 is available"
 msgstr "Sylenara %1 está disponible"
 
 #: modules/nexus/pages/UpdatesPage.qml
-msgid "Enter your password to start the system update."
-msgstr "Introduce tu contraseña para iniciar la actualización del sistema."
+msgid "Update a single package?"
+msgstr "¿Actualizar un solo paquete?"
+
+#: modules/nexus/pages/UpdatesPage.qml
+#, qt-format
+msgid "Update %1"
+msgstr "Actualizar %1"
 
 #: modules/nexus/pages/UpdatesPage.qml
 msgid ""
@@ -4280,6 +4356,15 @@ msgstr ""
 "romper el sistema. ¿Quieres activarlo en ajustes?"
 
 #: modules/nexus/pages/UpdatesPage.qml
+#, qt-format
+msgid "Enter your password to update %1."
+msgstr "Escribe tu contraseña para actualizar %1."
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgid "Enter your password to start the system update."
+msgstr "Introduce tu contraseña para iniciar la actualización del sistema."
+
+#: modules/nexus/pages/UpdatesPage.qml
 msgctxt "button"
 msgid "Enable"
 msgstr "Activar"
@@ -4287,6 +4372,24 @@ msgstr "Activar"
 #: modules/nexus/pages/UpdatesPage.qml
 msgid "Available"
 msgstr "Disponibles"
+
+#: modules/nexus/pages/UpdatesPage.qml
+msgid "Requires a restart"
+msgstr "Requiere reiniciar"
+
+#: modules/nexus/pages/UpdatesPage.qml
+#, qt-plural-format
+msgid "%n update"
+msgid_plural "%n updates"
+msgstr[0] "%n actualización"
+msgstr[1] "%n actualizaciones"
+
+#: modules/nexus/pages/UpdatesPage.qml
+#, qt-plural-format
+msgid "%n package"
+msgid_plural "%n packages"
+msgstr[0] "%n paquete"
+msgstr[1] "%n paquetes"
 
 #: modules/nexus/pages/UpdatesPage.qml
 msgid "Extension"
@@ -4617,7 +4720,7 @@ msgstr "Cambios aún sin publicar"
 #: modules/welcome/ReleaseHistoryWindow.qml
 msgctxt "release history: the version you have"
 msgid "Installed"
-msgstr "Instalada"
+msgstr "Instalado"
 
 #: modules/welcome/ReleaseHistoryWindow.qml
 msgid "Presentation"
@@ -5247,7 +5350,9 @@ msgstr "No se pudo conectar %1"
 msgid ""
 "It may be in use by another device, such as your phone. Try again in a "
 "moment."
-msgstr "Puede que lo esté usando otro dispositivo, como tu móvil. Vuelve a intentarlo en un momento."
+msgstr ""
+"Puede que lo esté usando otro dispositivo, como tu móvil. Vuelve a "
+"intentarlo en un momento."
 
 #: services/BluetoothConnect.qml
 #, qt-format
@@ -6218,6 +6323,11 @@ msgid "Password required"
 msgstr "Se requiere contraseña"
 
 #: services/Updates.qml
+#, qt-format
+msgid "Updating %1…"
+msgstr "Actualizando %1…"
+
+#: services/Updates.qml
 msgid "Updating system…"
 msgstr "Actualizando el sistema…"
 
@@ -6260,6 +6370,11 @@ msgstr "Actualización finalizada correctamente."
 
 #: services/Updates.qml
 #, qt-format
+msgid "%1 updated"
+msgstr "%1 actualizado"
+
+#: services/Updates.qml
+#, qt-format
 msgid "Update failed (exit %1)."
 msgstr "La actualización falló (código %1)."
 
@@ -6270,11 +6385,6 @@ msgstr "Consulta el registro para más detalles."
 #: services/Updates.qml
 msgid "Update failed"
 msgstr "Actualización fallida"
-
-#: services/Updates.qml
-#, qt-format
-msgid "Updating %1…"
-msgstr "Actualizando %1…"
 
 #: services/Updates.qml
 #, qt-format

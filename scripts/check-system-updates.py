@@ -56,7 +56,10 @@ def parse_pacinfo(blocks: str) -> dict[str, dict]:
             "desc": "",
             "url": "",
             "size": 0.0,
+            # The same, in pieces, for the details of a row in Settings → Updates (desc stays for other readers)
+            "details": {},
         }
+        details: dict = {}
         name = ""
         licenses: list[str] = []
         requires: list[str] = []
@@ -79,8 +82,18 @@ def parse_pacinfo(blocks: str) -> dict[str, dict]:
             elif tag == "Download Size":
                 meta["size"] = size_to_mib(value)
                 meta["desc"] += f"Download Size:{value}\n"
+                details["downloadMib"] = size_to_mib(value)
             elif tag in ("Description", "Packager", "Installed Size", "Architecture"):
                 meta["desc"] += f"{tag}:{value}\n"
+                if tag == "Description":
+                    details["description"] = value
+                elif tag == "Packager":
+                    # The name, without the address
+                    details["packager"] = re.sub(r"\s*<[^>]*>\s*$", "", value)
+                elif tag == "Installed Size":
+                    details["installedMib"] = size_to_mib(value)
+                else:
+                    details["arch"] = value
             elif tag == "Licenses":
                 licenses.append(value)
             elif tag == "Requires":
@@ -97,6 +110,14 @@ def parse_pacinfo(blocks: str) -> dict[str, dict]:
             meta["desc"] += "Provide:" + " ".join(provides) + "\n"
         if optdeps:
             meta["desc"] += "Optional Deps:" + " ".join(optdeps) + "\n"
+        details["licenses"] = licenses
+        details["requires"] = [r for r in requires if r != "None"]
+        details["optional"] = [
+            {"name": d.split(":", 1)[0].strip(), "reason": d.split(":", 1)[1].strip() if ":" in d else ""}
+            for d in optdeps
+            if d != "None"
+        ]
+        meta["details"] = details
         if name:
             out[name] = meta
     return out
@@ -137,6 +158,7 @@ def check_arch() -> None:
                 "desc": meta.get("desc") or "",
                 "url": meta.get("url") or "",
                 "size": float(meta.get("size") or 0),
+                "details": meta.get("details") or {},
             }
         )
 
@@ -181,6 +203,7 @@ def check_aur(wrapper: str) -> None:
                 "desc": meta.get("desc") or "",
                 "url": meta.get("url") or "",
                 "size": float(meta.get("size") or 0),
+                "details": meta.get("details") or {},
             }
         )
 
